@@ -194,7 +194,7 @@ function Navbar() {
       {/* Top Scroll Progress */}
       <div className="fixed left-0 top-0 z-[70] h-[2px] w-full">
         <div
-          className="h-full rounded-r-full bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 shadow-[0_0_10px_rgba(34,211,238,0.35)] transition-[width] duration-150"
+          className="h-full rounded-r-full bg-gradient-to-r from-blue-600 via-sky-400 to-blue-500 shadow-[0_0_10px_rgba(34,211,238,0.35)] transition-[width] duration-150"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
@@ -211,8 +211,8 @@ function Navbar() {
         <nav
           className={`relative mx-auto flex h-[64px] w-full max-w-[1380px] items-center justify-between gap-3 rounded-full border px-4 transition-all duration-500 sm:px-6 ${
             isScrolled
-              ? "h-[58px] border-white/[0.10] bg-slate-950/90 shadow-[0_10px_40px_rgba(0,0,0,0.28)] backdrop-blur-2xl"
-              : "border-white/[0.09] bg-slate-950/55 shadow-[0_5px_25px_rgba(0,0,0,0.08)] backdrop-blur-xl"
+              ? "h-[58px] border-slate-200 bg-white shadow-[0_12px_34px_rgba(15,23,42,0.10)] backdrop-blur-2xl"
+              : "border-slate-200 bg-white shadow-[0_8px_28px_rgba(15,23,42,0.07)] backdrop-blur-xl"
           }`}
         >
           {/* Brand */}
@@ -222,13 +222,13 @@ function Navbar() {
             aria-label="Divyanshu Singh - Home"
             className="group flex shrink-0 items-center gap-1"
           >
-            <span className="text-[19px] font-bold tracking-[-0.9px] text-white transition-colors duration-300 group-hover:text-cyan-300 sm:text-[21px]">
+            <span className="text-[19px] font-bold tracking-[-0.9px] text-slate-900 transition-colors duration-300 group-hover:text-blue-700 sm:text-[21px]">
               Divyanshu
             </span>
-            <span className="text-[19px] font-medium tracking-[-0.8px] text-cyan-400 sm:text-[21px]">
+            <span className="text-[19px] font-medium tracking-[-0.8px] text-blue-600 sm:text-[21px]">
               Singh
             </span>
-            <span className="ml-0.5 mt-[-11px] h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.6)]" />
+            <span className="ml-0.5 mt-[-11px] h-1.5 w-1.5 rounded-full bg-blue-600 shadow-[0_0_8px_rgba(34,211,238,0.6)]" />
           </a>
 
           {/* Desktop Navigation */}
@@ -244,14 +244,14 @@ function Navbar() {
                   aria-current={active ? "location" : undefined}
                   className={`relative whitespace-nowrap rounded-full px-2.5 py-2.5 text-[12px] font-medium transition-all duration-300 xl:px-3 xl:text-[13px] ${
                     active
-                      ? "bg-white/[0.10] text-white"
-                      : "text-slate-400 hover:bg-white/[0.06] hover:text-slate-100"
+                      ? "bg-slate-50 text-slate-900"
+                      : "text-slate-500 hover:bg-slate-50 hover:text-slate-800"
                   }`}
                 >
                   {link.name}
 
                   {active && (
-                    <span className="absolute bottom-[3px] left-1/2 h-[2px] w-4 -translate-x-1/2 rounded-full bg-cyan-400 shadow-[0_0_7px_rgba(34,211,238,0.55)]" />
+                    <span className="absolute bottom-[3px] left-1/2 h-[2px] w-4 -translate-x-1/2 rounded-full bg-blue-600 shadow-[0_0_7px_rgba(34,211,238,0.55)]" />
                   )}
                 </a>
               );
@@ -270,8 +270,8 @@ function Navbar() {
                 onClick={() => setIsMoreOpen((open) => !open)}
                 className={`flex items-center gap-1.5 rounded-full px-3 py-2.5 text-[12px] font-medium transition-all duration-300 xl:text-[13px] ${
                   moreIsActive || isMoreOpen
-                    ? "bg-white/[0.10] text-white"
-                    : "text-slate-400 hover:bg-white/[0.06] hover:text-slate-100"
+                    ? "bg-slate-50 text-slate-900"
+                    : "text-slate-500 hover:bg-slate-50 hover:text-slate-800"
                 }`}
               >
                 More
@@ -300,12 +300,12 @@ function Navbar() {
                     : "invisible -translate-y-2 opacity-0"
                 }`}
               >
-                <div className="overflow-hidden rounded-[20px] border border-white/[0.10] bg-slate-950/95 p-2 shadow-[0_20px_60px_rgba(0,0,0,0.4)] backdrop-blur-2xl">
+                <div className="overflow-hidden rounded-[20px] border border-slate-200 bg-white p-2 shadow-[0_20px_60px_rgba(0,0,0,0.4)] backdrop-blur-2xl">
                   <div className="flex items-center justify-between px-3 pb-3 pt-2">
                     <span className="text-[10px] font-bold uppercase tracking-[1.8px] text-slate-500">
                       Explore Portfolio
                     </span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
                   </div>
 
                   {moreLinks.map((link) => {
@@ -318,11 +318,11 @@ function Navbar() {
                         onClick={handleLinkClick}
                         className={`group flex items-center gap-3 rounded-xl px-3 py-3 transition-all duration-200 ${
                           active
-                            ? "bg-cyan-400/[0.08] text-cyan-300"
-                            : "text-slate-300 hover:bg-white/[0.05] hover:text-white"
+                            ? "bg-blue-50 text-blue-700"
+                            : "text-slate-600 hover:bg-slate-50 hover:text-blue-700"
                         }`}
                       >
-                        <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.06] bg-white/[0.04] text-base text-cyan-400 transition-colors group-hover:border-cyan-400/20 group-hover:bg-cyan-400/10">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-base text-blue-600 transition-colors group-hover:border-blue-200 group-hover:bg-blue-50">
                           {moreIcons[link.name]}
                         </span>
 
@@ -331,7 +331,7 @@ function Navbar() {
                         </span>
 
                         <svg
-                          className="ml-auto h-3.5 w-3.5 text-slate-600 transition-all group-hover:translate-x-0.5 group-hover:text-cyan-400"
+                          className="ml-auto h-3.5 w-3.5 text-slate-600 transition-all group-hover:translate-x-0.5 group-hover:text-blue-600"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
@@ -353,10 +353,10 @@ function Navbar() {
             <a
               href="/admin-pdf-security"
               title="Admin Login"
-              className="group inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[11px] font-medium text-slate-500 transition-all duration-300 hover:bg-white/[0.06] hover:text-slate-200"
+              className="group inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[11px] font-medium text-slate-500 transition-all duration-300 hover:bg-slate-50 hover:text-slate-700"
             >
               <svg
-                className="h-3.5 w-3.5 transition-colors group-hover:text-cyan-400"
+                className="h-3.5 w-3.5 transition-colors group-hover:text-blue-600"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -372,7 +372,7 @@ function Navbar() {
             <a
               href="#contact"
               onClick={handleLinkClick}
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[12px] font-semibold text-slate-950 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-cyan-300 hover:shadow-[0_5px_20px_rgba(34,211,238,0.18)] xl:text-[13px]"
+              className="group inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-[12px] font-semibold text-white shadow-md shadow-blue-600/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-600/25 xl:text-[13px]"
             >
               Let's Talk
 
@@ -397,8 +397,8 @@ function Navbar() {
             onClick={() => setIsMenuOpen((open) => !open)}
             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 lg:hidden ${
               isMenuOpen
-                ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-300"
-                : "border-white/10 bg-white/[0.04] text-slate-200 hover:bg-white/10"
+                ? "border-blue-200 bg-blue-50 text-blue-700"
+                : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-50"
             }`}
           >
             {isMenuOpen ? (
@@ -432,7 +432,7 @@ function Navbar() {
           aria-hidden={!isMenuOpen}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className={`mx-auto mt-2 w-full max-w-[1380px] overflow-hidden rounded-[24px] border border-white/[0.09] bg-slate-950/95 shadow-[0_20px_50px_rgba(0,0,0,0.35)] backdrop-blur-2xl transition-all duration-300 lg:hidden ${
+          className={`mx-auto mt-2 w-full max-w-[1380px] overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.35)] backdrop-blur-2xl transition-all duration-300 lg:hidden ${
             isMenuOpen
               ? "max-h-[85vh] overflow-y-auto p-3 opacity-100"
               : "pointer-events-none max-h-0 border-transparent p-0 opacity-0"
@@ -460,8 +460,8 @@ function Navbar() {
                   aria-current={active ? "location" : undefined}
                   className={`flex items-center justify-between rounded-xl px-4 py-3 text-[13px] font-medium transition-all duration-200 ${
                     active
-                      ? "bg-cyan-400/[0.08] text-cyan-300"
-                      : "text-slate-300 hover:bg-white/[0.05] hover:text-white"
+                      ? "bg-blue-50 text-blue-700"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-blue-700"
                   }`}
                 >
                   <span className="flex items-center gap-3">
@@ -472,18 +472,18 @@ function Navbar() {
                   </span>
 
                   {active && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
                   )}
                 </a>
               );
             })}
 
-            <div className="grid grid-cols-2 gap-2 border-t border-white/[0.08] pt-3">
+            <div className="grid grid-cols-2 gap-2 border-t border-slate-200 pt-3">
               <a
                 href="/admin-pdf-security"
                 tabIndex={isMenuOpen ? 0 : -1}
                 onClick={handleLinkClick}
-                className="flex items-center justify-center gap-2 rounded-xl border border-white/10 px-3 py-3 text-xs font-medium text-slate-400 transition-all hover:bg-white/[0.05] hover:text-white"
+                className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-3 text-xs font-medium text-slate-500 transition-all hover:bg-slate-50 hover:text-blue-700"
               >
                 <svg
                   className="h-4 w-4"
@@ -503,7 +503,7 @@ function Navbar() {
                 href="#contact"
                 tabIndex={isMenuOpen ? 0 : -1}
                 onClick={handleLinkClick}
-                className="flex items-center justify-center gap-2 rounded-xl bg-white px-3 py-3 text-xs font-semibold text-slate-950 transition-all hover:bg-cyan-300"
+                className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 py-3 text-xs font-semibold text-white transition-all hover:bg-blue-700"
               >
                 Let's Talk
                 <span>→</span>
@@ -516,7 +516,7 @@ function Navbar() {
 
             <p className="pb-1 text-center text-[10px] text-slate-600">
               Designed & Developed by{" "}
-              <span className="font-medium text-cyan-400">
+              <span className="font-medium text-blue-600">
                 Divyanshu Singh
               </span>
             </p>
@@ -531,7 +531,7 @@ function Navbar() {
         aria-label="Scroll to top"
         title="Back to top"
         tabIndex={showScrollTop ? 0 : -1}
-        className={`fixed bottom-6 right-5 z-[60] flex h-11 w-11 items-center justify-center rounded-full border border-cyan-400/20 bg-slate-950/90 text-cyan-400 shadow-[0_5px_25px_rgba(0,0,0,0.3)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/50 hover:bg-cyan-400 hover:text-slate-950 hover:shadow-[0_5px_25px_rgba(34,211,238,0.2)] sm:bottom-8 sm:right-8 ${
+        className={`fixed bottom-6 right-5 z-[60] flex h-11 w-11 items-center justify-center rounded-full border border-blue-200 bg-white text-blue-600 shadow-[0_8px_28px_rgba(15,23,42,0.08)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-blue-600 hover:text-white hover:shadow-[0_5px_25px_rgba(34,211,238,0.2)] sm:bottom-8 sm:right-8 ${
           showScrollTop
             ? "translate-y-0 scale-100 opacity-100"
             : "pointer-events-none translate-y-5 scale-75 opacity-0"

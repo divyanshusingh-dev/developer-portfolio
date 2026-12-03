@@ -84,10 +84,10 @@ function Experience() {
     <section
       ref={sectionRef}
       id="experience"
-      className="relative isolate overflow-hidden border-t border-slate-800/80 bg-slate-950 px-5 py-24 sm:px-6 lg:py-28"
+      className="relative isolate overflow-hidden border-t border-slate-200 bg-white px-5 py-24 sm:px-6 lg:py-28"
     >
       {/* Background Effects */}
-      <div className="pointer-events-none absolute -left-48 top-20 -z-10 h-96 w-96 rounded-full bg-cyan-500/[0.07] blur-[130px]" />
+      <div className="pointer-events-none absolute -left-48 top-20 -z-10 h-96 w-96 rounded-full bg-blue-50 blur-[130px]" />
 
       <div className="pointer-events-none absolute -right-48 bottom-0 -z-10 h-96 w-96 rounded-full bg-blue-500/[0.06] blur-[130px]" />
 
@@ -100,23 +100,23 @@ function Experience() {
               : "translate-y-8 opacity-0"
           }`}
         >
-          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-cyan-400/20 bg-cyan-400/[0.06] px-4 py-2">
+          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-blue-200 bg-blue-50 px-4 py-2">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-50" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-600 opacity-50" />
 
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-400" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-600" />
             </span>
 
-            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-300">
+            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-blue-700">
               My Career Journey
             </span>
           </div>
 
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">
+          <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">
             Where I've Worked
           </h2>
 
-          <p className="mt-6 max-w-2xl text-sm leading-8 text-slate-400 sm:text-base">
+          <p className="mt-6 max-w-2xl text-sm leading-8 text-slate-500 sm:text-base">
             Every experience is an opportunity to learn, create, and grow.
             Here's a look at my professional journey and the creative work
             I've been part of.
@@ -126,7 +126,7 @@ function Experience() {
         {/* Timeline */}
         <div className="relative">
           {/* Timeline Vertical Line */}
-          <div className="absolute bottom-0 left-[19px] top-0 hidden w-px bg-gradient-to-b from-cyan-400/80 via-cyan-400/20 to-transparent sm:block" />
+          <div className="absolute bottom-0 left-[19px] top-0 hidden w-px bg-gradient-to-b from-blue-600/80 via-blue-500/20 to-transparent sm:block" />
 
           {/* Timeline Item */}
           <div
@@ -137,21 +137,21 @@ function Experience() {
             }`}
           >
             {/* Timeline Marker */}
-            <div className="absolute left-[9px] top-9 hidden h-[22px] w-[22px] items-center justify-center rounded-full border border-cyan-400/50 bg-slate-950 shadow-[0_0_25px_rgba(34,211,238,0.25)] sm:flex">
-              <span className="h-2.5 w-2.5 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.9)]" />
+            <div className="absolute left-[9px] top-9 hidden h-[22px] w-[22px] items-center justify-center rounded-full border border-blue-200 bg-white shadow-[0_0_25px_rgba(34,211,238,0.25)] sm:flex">
+              <span className="h-2.5 w-2.5 rounded-full bg-blue-600 shadow-[0_0_12px_rgba(34,211,238,0.9)]" />
             </div>
 
             {/* Main Experience Card */}
-            <article className="group relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/50 shadow-[0_20px_70px_rgba(0,0,0,0.2)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-cyan-400/30 hover:shadow-[0_25px_80px_rgba(34,211,238,0.06)]">
+            <article className="group relative overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-[0_20px_70px_rgba(0,0,0,0.2)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_25px_80px_rgba(34,211,238,0.06)]">
               {/* Top Gradient */}
-              <div className="absolute left-0 top-0 h-[2px] w-full bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
+              <div className="absolute left-0 top-0 h-[2px] w-full bg-gradient-to-r from-transparent via-blue-500/70 to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
 
               {/* Card Header */}
               <div className="p-6 sm:p-9 lg:p-10">
                 <div className="flex flex-col justify-between gap-7 md:flex-row md:items-start">
                   <div className="flex gap-5">
                     {/* Company Icon */}
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/[0.07] transition-all duration-300 group-hover:border-cyan-400/40 group-hover:bg-cyan-400/10">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-blue-200 bg-blue-50 transition-all duration-300 group-hover:border-blue-200 group-hover:bg-blue-50">
                       <svg
                         viewBox="0 0 24 24"
                         fill="none"
@@ -159,7 +159,7 @@ function Experience() {
                         strokeWidth="1.5"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className="h-7 w-7 text-cyan-400"
+                        className="h-7 w-7 text-blue-600"
                         aria-hidden="true"
                       >
                         <rect x="3" y="7" width="18" height="14" rx="2" />
@@ -169,15 +169,15 @@ function Experience() {
                     </div>
 
                     <div>
-                      <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-400">
+                      <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-blue-600">
                         Professional Experience
                       </p>
 
-                      <h4 className="text-xl font-medium tracking-tight text-white sm:text-2xl">
+                      <h4 className="text-xl font-medium tracking-tight text-slate-900 sm:text-2xl">
                         Graphic Designer
                       </h4>
 
-                      <p className="mt-3 text-sm font-semibold text-slate-300 sm:text-base">
+                      <p className="mt-3 text-sm font-semibold text-slate-600 sm:text-base">
                         Swami Vivekanand Group of Institutes
                       </p>
 
@@ -194,23 +194,23 @@ function Experience() {
                       Professional Role
                     </span>
 
-                    <span className="rounded-full border border-cyan-400/20 bg-cyan-400/[0.05] px-3.5 py-2 text-xs font-semibold text-cyan-300">
+                    <span className="rounded-full border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-semibold text-blue-700">
                       2+ Years Experience
                     </span>
                   </div>
                 </div>
 
                 {/* Decorative Divider */}
-                <div className="my-8 h-px bg-gradient-to-r from-cyan-400/30 via-slate-700/70 to-transparent" />
+                <div className="my-8 h-px bg-gradient-to-r from-blue-200 via-slate-100 to-transparent" />
 
                 {/* Responsibilities */}
                 <div>
                   <div className="mb-6 flex items-center gap-4">
-                    <h4 className="whitespace-nowrap text-xs font-bold uppercase tracking-[0.17em] text-slate-300">
+                    <h4 className="whitespace-nowrap text-xs font-bold uppercase tracking-[0.17em] text-slate-600">
                       What I Do
                     </h4>
 
-                    <div className="h-px flex-1 bg-slate-800" />
+                    <div className="h-px flex-1 bg-slate-200" />
                   </div>
 
                   <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
@@ -222,16 +222,16 @@ function Experience() {
                           transitionDelay: `${index * 100}ms`,
                         }}
                       >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-800 bg-slate-950 text-[10px] font-bold text-cyan-400 transition-all duration-300 group-hover/item:border-cyan-400/30 group-hover/item:bg-cyan-400/10">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[10px] font-bold text-blue-600 transition-all duration-300 group-hover/item:border-blue-200 group-hover/item:bg-blue-50">
                           {item.number}
                         </div>
 
                         <div>
-                          <h5 className="mb-2 text-sm font-bold text-slate-200 transition-colors group-hover/item:text-cyan-300">
+                          <h5 className="mb-2 text-sm font-bold text-slate-700 transition-colors group-hover/item:text-blue-700">
                             {item.title}
                           </h5>
 
-                          <p className="text-xs leading-7 text-slate-400 sm:text-sm">
+                          <p className="text-xs leading-7 text-slate-500 sm:text-sm">
                             {item.description}
                           </p>
                         </div>
@@ -241,20 +241,20 @@ function Experience() {
                 </div>
 
                 {/* Tools Section */}
-                <div className="mt-9 border-t border-slate-800 pt-7">
+                <div className="mt-9 border-t border-slate-200 pt-7">
                   <div className="mb-4 flex items-center gap-3">
                     <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
                       Tools & Technologies
                     </h4>
 
-                    <div className="h-px flex-1 bg-slate-800" />
+                    <div className="h-px flex-1 bg-slate-200" />
                   </div>
 
                   <div className="flex flex-wrap gap-2">
                     {tools.map((tool) => (
                       <span
                         key={tool}
-                        className="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3.5 py-2 text-[11px] font-medium text-slate-400 transition-all duration-300 hover:border-cyan-400/30 hover:bg-cyan-400/[0.05] hover:text-cyan-300"
+                        className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[11px] font-medium text-slate-500 transition-all duration-300 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
                       >
                         {tool}
                       </span>
@@ -264,12 +264,12 @@ function Experience() {
               </div>
 
               {/* Card Footer */}
-              <div className="flex flex-col gap-2 border-t border-slate-800 bg-slate-950/40 px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-9">
+              <div className="flex flex-col gap-2 border-t border-slate-200 bg-white px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-9">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-500">
                   Focused on Creativity & Quality
                 </span>
 
-                <span className="text-xs font-semibold text-cyan-400">
+                <span className="text-xs font-semibold text-blue-600">
                   Design · Branding · Visual Communication
                 </span>
               </div>
@@ -288,12 +288,12 @@ function Experience() {
           {highlights.map((item) => (
             <div
               key={item.number}
-              className="group relative isolate overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/30 hover:bg-slate-900/70"
+              className="group relative isolate overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-slate-100"
             >
               {/* Decorative Number - FIXED */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-3 top-2 z-0 select-none text-5xl font-black leading-none text-cyan-400/[0.07] transition-colors duration-300 group-hover:text-cyan-400/[0.12] sm:right-4 sm:top-3 sm:text-6xl"
+                className="pointer-events-none absolute right-3 top-2 z-0 select-none text-5xl font-black leading-none text-blue-600/[0.07] transition-colors duration-300 group-hover:text-blue-600/[0.12] sm:right-4 sm:top-3 sm:text-6xl"
               >
                 {item.number}
               </span>
@@ -304,7 +304,7 @@ function Experience() {
                   {item.label}
                 </p>
 
-                <h4 className="mt-4 text-lg font-medium text-white transition-colors group-hover:text-cyan-300">
+                <h4 className="mt-4 text-lg font-medium text-slate-900 transition-colors group-hover:text-blue-700">
                   {item.value}
                 </h4>
 
@@ -312,7 +312,7 @@ function Experience() {
                   {item.detail}
                 </p>
 
-                <div className="mt-5 h-px w-10 bg-cyan-400/50 transition-all duration-300 group-hover:w-full" />
+                <div className="mt-5 h-px w-10 bg-blue-50 transition-all duration-300 group-hover:w-full" />
               </div>
             </div>
           ))}

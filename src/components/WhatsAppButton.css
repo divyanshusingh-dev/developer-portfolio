@@ -161,8 +161,8 @@
   border: 1px solid rgba(148, 163, 184, 0.2);
   border-radius: 18px;
 
-  color: #e2e8f0;
-  background: #0f172a;
+  color: #0f172a;
+  background: #ffffff;
 
   box-shadow:
     0 20px 60px rgba(0, 0, 0, 0.35),
@@ -304,7 +304,7 @@
       rgba(37, 211, 102, 0.07),
       transparent 55%
     ),
-    #0f172a;
+    #ffffff;
 }
 
 .whatsapp-time {
@@ -320,8 +320,8 @@
   border: 1px solid rgba(148, 163, 184, 0.1);
   border-radius: 4px 14px 14px 14px;
 
-  color: #e2e8f0;
-  background: #1e293b;
+  color: #334155;
+  background: #f1f5f9;
 
   font-size: 12px;
   line-height: 1.7;

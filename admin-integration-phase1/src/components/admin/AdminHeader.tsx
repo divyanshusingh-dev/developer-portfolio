@@ -8,13 +8,13 @@ export default function AdminHeader({ adminRole, adminEmail, onLogout }: AdminHe
   return (
     <header className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cyan-400">
+        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-blue-600">
           Administration
         </p>
         <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
           PDF Security &amp; Education Manager
         </h1>
-        <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-400">
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-500">
           Upload or replace a PDF, control portfolio visibility, manage passwords and maintain semester SGPA data without editing source code.
         </p>
         <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-slate-600">
@@ -25,7 +25,7 @@ export default function AdminHeader({ adminRole, adminEmail, onLogout }: AdminHe
       <button
         type="button"
         onClick={onLogout}
-        className="w-fit rounded-xl border border-slate-700 px-4 py-2.5 text-sm font-semibold text-slate-300 transition hover:border-slate-500 hover:text-white"
+        className="w-fit rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-blue-300 hover:text-blue-700"
       >
         Logout
       </button>

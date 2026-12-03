@@ -111,14 +111,14 @@ function About() {
     <section
       ref={sectionRef}
       id="about"
-      className="about-premium relative isolate overflow-hidden border-t border-white/[0.07] bg-[#080b12] px-4 py-24 sm:px-6 sm:py-28 lg:px-8 lg:py-32"
+      className="about-premium relative isolate overflow-hidden border-t border-slate-200 bg-white px-4 py-24 sm:px-6 sm:py-28 lg:px-8 lg:py-32"
     >
       {/* Dynamic background atmosphere */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="about-orb about-orb-cyan absolute -left-48 top-10 h-[420px] w-[420px] rounded-full bg-cyan-500/[0.07] blur-[120px]" />
+        <div className="about-orb about-orb-cyan absolute -left-48 top-10 h-[420px] w-[420px] rounded-full bg-blue-50 blur-[120px]" />
 
         <div className="about-orb about-orb-purple absolute -right-48 top-[35%] h-[460px] w-[460px] rounded-full bg-violet-600/[0.075] blur-[140px]" />
 
@@ -133,7 +133,7 @@ function About() {
           }}
         />
 
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/30 to-transparent" />
       </div>
 
       <div className="mx-auto max-w-6xl">
@@ -144,16 +144,16 @@ function About() {
         >
           <div className="max-w-3xl">
             <div className="mb-6 flex items-center gap-3">
-              <span className="about-heading-line h-px w-8 bg-cyan-400" />
+              <span className="about-heading-line h-px w-8 bg-blue-600" />
 
-              <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-cyan-300">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-blue-700">
                 A little introduction
               </span>
 
-              <span className="about-status-dot h-1.5 w-1.5 rounded-full bg-cyan-400" />
+              <span className="about-status-dot h-1.5 w-1.5 rounded-full bg-blue-600" />
             </div>
 
-            <h2 className="text-4xl font-semibold leading-[1.08] tracking-[-0.055em] text-white sm:text-5xl md:text-6xl">
+            <h2 className="text-4xl font-semibold leading-[1.08] tracking-[-0.055em] text-slate-900 sm:text-5xl md:text-6xl">
               Beyond the
               <br />
 
@@ -164,13 +164,13 @@ function About() {
           </div>
 
           <div className="max-w-xs md:pb-2">
-            <p className="text-sm leading-7 text-slate-400 sm:text-base">
+            <p className="text-sm leading-7 text-slate-500 sm:text-base">
               A curious mind, a growing skill set, and a passion for creating
               digital experiences that make a difference.
             </p>
 
             <div className="mt-5 flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+              <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
 
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
                 Introduction / 001
@@ -183,8 +183,8 @@ function About() {
         <div className="grid gap-14 lg:grid-cols-[1.35fr_0.8fr] lg:gap-20">
           {/* Story */}
           <div data-reveal className="about-reveal about-delay-1">
-            <div className="mb-8 flex items-center justify-between border-b border-white/[0.09] pb-4">
-              <span className="text-xs font-medium uppercase tracking-[0.18em] text-slate-300">
+            <div className="mb-8 flex items-center justify-between border-b border-slate-200 pb-4">
+              <span className="text-xs font-medium uppercase tracking-[0.18em] text-slate-600">
                 My Story
               </span>
 
@@ -193,12 +193,12 @@ function About() {
               </span>
             </div>
 
-            <h3 className="max-w-2xl text-2xl font-medium leading-snug tracking-tight text-white sm:text-3xl">
+            <h3 className="max-w-2xl text-2xl font-medium leading-snug tracking-tight text-slate-900 sm:text-3xl">
               I enjoy building things that bring{" "}
               <span className="about-muted-text">ideas to life.</span>
             </h3>
 
-            <div className="mt-7 max-w-2xl space-y-5 text-sm leading-8 text-slate-400 sm:text-[15px]">
+            <div className="mt-7 max-w-2xl space-y-5 text-sm leading-8 text-slate-500 sm:text-[15px]">
               <p>
                 I'm a BCA student and aspiring software developer interested
                 in creating modern, responsive, and user-friendly web
@@ -234,7 +234,7 @@ function About() {
                   <span
                     key={technology}
                     style={{ "--tag-index": index } as React.CSSProperties}
-                    className="about-tech rounded-full border border-white/[0.09] bg-white/[0.025] px-3.5 py-2 text-xs text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-cyan-400/[0.07] hover:text-cyan-200"
+                    className="about-tech rounded-full border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-600 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
                   >
                     {technology}
                   </span>
@@ -243,9 +243,9 @@ function About() {
             </div>
 
             {/* Personal principle */}
-            <div className="about-principle mt-12 flex items-start gap-4 border-l-2 border-cyan-400/50 pl-5 transition-colors duration-300 hover:border-violet-400">
+            <div className="about-principle mt-12 flex items-start gap-4 border-l-2 border-blue-200 pl-5 transition-colors duration-300 hover:border-violet-400">
               <div>
-                <p className="text-sm font-medium text-white">
+                <p className="text-sm font-medium text-slate-900">
                   Learn with curiosity. Build with purpose.
                 </p>
 
@@ -259,14 +259,14 @@ function About() {
 
           {/* Profile details */}
           <aside data-reveal className="about-reveal about-delay-2">
-            <div className="flex h-full flex-col border-t border-white/[0.12] pt-6">
+            <div className="flex h-full flex-col border-t border-slate-200 pt-6">
               <div className="mb-8 flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-cyan-300">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-blue-700">
                     The essentials
                   </p>
 
-                  <h3 className="mt-2 text-2xl font-medium tracking-tight text-white">
+                  <h3 className="mt-2 text-2xl font-medium tracking-tight text-slate-900">
                     At a glance.
                   </h3>
                 </div>
@@ -282,7 +282,7 @@ function About() {
                     key={detail.number}
                     className="about-detail group grid grid-cols-[36px_1fr] gap-3 py-6 transition-all duration-300 first:pt-2 hover:translate-x-1"
                   >
-                    <span className="pt-1 font-mono text-[10px] text-slate-600 transition-colors duration-300 group-hover:text-cyan-300">
+                    <span className="pt-1 font-mono text-[10px] text-slate-600 transition-colors duration-300 group-hover:text-blue-700">
                       {detail.number}
                     </span>
 
@@ -291,7 +291,7 @@ function About() {
                         {detail.label}
                       </p>
 
-                      <p className="mt-2 text-sm font-medium leading-6 text-slate-200 transition-colors duration-300 group-hover:text-white">
+                      <p className="mt-2 text-sm font-medium leading-6 text-slate-700 transition-colors duration-300 group-hover:text-blue-700">
                         {detail.value}
                       </p>
                     </div>
@@ -300,7 +300,7 @@ function About() {
               </div>
 
               {/* Philosophy panel */}
-              <div className="about-philosophy relative mt-7 overflow-hidden border border-white/[0.08] bg-white/[0.02] p-5 transition-all duration-500 hover:border-green-400/25 hover:bg-white/[0.035] sm:p-6">
+              <div className="about-philosophy relative mt-7 overflow-hidden border border-slate-200 bg-slate-50 p-5 transition-all duration-500 hover:border-green-400/25 hover:bg-slate-50 sm:p-6">
                 <div className="about-line absolute left-0 top-0 h-px w-1/3 bg-gradient-to-r from-green-400 to-green-400" />
 
                 <div className="about-corner absolute right-0 top-0 h-16 w-16 border-r border-t border-green-400/20" />
@@ -309,7 +309,7 @@ function About() {
                   The mindset
                 </p>
 
-                <p className="mt-4 text-lg font-medium leading-7 tracking-tight text-white">
+                <p className="mt-4 text-lg font-medium leading-7 tracking-tight text-slate-900">
                   Small details.
                   <br />
                   Thoughtful solutions.
@@ -333,7 +333,7 @@ function About() {
         {/* Bottom information strip */}
         <div
           data-reveal
-          className="about-reveal about-delay-3 mt-20 border-y border-white/[0.09] py-7 sm:mt-24 sm:py-8"
+          className="about-reveal about-delay-3 mt-20 border-y border-slate-200 py-7 sm:mt-24 sm:py-8"
         >
           <div className="grid gap-7 sm:grid-cols-3 sm:gap-5">
             <div className="about-bottom-item group">
@@ -341,28 +341,28 @@ function About() {
                 My approach
               </p>
 
-              <p className="mt-2 text-sm font-medium text-slate-200 transition-colors duration-300 group-hover:text-cyan-200">
-                Understand <span className="text-cyan-400">→</span> Create{" "}
-                <span className="text-cyan-400">→</span> Refine
+              <p className="mt-2 text-sm font-medium text-slate-700 transition-colors duration-300 group-hover:text-blue-700">
+                Understand <span className="text-blue-600">→</span> Create{" "}
+                <span className="text-blue-600">→</span> Refine
               </p>
             </div>
 
-            <div className="about-bottom-item group sm:border-l sm:border-white/[0.08] sm:pl-6">
+            <div className="about-bottom-item group sm:border-l sm:border-slate-200 sm:pl-6">
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
                 My focus
               </p>
 
-              <p className="mt-2 text-sm font-medium text-slate-200 transition-colors duration-300 group-hover:text-cyan-200">
+              <p className="mt-2 text-sm font-medium text-slate-700 transition-colors duration-300 group-hover:text-blue-700">
                 Modern Web Applications
               </p>
             </div>
 
-            <div className="about-bottom-item group sm:border-l sm:border-white/[0.08] sm:pl-6">
+            <div className="about-bottom-item group sm:border-l sm:border-slate-200 sm:pl-6">
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
                 My direction
               </p>
 
-              <p className="mt-2 text-sm font-medium text-slate-200 transition-colors duration-300 group-hover:text-cyan-200">
+              <p className="mt-2 text-sm font-medium text-slate-700 transition-colors duration-300 group-hover:text-blue-700">
                 Learn. Build. Evolve.
               </p>
             </div>

@@ -50,7 +50,7 @@ function Projects() {
     <section
       id="projects"
       ref={sectionRef}
-      className="relative isolate overflow-hidden border-t border-slate-800/70 bg-[#030817] px-5 py-20 sm:px-8 sm:py-24"
+      className="relative isolate overflow-hidden border-t border-slate-200 bg-white px-5 py-20 sm:px-8 sm:py-24"
     >
       {/* Background grid */}
       <div
@@ -65,7 +65,7 @@ function Projects() {
 
       <div
         aria-hidden="true"
-        className="project-ambient pointer-events-none absolute left-1/4 top-20 -z-10 h-80 w-80 rounded-full bg-cyan-500/[0.07] blur-[110px]"
+        className="project-ambient pointer-events-none absolute left-1/4 top-20 -z-10 h-80 w-80 rounded-full bg-blue-50 blur-[110px]"
       />
 
       <div
@@ -78,17 +78,17 @@ function Projects() {
         <div className="project-reveal mb-14 flex flex-col justify-between gap-6 md:mb-16 lg:flex-row lg:items-end">
           <div>
             <div className="mb-5 inline-flex items-center gap-3">
-              <span className="h-px w-8 bg-cyan-400" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-cyan-300">
+              <span className="h-px w-8 bg-blue-600" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-blue-700">
                 Selected Work
               </span>
             </div>
 
-            <h2 className="max-w-3xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
+            <h2 className="max-w-3xl text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
               Turning ideas into digital experiences.
             </h2>
 
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
               A selection of projects showcasing my approach to
               development, interface design, and practical
               problem-solving.
@@ -99,7 +99,7 @@ function Projects() {
             href="https://github.com/divyanshusingh-dev"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-700 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-white transition hover:border-cyan-400/50 hover:bg-cyan-400/[0.06] hover:text-cyan-300"
+            className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-semibold text-slate-900 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
           >
             Explore GitHub <span aria-hidden="true">↗</span>
           </a>
@@ -129,9 +129,9 @@ function Projects() {
             return (
               <article
                 key={project.title}
-                className={`project-reveal project-card group relative overflow-hidden rounded-2xl border border-slate-800/90 bg-[#050b1d]/90 transition-all duration-500 hover:-translate-y-1 hover:border-cyan-400/30 hover:shadow-2xl hover:shadow-cyan-950/20 ${
+                className={`project-reveal project-card group relative overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-500 hover:-translate-y-1 hover:border-blue-200 hover:shadow-2xl hover:shadow-cyan-950/20 ${
                   isFeatured
-                    ? "project-card-featured border-cyan-400/30"
+                    ? "project-card-featured border-blue-200"
                     : ""
                 }`}
                 style={{
@@ -144,7 +144,7 @@ function Projects() {
                 {/* Top gradient */}
                 <div
                   aria-hidden="true"
-                  className="project-gradient absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 opacity-70 transition-opacity group-hover:opacity-100"
+                  className="project-gradient absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-blue-600 via-blue-500 to-purple-500 opacity-70 transition-opacity group-hover:opacity-100"
                 />
 
                 <div className="grid min-w-0 grid-cols-1 lg:grid-cols-[1.15fr_0.85fr]">
@@ -152,13 +152,13 @@ function Projects() {
                   <div className="relative flex min-w-0 flex-col justify-center p-6 sm:p-9 lg:p-12">
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute right-5 top-2 select-none text-8xl font-black tracking-tighter text-white/[0.025] sm:right-8 sm:text-9xl"
+                      className="pointer-events-none absolute right-5 top-2 select-none text-8xl font-black tracking-tighter text-slate-900/[0.04] sm:right-8 sm:text-9xl"
                     >
                       {number}
                     </span>
 
                     <div className="relative mb-6 flex flex-wrap items-center gap-3">
-                      <span className="text-[11px] font-bold uppercase tracking-[0.23em] text-cyan-300">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.23em] text-blue-700">
                         {project.label || `Project ${number}`}
                       </span>
 
@@ -169,11 +169,11 @@ function Projects() {
                       </span>
                     </div>
 
-                    <h3 className="relative max-w-xl break-words text-2xl font-bold leading-tight tracking-tight text-white transition-colors group-hover:text-cyan-100 sm:text-3xl">
+                    <h3 className="relative max-w-xl break-words text-2xl font-bold leading-tight tracking-tight text-slate-900 transition-colors group-hover:text-blue-800 sm:text-3xl">
                       {project.title}
                     </h3>
 
-                    <p className="mt-5 max-w-xl break-words text-sm leading-7 text-slate-400 sm:text-base">
+                    <p className="mt-5 max-w-xl break-words text-sm leading-7 text-slate-500 sm:text-base">
                       {project.description}
                     </p>
 
@@ -187,7 +187,7 @@ function Projects() {
                         {project.technologies.map((technology) => (
                           <span
                             key={technology}
-                            className="project-tech rounded-full border border-slate-700/80 bg-slate-900/80 px-3.5 py-2 text-[11px] font-semibold text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-cyan-300"
+                            className="project-tech rounded-full border border-slate-200 bg-slate-100 px-3.5 py-2 text-[11px] font-semibold text-slate-600 transition-colors hover:border-blue-200 hover:text-blue-700"
                           >
                             {technology}
                           </span>
@@ -202,7 +202,7 @@ function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`View ${project.title} source code on GitHub`}
-                        className="inline-flex items-center gap-2 rounded-full border border-slate-600 bg-white/[0.02] px-5 py-3 text-xs font-bold text-white transition-all hover:border-cyan-400/50 hover:bg-cyan-400/[0.06] hover:text-cyan-300"
+                        className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-5 py-3 text-xs font-bold text-slate-900 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
                       >
                         <svg
                           viewBox="0 0 24 24"
@@ -222,7 +222,7 @@ function Projects() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`View ${project.title} live demo`}
-                          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-3 text-xs font-bold text-slate-950 transition hover:from-cyan-300 hover:to-blue-400"
+                          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-blue-500 px-5 py-3 text-xs font-bold text-slate-950 transition hover:from-blue-500 hover:to-blue-400"
                         >
                           Live Demo <span aria-hidden="true">↗</span>
                         </a>
@@ -231,7 +231,7 @@ function Projects() {
                   </div>
 
                   {/* Preview and code editor */}
-                  <div className="relative flex min-w-0 flex-col justify-center gap-5 overflow-hidden border-t border-slate-800/80 bg-[#070d20]/80 p-5 sm:p-8 lg:border-l lg:border-t-0 lg:p-8">
+                  <div className="relative flex min-w-0 flex-col justify-center gap-5 overflow-hidden border-t border-slate-200 bg-white p-5 sm:p-8 lg:border-l lg:border-t-0 lg:p-8">
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 opacity-[0.12]"
@@ -243,8 +243,8 @@ function Projects() {
                     />
 
                     {/* Website screenshot */}
-                    <div className="project-preview relative overflow-hidden rounded-xl border border-slate-700/80 bg-[#020617] shadow-xl transition-transform duration-500 group-hover:scale-[1.01]">
-                      <div className="flex h-10 items-center justify-between border-b border-slate-800 px-4">
+                    <div className="project-preview relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50 shadow-xl transition-transform duration-500 group-hover:scale-[1.01]">
+                      <div className="flex h-10 items-center justify-between border-b border-slate-200 px-4">
                         <div className="flex items-center gap-1.5">
                           <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
                           <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
@@ -274,15 +274,15 @@ function Projects() {
                       ) : (
                         <div className="flex aspect-[16/10] flex-col justify-between p-5 sm:p-7">
                           <div>
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-400">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-blue-600">
                               Project Preview
                             </p>
 
-                            <h4 className="mt-4 break-words text-xl font-bold text-white sm:text-2xl">
+                            <h4 className="mt-4 break-words text-xl font-bold text-slate-900 sm:text-2xl">
                               {project.title}
                             </h4>
 
-                            <p className="mt-3 line-clamp-3 text-xs leading-6 text-slate-400">
+                            <p className="mt-3 line-clamp-3 text-xs leading-6 text-slate-500">
                               {project.description}
                             </p>
                           </div>
@@ -293,7 +293,7 @@ function Projects() {
                               .map((tech) => (
                                 <span
                                   key={tech}
-                                  className="rounded-md border border-cyan-400/20 bg-cyan-400/[0.05] px-2.5 py-1.5 text-[10px] text-cyan-200"
+                                  className="rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-[10px] text-blue-700"
                                 >
                                   {tech}
                                 </span>
@@ -304,8 +304,8 @@ function Projects() {
                     </div>
 
                     {/* Code editor panel */}
-                    <div className="project-editor relative overflow-hidden rounded-xl border border-slate-700/80 bg-[#030817] shadow-xl">
-                      <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+                    <div className="project-editor relative overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
+                      <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
                         <div className="flex items-center gap-2">
                           <span className="h-2 w-2 rounded-full bg-rose-400" />
                           <span className="h-2 w-2 rounded-full bg-amber-400" />
@@ -319,20 +319,20 @@ function Projects() {
 
                       <div className="space-y-3 overflow-hidden p-4 font-mono text-[10px] leading-5 sm:p-5 sm:text-[11px]">
                         <p>
-                          <span className="text-purple-400">const</span>{" "}
-                          <span className="text-cyan-300">project</span>{" "}
-                          <span className="text-slate-400">= {"{"}</span>
+                          <span className="text-violet-600">const</span>{" "}
+                          <span className="text-blue-700">project</span>{" "}
+                          <span className="text-slate-500">= {"{"}</span>
                         </p>
 
                         {previewLines.map((line) => (
                           <div key={line.key} className="pl-4">
-                            <span className="text-slate-400">
+                            <span className="text-slate-500">
                               {line.key}:{" "}
                             </span>
 
                             {Array.isArray(line.value) ? (
                               <div className="pl-3">
-                                <span className="text-purple-300">[</span>
+                                <span className="text-violet-700">[</span>
 
                                 {line.value.slice(0, 4).map((tech) => (
                                   <div key={tech} className="pl-3">
@@ -349,7 +349,7 @@ function Projects() {
                                   </div>
                                 )}
 
-                                <span className="text-purple-300">]</span>
+                                <span className="text-violet-700">]</span>
                               </div>
                             ) : (
                               <span className="break-words text-emerald-300">
@@ -366,7 +366,7 @@ function Projects() {
                     </div>
 
                     {/* Case study number */}
-                    <div className="relative flex items-center justify-between border-t border-slate-800/70 pt-4">
+                    <div className="relative flex items-center justify-between border-t border-slate-200 pt-4">
                       <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-slate-500">
                         Case Study
                       </span>
@@ -383,7 +383,7 @@ function Projects() {
         </div>
 
         {/* Footer */}
-        <div className="project-reveal mt-12 flex flex-col gap-4 border-t border-slate-800/80 pt-7 sm:flex-row sm:items-center sm:justify-between">
+        <div className="project-reveal mt-12 flex flex-col gap-4 border-t border-slate-200 pt-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs leading-6 text-slate-500">
             Continuously learning, creating, and building better digital
             experiences.
@@ -393,7 +393,7 @@ function Projects() {
             href="https://github.com/divyanshusingh-dev"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-fit items-center gap-2 text-xs font-semibold text-cyan-400 transition hover:text-white"
+            className="inline-flex w-fit items-center gap-2 text-xs font-semibold text-blue-600 transition hover:text-blue-700"
           >
             More on GitHub <span aria-hidden="true">↗</span>
           </a>

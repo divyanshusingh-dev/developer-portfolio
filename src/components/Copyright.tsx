@@ -35,10 +35,10 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative isolate overflow-hidden border-t border-white/[0.08] bg-[#020617] text-slate-300">
+    <footer className="relative isolate overflow-hidden border-t border-slate-200 bg-slate-50 text-slate-600">
       {/* Background glow */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -left-32 -top-20 h-64 w-64 rounded-full bg-cyan-500/[0.07] blur-[100px] sm:h-96 sm:w-96" />
+        <div className="absolute -left-32 -top-20 h-64 w-64 rounded-full bg-blue-50 blur-[100px] sm:h-96 sm:w-96" />
         <div className="absolute -right-32 top-1/3 h-64 w-64 rounded-full bg-blue-600/[0.06] blur-[110px] sm:h-96 sm:w-96" />
       </div>
 
@@ -51,22 +51,22 @@ const Footer = () => {
               to="/"
               className="group inline-flex max-w-full items-center gap-3"
             >
-              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-300/25 bg-gradient-to-br from-cyan-300/15 to-blue-500/10 text-base font-black text-white transition duration-300 group-hover:border-cyan-300/50 sm:h-14 sm:w-14 sm:rounded-2xl sm:text-lg">
-                D<span className="text-cyan-300">S</span>
-                <span className="absolute -bottom-1 -right-1 h-3 w-3 rounded-full border-2 border-[#020617] bg-cyan-300" />
+              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-gradient-to-br from-blue-100 to-blue-50 text-base font-black text-slate-900 transition duration-300 group-hover:border-blue-200 sm:h-14 sm:w-14 sm:rounded-2xl sm:text-lg">
+                D<span className="text-blue-700">S</span>
+                <span className="absolute -bottom-1 -right-1 h-3 w-3 rounded-full border-2 border-white bg-blue-600" />
               </span>
 
               <span className="min-w-0">
-                <span className="block break-words text-base font-bold tracking-tight text-white sm:text-lg">
+                <span className="block break-words text-base font-bold tracking-tight text-slate-900 sm:text-lg">
                   Divyanshu Singh
                 </span>
-                <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.18em] text-cyan-400 sm:text-[10px] sm:tracking-[0.25em]">
+                <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.18em] text-blue-600 sm:text-[10px] sm:tracking-[0.25em]">
                   Software Developer
                 </span>
               </span>
             </Link>
 
-            <p className="mt-5 max-w-sm text-sm leading-6 text-slate-400 sm:mt-7 sm:leading-7">
+            <p className="mt-5 max-w-sm text-sm leading-6 text-slate-500 sm:mt-7 sm:leading-7">
               Building digital experiences with thoughtful design, clean code,
               and a passion for learning new technologies.
             </p>
@@ -76,9 +76,9 @@ const Footer = () => {
               href="https://mail.google.com/mail/?view=cm&fs=1&to=divyanshusingh2006r@gmail.com&su=Portfolio%20Inquiry"
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-5 inline-flex max-w-full items-center gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 py-2.5 text-sm text-slate-200 transition hover:border-cyan-300/30 hover:bg-cyan-300/[0.05] hover:text-cyan-300 sm:mt-6 sm:gap-3 sm:px-4"
+              className="group mt-5 inline-flex max-w-full items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 sm:mt-6 sm:gap-3 sm:px-4"
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-300/[0.08] text-base text-cyan-300">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-base text-blue-700">
                 @
               </span>
               <span className="min-w-0">Let’s talk about your idea</span>
@@ -102,9 +102,9 @@ const Footer = () => {
     <a
       key={item.label}
       href={item.href}
-      className="group flex min-w-0 items-center gap-2 text-xs text-slate-400 transition hover:text-cyan-300 sm:gap-3 sm:text-sm"
+      className="group flex min-w-0 items-center gap-2 text-xs text-slate-500 transition hover:text-blue-700 sm:gap-3 sm:text-sm"
     >
-      <span className="w-4 shrink-0 font-mono text-[9px] text-slate-600 group-hover:text-cyan-400">
+      <span className="w-4 shrink-0 font-mono text-[9px] text-slate-600 group-hover:text-blue-600">
         0{index + 1}
       </span>
       <span>{item.label}</span>
@@ -119,7 +119,7 @@ const Footer = () => {
               Find me online
             </p>
 
-            <p className="mb-4 max-w-xs text-sm leading-6 text-slate-400 sm:mb-5">
+            <p className="mb-4 max-w-xs text-sm leading-6 text-slate-500 sm:mb-5">
               Connect with me, explore my work, and discover what I’m building.
             </p>
 
@@ -128,11 +128,11 @@ const Footer = () => {
                 href="https://github.com/divyanshusingh-dev"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group min-w-0 rounded-xl border border-white/[0.09] bg-white/[0.025] p-3 transition hover:border-cyan-300/30 hover:bg-cyan-300/[0.04] sm:p-4"
+                className="group min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-3 transition hover:border-blue-200 hover:bg-blue-50 sm:p-4"
               >
-                <span className="flex items-center justify-between gap-1 text-sm font-semibold text-white">
+                <span className="flex items-center justify-between gap-1 text-sm font-semibold text-slate-900">
                   GitHub
-                  <span className="text-slate-500 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-300">
+                  <span className="text-slate-500 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-700">
                     ↗
                   </span>
                 </span>
@@ -145,11 +145,11 @@ const Footer = () => {
                 href="https://linkedin.com/in/divyanshusingh077"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group min-w-0 rounded-xl border border-white/[0.09] bg-white/[0.025] p-3 transition hover:border-cyan-300/30 hover:bg-cyan-300/[0.04] sm:p-4"
+                className="group min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-3 transition hover:border-blue-200 hover:bg-blue-50 sm:p-4"
               >
-                <span className="flex items-center justify-between gap-1 text-sm font-semibold text-white">
+                <span className="flex items-center justify-between gap-1 text-sm font-semibold text-slate-900">
                   LinkedIn
-                  <span className="text-slate-500 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-300">
+                  <span className="text-slate-500 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-700">
                     ↗
                   </span>
                 </span>
@@ -164,33 +164,33 @@ const Footer = () => {
         {/* Copyright & Legal panel */}
         <section
           aria-labelledby="footer-legal-heading"
-          className="overflow-hidden rounded-2xl border border-cyan-300/15 bg-[#07111f]/90"
+          className="overflow-hidden rounded-2xl border border-blue-200 bg-white"
         >
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-cyan-300/70 to-transparent" />
+          <div className="h-px w-full bg-gradient-to-r from-transparent via-blue-500/70 to-transparent" />
 
           <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr]">
             {/* Legal introduction */}
-            <div className="relative min-w-0 overflow-hidden border-b border-white/[0.07] p-5 sm:p-7 lg:border-b-0 lg:border-r">
-              <div className="pointer-events-none absolute -right-3 -top-5 select-none text-[100px] font-black leading-none text-cyan-300/[0.035] sm:text-[150px]">
+            <div className="relative min-w-0 overflow-hidden border-b border-slate-200 p-5 sm:p-7 lg:border-b-0 lg:border-r">
+              <div className="pointer-events-none absolute -right-3 -top-5 select-none text-[100px] font-black leading-none text-blue-700/[0.035] sm:text-[150px]">
                 ©
               </div>
 
               <div className="relative">
-                <p className="mb-3 inline-flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.2em] text-cyan-300 sm:mb-4 sm:text-[10px] sm:tracking-[0.25em]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
+                <p className="mb-3 inline-flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.2em] text-blue-700 sm:mb-4 sm:text-[10px] sm:tracking-[0.25em]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
                   Copyright & Legal Info
                 </p>
 
                 <h2
                   id="footer-legal-heading"
-                  className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl"
+                  className="text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-3xl"
                 >
                   Your rights.
                   <br />
                   <span className="text-slate-500">Our transparency.</span>
                 </h2>
 
-                <p className="mt-3 max-w-sm text-sm leading-6 text-slate-400 sm:mt-4 sm:leading-7">
+                <p className="mt-3 max-w-sm text-sm leading-6 text-slate-500 sm:mt-4 sm:leading-7">
                   Find details about content ownership, privacy practices, and
                   the terms that apply to this website.
                 </p>
@@ -215,14 +215,14 @@ const Footer = () => {
                   <Link
                     key={item.to}
                     to={item.to}
-                    className="group flex min-w-0 items-center gap-3 rounded-xl border border-transparent px-3 py-3 transition hover:border-white/[0.07] hover:bg-white/[0.025] sm:gap-4 sm:py-4"
+                    className="group flex min-w-0 items-center gap-3 rounded-xl border border-transparent px-3 py-3 transition hover:border-slate-200 hover:bg-slate-50 sm:gap-4 sm:py-4"
                   >
                     <span className="shrink-0 font-mono text-[10px] text-cyan-500/70 sm:text-xs">
                       {item.number}
                     </span>
 
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold text-slate-200 transition group-hover:text-cyan-300">
+                      <span className="block text-sm font-semibold text-slate-700 transition group-hover:text-blue-700">
                         {item.label}
                       </span>
                       <span className="mt-1 block text-xs leading-5 text-slate-500">
@@ -230,7 +230,7 @@ const Footer = () => {
                       </span>
                     </span>
 
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.08] text-sm text-slate-500 transition group-hover:border-cyan-300/30 group-hover:bg-cyan-300/[0.08] group-hover:text-cyan-300 sm:h-8 sm:w-8">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 text-sm text-slate-500 transition group-hover:border-blue-200 group-hover:bg-blue-50 group-hover:text-blue-700 sm:h-8 sm:w-8">
                       ↗
                     </span>
                   </Link>
@@ -241,12 +241,12 @@ const Footer = () => {
         </section>
 
         {/* Bottom bar */}
-        <div className="mt-6 flex flex-col gap-3 border-t border-white/[0.07] py-5 sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:py-6">
+        <div className="mt-6 flex flex-col gap-3 border-t border-slate-200 py-5 sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:py-6">
           <p className="text-xs leading-6 text-slate-500 sm:text-sm">
             © {year}{" "}
             <Link
               to="/copyright"
-              className="font-semibold text-slate-300 transition hover:text-cyan-300"
+              className="font-semibold text-slate-600 transition hover:text-blue-700"
             >
               Divyanshu Singh
             </Link>
@@ -257,7 +257,7 @@ const Footer = () => {
             <span>Designed with purpose.</span>
             <a
               href="#home"
-              className="font-medium text-cyan-400 transition hover:text-cyan-200"
+              className="font-medium text-blue-600 transition hover:text-blue-700"
             >
               Back to top ↑
             </a>

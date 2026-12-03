@@ -98,20 +98,20 @@ function Skills() {
     <section
       ref={sectionRef}
       id="skills"
-      className="skills-premium relative isolate overflow-hidden border-t border-white/[0.07] bg-[#080b12] px-4 py-24 sm:px-6 sm:py-28 lg:px-8"
+      className="skills-premium relative isolate overflow-hidden border-t border-slate-200 bg-white px-4 py-24 sm:px-6 sm:py-28 lg:px-8"
     >
       {/* Ambient background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="skills-orb skills-orb-cyan absolute -left-40 top-10 h-80 w-80 rounded-full bg-cyan-500/[0.07] blur-[120px]" />
+        <div className="skills-orb skills-orb-cyan absolute -left-40 top-10 h-80 w-80 rounded-full bg-blue-50 blur-[120px]" />
 
         <div className="skills-orb skills-orb-purple absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-violet-500/[0.07] blur-[130px]" />
 
         <div className="skills-grid absolute inset-0" />
 
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/25 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/25 to-transparent" />
       </div>
 
       <div className="mx-auto max-w-6xl">
@@ -122,14 +122,14 @@ function Skills() {
         >
           <div className="max-w-3xl">
             <div className="mb-5 flex items-center gap-3">
-              <span className="h-px w-8 bg-cyan-400" />
+              <span className="h-px w-8 bg-blue-600" />
 
-              <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-cyan-300">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-blue-700">
                 Skills & Technologies
               </p>
             </div>
 
-            <h2 className="text-3xl font-semibold leading-tight tracking-[-0.045em] text-white sm:text-4xl md:text-5xl">
+            <h2 className="text-3xl font-semibold leading-tight tracking-[-0.045em] text-slate-900 sm:text-4xl md:text-5xl">
               Tools of my
              
 
@@ -138,7 +138,7 @@ function Skills() {
               
             </h2>
 
-            <p className="mt-5 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
+            <p className="mt-5 max-w-xl text-sm leading-7 text-slate-500 sm:text-base">
               The technologies and tools I use to turn ideas into functional,
               maintainable and engaging digital experiences.
             </p>
@@ -146,9 +146,9 @@ function Skills() {
 
           <div className="flex items-center gap-3 md:pb-2">
             <div className="flex -space-x-1.5">
-              <span className="h-3 w-3 rounded-full border-2 border-[#080b12] bg-white" />
-              <span className="h-3 w-3 rounded-full border-2 border-[#080b12] bg-white" />
-              <span className="h-3 w-3 rounded-full border-2 border-[#080b12] bg-white" />
+              <span className="h-3 w-3 rounded-full border-2 border-slate-200 bg-white" />
+              <span className="h-3 w-3 rounded-full border-2 border-slate-200 bg-white" />
+              <span className="h-3 w-3 rounded-full border-2 border-slate-200 bg-white" />
             </div>
 
             <span className="font-mono text-[10px] uppercase tracking-[0.17em] text-slate-500">
@@ -168,7 +168,7 @@ function Skills() {
                   "--skills-delay": `${index * 130}ms`,
                 } as React.CSSProperties
               }
-              className={`skills-reveal skills-card skills-accent-${group.accent} group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-slate-900/45 p-6 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-white/[0.17] hover:bg-slate-900/75 sm:p-7`}
+              className={`skills-reveal skills-card skills-accent-${group.accent} group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 p-6 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-slate-200 hover:bg-slate-100 sm:p-7`}
             >
               {/* Card atmosphere */}
               <div className="skills-card-glow pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full opacity-0 blur-[80px] transition-opacity duration-700 group-hover:opacity-100" />
@@ -181,12 +181,12 @@ function Skills() {
                     CATEGORY / {group.number}
                   </p>
 
-                  <h3 className="mt-3 text-2xl font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-cyan-100">
+                  <h3 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900 transition-colors duration-300 group-hover:text-blue-800">
                     {group.title}
                   </h3>
                 </div>
 
-                <div className="skills-symbol flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.025] font-mono text-sm text-slate-300 transition-all duration-500 group-hover:rotate-[-6deg] group-hover:scale-105">
+                <div className="skills-symbol flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-mono text-sm text-slate-600 transition-all duration-500 group-hover:rotate-[-6deg] group-hover:scale-105">
                   {group.symbol}
                 </div>
               </div>
@@ -195,11 +195,11 @@ function Skills() {
                 {group.category}
               </p>
 
-              <p className="relative mt-5 min-h-[84px] text-sm leading-7 text-slate-400">
+              <p className="relative mt-5 min-h-[84px] text-sm leading-7 text-slate-500">
                 {group.description}
               </p>
 
-              <div className="relative my-6 h-px bg-white/[0.08]">
+              <div className="relative my-6 h-px bg-slate-50">
                 <div className="skills-divider h-px w-0 transition-all duration-700 group-hover:w-full" />
               </div>
 
@@ -208,7 +208,7 @@ function Skills() {
                   Technologies
                 </span>
 
-                <span className="rounded-full border border-white/[0.08] bg-black/10 px-2.5 py-1 font-mono text-[10px] text-slate-400">
+                <span className="rounded-full border border-slate-200 bg-black/10 px-2.5 py-1 font-mono text-[10px] text-slate-500">
                   {String(group.skills.length).padStart(2, "0")} skills
                 </span>
               </div>
@@ -222,7 +222,7 @@ function Skills() {
                         "--chip-delay": `${skillIndex * 45}ms`,
                       } as React.CSSProperties
                     }
-                    className="skills-chip rounded-lg border border-white/[0.08] bg-black/15 px-3 py-2 text-xs font-medium text-slate-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/35 hover:bg-cyan-400/[0.06] hover:text-cyan-200"
+                    className="skills-chip rounded-lg border border-slate-200 bg-black/15 px-3 py-2 text-xs font-medium text-slate-600 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
                   >
                     {skill}
                   </span>
@@ -230,12 +230,12 @@ function Skills() {
               </div>
 
               <div className="relative mt-auto pt-8">
-                <div className="flex items-center justify-between gap-3 border-t border-white/[0.07] pt-4">
+                <div className="flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
                   <span className="text-[10px] text-slate-500">
                     Core focus
                   </span>
 
-                  <span className="text-right text-xs font-medium text-slate-300 transition-colors duration-300 group-hover:text-white">
+                  <span className="text-right text-xs font-medium text-slate-600 transition-colors duration-300 group-hover:text-blue-700">
                     {group.featured}
                   </span>
                 </div>
@@ -250,15 +250,15 @@ function Skills() {
         {/* Current focus */}
         <div
           data-reveal
-          className="skills-reveal skills-delay-summary mt-6 overflow-hidden rounded-2xl border border-white/[0.09] bg-white/[0.02]"
+          className="skills-reveal skills-delay-summary mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50"
         >
           <div className="grid gap-0 lg:grid-cols-[0.75fr_1.5fr]">
-            <div className="border-b border-white/[0.08] p-5 sm:p-6 lg:border-b-0 lg:border-r">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-300">
+            <div className="border-b border-slate-200 p-5 sm:p-6 lg:border-b-0 lg:border-r">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-blue-700">
                 Currently focused on
               </p>
 
-              <h3 className="mt-2 text-lg font-medium text-white">
+              <h3 className="mt-2 text-lg font-medium text-slate-900">
                 Growing through practice.
               </h3>
 
@@ -271,9 +271,9 @@ function Skills() {
               {focusAreas.map((area) => (
                 <span
                   key={area}
-                  className="rounded-full border border-white/[0.09] bg-white/[0.025] px-3.5 py-2 text-xs text-slate-300 transition-colors duration-300 hover:border-cyan-400/30 hover:text-cyan-200"
+                  className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-600 transition-colors duration-300 hover:border-blue-200 hover:text-blue-700"
                 >
-                  <span className="mr-2 text-cyan-400">↗</span>
+                  <span className="mr-2 text-blue-600">↗</span>
                   {area}
                 </span>
               ))}

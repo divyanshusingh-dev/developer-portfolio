@@ -33,7 +33,7 @@ function DesignCard({
 
   return (
     <article
-      className="showcase-card group overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 transition-colors duration-300 hover:border-cyan-400/50"
+      className="showcase-card group overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 transition-colors duration-300 hover:border-blue-200"
       aria-hidden={index >= designs.length ? true : undefined}
     >
       <a
@@ -48,7 +48,7 @@ function DesignCard({
         }}
       >
         {imageError ? (
-          <div className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-3 bg-slate-800 text-slate-400">
+          <div className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-3 bg-slate-200 text-slate-500">
             <span className="text-4xl">🖼️</span>
             <span className="text-sm">Image not found</span>
             <span className="px-3 text-center text-xs">
@@ -69,11 +69,11 @@ function DesignCard({
       </a>
 
       <div className="p-4 sm:p-5">
-        <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-cyan-400 sm:text-xs">
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-blue-600 sm:text-xs">
           {design.category}
         </p>
 
-        <h3 className="text-base font-semibold text-white sm:text-lg">
+        <h3 className="text-base font-semibold text-slate-900 sm:text-lg">
           {design.title}
         </h3>
 
@@ -85,7 +85,7 @@ function DesignCard({
           onClick={(event) => {
             if (imageError) event.preventDefault();
           }}
-          className="mt-4 inline-flex text-sm font-medium text-slate-300 transition-colors hover:text-cyan-400"
+          className="mt-4 inline-flex text-sm font-medium text-slate-600 transition-colors hover:text-blue-600"
         >
           View Design ↗
         </a>
@@ -190,15 +190,15 @@ export default function DesignShowcase() {
     >
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 sm:mb-10">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-cyan-400 sm:text-sm">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-blue-600 sm:text-sm">
             Creative Work
           </p>
 
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">
+          <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">
             Design Showcase
           </h2>
 
-          <p className="mt-4 max-w-2xl text-sm leading-6 text-slate-400 sm:text-base">
+          <p className="mt-4 max-w-2xl text-sm leading-6 text-slate-500 sm:text-base">
             A selection of graphic designs, posters, banners and
             social media creatives.
           </p>
@@ -218,7 +218,7 @@ export default function DesignShowcase() {
 
         <p className="mt-5 text-center text-xs text-slate-500">
           Explore my creative work
-          <span className="ml-2 text-cyan-400">→</span>
+          <span className="ml-2 text-blue-600">→</span>
         </p>
       </div>
 

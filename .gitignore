@@ -29,3 +29,5 @@ Thumbs.db
 # Sensitive / temporary PDF files
 server/protected-pdfs/
 server/test-10th.pdf
+
+public/videos/portfolio-bg.mp4

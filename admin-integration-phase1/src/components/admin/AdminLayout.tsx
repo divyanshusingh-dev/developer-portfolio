@@ -22,7 +22,7 @@ export default function AdminLayout({
   onLogout,
 }: AdminLayoutProps) {
   return (
-    <main className="admin-shell relative min-h-screen bg-[#020617] px-4 py-8 text-white sm:px-6 lg:px-8 lg:py-12">
+    <main className="admin-shell relative min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:px-6 lg:px-8 lg:py-12">
       <style>{`
         .admin-shell {
           isolation: isolate;

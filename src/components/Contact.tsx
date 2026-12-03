@@ -783,11 +783,11 @@ function Contact() {
 
   const inputClass =
 
-    "w-full rounded-lg border border-slate-700 bg-slate-950/70 px-3.5 py-3 text-xs text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/10 sm:text-sm";
+    "w-full rounded-lg border border-slate-200 bg-white px-3.5 py-3 text-xs text-slate-900 outline-none transition placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-cyan-500/10 sm:text-sm";
 
   const labelClass =
 
-    "mb-1.5 block text-xs font-medium text-slate-300";
+    "mb-1.5 block text-xs font-medium text-slate-600";
 
   const errorClass = "mt-1.5 text-[11px] text-red-400";
 
@@ -797,7 +797,7 @@ function Contact() {
 
       id="contact"
 
-      className="w-full overflow-hidden border-t border-slate-800 bg-transparent px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
+      className="w-full overflow-hidden border-t border-slate-200 bg-transparent px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
 
     >
 
@@ -807,19 +807,19 @@ function Contact() {
 
         <div className="mb-9 text-center">
 
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-400">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-blue-600">
 
             Get In Touch
 
           </p>
 
-          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
 
             Let's Work Together
 
           </h2>
 
-          <p className="mx-auto mt-3 max-w-xl text-xs leading-6 text-slate-400 sm:text-sm">
+          <p className="mx-auto mt-3 max-w-xl text-xs leading-6 text-slate-500 sm:text-sm">
 
             Have a project, internship opportunity, or collaboration in mind?
 
@@ -833,17 +833,17 @@ function Contact() {
 
           {/* LEFT SIDE */}
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 shadow-xl backdrop-blur-sm sm:p-6">
+          <div className="rounded-2xl border border-slate-200 bg-slate-100 p-5 shadow-xl backdrop-blur-sm sm:p-6">
 
             <div className="mb-6">
 
-              <h3 className="text-xl font-bold text-white">
+              <h3 className="text-xl font-bold text-slate-900">
 
                 Contact Information
 
               </h3>
 
-              <p className="mt-1.5 text-xs leading-5 text-slate-400 sm:text-sm">
+              <p className="mt-1.5 text-xs leading-5 text-slate-500 sm:text-sm">
 
                 You can contact me directly through email, phone, or social
 
@@ -857,9 +857,9 @@ function Contact() {
 
               {/* Email */}
 
-              <div className="group flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3 transition hover:border-cyan-500/40">
+              <div className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 transition hover:border-blue-200">
 
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-400">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
 
                   <Mail size={19} />
 
@@ -877,7 +877,7 @@ function Contact() {
 
                     href={`mailto:${EMAIL}`}
 
-                    className="mt-0.5 block break-all text-xs text-slate-200 transition hover:text-cyan-400 sm:text-sm"
+                    className="mt-0.5 block break-all text-xs text-slate-700 transition hover:text-blue-600 sm:text-sm"
 
                   >
 
@@ -895,7 +895,7 @@ function Contact() {
 
                   aria-label="Copy email address"
 
-                  className="rounded-lg p-2 text-slate-500 transition hover:bg-cyan-500/10 hover:text-cyan-400"
+                  className="rounded-lg p-2 text-slate-500 transition hover:bg-blue-50 hover:text-blue-600"
 
                 >
 
@@ -915,9 +915,9 @@ function Contact() {
 
               {/* Phone */}
 
-              <div className="group flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3 transition hover:border-cyan-500/40">
+              <div className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 transition hover:border-blue-200">
 
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-400">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
 
                   <Phone size={19} />
 
@@ -935,7 +935,7 @@ function Contact() {
 
                     href={`tel:${PHONE}`}
 
-                    className="mt-0.5 block text-xs text-slate-200 transition hover:text-cyan-400 sm:text-sm"
+                    className="mt-0.5 block text-xs text-slate-700 transition hover:text-blue-600 sm:text-sm"
 
                   >
 
@@ -953,7 +953,7 @@ function Contact() {
 
                   aria-label="Copy phone number"
 
-                  className="rounded-lg p-2 text-slate-500 transition hover:bg-cyan-500/10 hover:text-cyan-400"
+                  className="rounded-lg p-2 text-slate-500 transition hover:bg-blue-50 hover:text-blue-600"
 
                 >
 
@@ -973,9 +973,9 @@ function Contact() {
 
               {/* Location */}
 
-              <div className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+              <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
 
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-400">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
 
                   <MapPin size={19} />
 
@@ -989,7 +989,7 @@ function Contact() {
 
                   </p>
 
-                  <p className="mt-0.5 text-xs text-slate-200 sm:text-sm">
+                  <p className="mt-0.5 text-xs text-slate-700 sm:text-sm">
 
                     Jaunpur, Uttar Pradesh, India
 
@@ -1033,9 +1033,9 @@ function Contact() {
 
             {/* Social links */}
 
-            <div className="mt-6 border-t border-slate-800 pt-5">
+            <div className="mt-6 border-t border-slate-200 pt-5">
 
-              <p className="mb-3 text-xs font-semibold text-white sm:text-sm">
+              <p className="mb-3 text-xs font-semibold text-slate-900 sm:text-sm">
 
                 Connect With Me
 
@@ -1051,7 +1051,7 @@ function Contact() {
 
                   rel="noopener noreferrer"
 
-                  className="rounded-lg border border-slate-700 bg-slate-950/70 px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-cyan-500/50 hover:text-cyan-400"
+                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 transition hover:border-blue-200 hover:text-blue-600"
 
                 >
 
@@ -1067,7 +1067,7 @@ function Contact() {
 
                   rel="noopener noreferrer"
 
-                  className="rounded-lg border border-slate-700 bg-slate-950/70 px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-cyan-500/50 hover:text-cyan-400"
+                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 transition hover:border-blue-200 hover:text-blue-600"
 
                 >
 
@@ -1105,7 +1105,7 @@ function Contact() {
 
                   onClick={handleResumeClick}
 
-                  className="rounded-lg border border-slate-700 bg-slate-950/70 px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-cyan-500/50 hover:text-cyan-400"
+                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 transition hover:border-blue-200 hover:text-blue-600"
 
                 >
 
@@ -1123,7 +1123,7 @@ function Contact() {
 
                   disabled={isResumePreviewLoading}
 
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-950/70 px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-cyan-500/50 hover:text-cyan-400 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 transition hover:border-blue-200 hover:text-blue-600 disabled:opacity-50"
 
                 >
 
@@ -1165,9 +1165,9 @@ function Contact() {
 
           {/* RIGHT SIDE - CONTACT FORM */}
 
-          <div className="relative overflow-visible rounded-2xl border border-slate-800 bg-slate-900/60 p-5 shadow-xl backdrop-blur-sm sm:p-6">
+          <div className="relative overflow-visible rounded-2xl border border-slate-200 bg-slate-100 p-5 shadow-xl backdrop-blur-sm sm:p-6">
 
-            <div className="pointer-events-none absolute -right-16 -top-16 h-32 w-32 rounded-full bg-cyan-500/10 blur-3xl" />
+            <div className="pointer-events-none absolute -right-16 -top-16 h-32 w-32 rounded-full bg-blue-50 blur-3xl" />
 
             <div className="relative">
 
@@ -1175,13 +1175,13 @@ function Contact() {
 
                 <div>
 
-                  <h3 className="text-xl font-bold text-white">
+                  <h3 className="text-xl font-bold text-slate-900">
 
                     Send Me a Message
 
                   </h3>
 
-                  <p className="mt-1.5 text-xs leading-5 text-slate-400 sm:text-sm">
+                  <p className="mt-1.5 text-xs leading-5 text-slate-500 sm:text-sm">
 
                     Fill out the form below and I will get back to you as soon
 
@@ -1203,7 +1203,7 @@ function Contact() {
 
                   title="Reset form"
 
-                  className="shrink-0 rounded-lg border border-slate-700 p-2 text-slate-400 transition hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-400 disabled:opacity-40"
+                  className="shrink-0 rounded-lg border border-slate-200 p-2 text-slate-500 transition hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-400 disabled:opacity-40"
 
                 >
 
@@ -1365,9 +1365,9 @@ function Contact() {
 
                         isPurposeOpen
 
-                          ? "border-cyan-500 bg-slate-950"
+                          ? "border-blue-500 bg-white"
 
-                          : "border-slate-700 bg-slate-950/70 hover:border-slate-600"
+                          : "border-slate-200 bg-white hover:border-slate-200"
 
                       }`}
 
@@ -1375,13 +1375,13 @@ function Contact() {
 
                       <div className="flex min-w-0 items-center gap-2.5">
 
-                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-cyan-500/10 text-cyan-400">
+                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-blue-50 text-blue-600">
 
                           <BriefcaseBusiness size={14} />
 
                         </div>
 
-                        <span className="truncate text-xs text-slate-300">
+                        <span className="truncate text-xs text-slate-600">
 
                           {formData.purpose || "Select a purpose"}
 
@@ -1399,9 +1399,9 @@ function Contact() {
 
                     {isPurposeOpen && (
 
-                      <div className="absolute left-0 right-0 top-full z-[100] mt-2 overflow-hidden rounded-xl border border-slate-700 bg-[#07101f] p-1.5 shadow-2xl">
+                      <div className="absolute left-0 right-0 top-full z-[100] mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-2xl">
 
-                        <div className="border-b border-slate-800 px-2.5 pb-2 pt-1.5">
+                        <div className="border-b border-slate-200 px-2.5 pb-2 pt-1.5">
 
                           <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-500">
 
@@ -1437,9 +1437,9 @@ function Contact() {
 
                                   isSelected
 
-                                    ? "bg-cyan-500/10"
+                                    ? "bg-blue-50"
 
-                                    : "hover:bg-white/[0.04]"
+                                    : "hover:bg-slate-50"
 
                                 }`}
 
@@ -1451,9 +1451,9 @@ function Contact() {
 
                                     isSelected
 
-                                      ? "text-cyan-400"
+                                      ? "text-blue-600"
 
-                                      : "text-slate-200"
+                                      : "text-slate-700"
 
                                   }`}
 
@@ -1605,7 +1605,7 @@ function Contact() {
 
                   )}
 
-                  <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-slate-800">
+                  <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-slate-200">
 
                     <div
 
@@ -1615,7 +1615,7 @@ function Contact() {
 
                           ? "bg-red-400"
 
-                          : "bg-cyan-500"
+                          : "bg-blue-600"
 
                       }`}
 
@@ -1659,7 +1659,7 @@ function Contact() {
 
                         </p>
 
-                        <p className="mt-0.5 text-[11px] text-slate-400">
+                        <p className="mt-0.5 text-[11px] text-slate-500">
 
                           Thank you for reaching out. I'll get back to you.
 
@@ -1691,7 +1691,7 @@ function Contact() {
 
                   disabled={isSending}
 
-                  className="group flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-500 px-5 py-3 text-xs font-bold text-slate-950 transition-all duration-300 hover:bg-cyan-400 hover:shadow-lg hover:shadow-cyan-500/20 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+                  className="group flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-xs font-bold text-white transition-all duration-300 hover:bg-blue-600 hover:shadow-lg hover:shadow-cyan-500/20 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
 
                 >
 
@@ -1699,7 +1699,7 @@ function Contact() {
 
                     <>
 
-                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-950/30 border-t-slate-950" />
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-slate-200" />
 
                       Sending Message...
 
@@ -1729,13 +1729,13 @@ function Contact() {
 
         {/* Bottom Email CTA */}
 
-        <div className="mt-20 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 shadow-xl backdrop-blur-sm">
+        <div className="mt-20 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-xl backdrop-blur-sm">
 
           <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
 
             <div className="flex items-start gap-3">
 
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-cyan-500/20 bg-cyan-500/10 text-cyan-400">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-600">
 
                 <Mail size={19} />
 
@@ -1743,13 +1743,13 @@ function Contact() {
 
               <div>
 
-                <p className="text-xs font-semibold text-white sm:text-sm">
+                <p className="text-xs font-semibold text-slate-900 sm:text-sm">
 
                   Prefer direct email?
 
                 </p>
 
-                <p className="mt-0.5 break-all text-xs text-slate-400 sm:text-sm">
+                <p className="mt-0.5 break-all text-xs text-slate-500 sm:text-sm">
 
                   {EMAIL}
 
@@ -1767,7 +1767,7 @@ function Contact() {
 
               rel="noopener noreferrer"
 
-              className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-4 py-2.5 text-xs font-semibold text-cyan-400 transition-all duration-300 hover:border-cyan-400/60 hover:bg-cyan-500/15 hover:text-cyan-300 hover:shadow-lg hover:shadow-cyan-500/10 sm:text-sm"
+              className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-semibold text-blue-600 transition-all duration-300 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 hover:shadow-lg hover:shadow-cyan-500/10 sm:text-sm"
 
               aria-label="Compose an email to Divyanshu Singh"
 
@@ -1788,7 +1788,7 @@ function Contact() {
       {/* Custom Reset Confirmation Modal */}
       {isResetModalOpen && (
         <div
-          className="fixed inset-0 z-[300] flex items-center justify-center bg-slate-950/75 px-4 py-6 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-[300] flex items-center justify-center bg-white px-4 py-6 backdrop-blur-md animate-in fade-in duration-200"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) {
               setIsResetModalOpen(false);
@@ -1800,37 +1800,37 @@ function Contact() {
             aria-modal="true"
             aria-labelledby="reset-modal-title"
             aria-describedby="reset-modal-description"
-            className="relative w-full max-w-md overflow-hidden rounded-2xl border border-cyan-500/20 bg-[#081426] p-5 shadow-[0_25px_80px_rgba(0,0,0,0.55)] animate-in zoom-in-95 slide-in-from-bottom-3 duration-200 sm:p-6"
+            className="relative w-full max-w-md overflow-hidden rounded-2xl border border-blue-200 bg-white p-5 shadow-[0_25px_80px_rgba(0,0,0,0.55)] animate-in zoom-in-95 slide-in-from-bottom-3 duration-200 sm:p-6"
           >
-            <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-cyan-400/10 blur-3xl" />
+            <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-blue-50 blur-3xl" />
 
             <div className="relative">
               <div className="mb-5 flex items-start justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-700">
                   <RotateCcw size={21} />
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsResetModalOpen(false)}
                   aria-label="Close confirmation"
-                  className="rounded-lg border border-slate-700 p-2 text-slate-400 transition hover:border-slate-500 hover:text-white"
+                  className="rounded-lg border border-slate-200 p-2 text-slate-500 transition hover:border-blue-300 hover:text-blue-700"
                 >
                   <X size={17} />
                 </button>
               </div>
 
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-400">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-blue-600">
                 Confirm Action
               </p>
               <h3
                 id="reset-modal-title"
-                className="text-xl font-bold tracking-tight text-white sm:text-2xl"
+                className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl"
               >
                 Clear all form fields?
               </h3>
               <p
                 id="reset-modal-description"
-                className="mt-2 text-sm leading-6 text-slate-400"
+                className="mt-2 text-sm leading-6 text-slate-500"
               >
                 Are you sure you want to reset the contact form? All entered
                 information will be cleared.
@@ -1840,14 +1840,14 @@ function Contact() {
                 <button
                   type="button"
                   onClick={() => setIsResetModalOpen(false)}
-                  className="rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-3 text-sm font-semibold text-slate-300 transition hover:border-slate-500 hover:bg-slate-800 hover:text-white sm:min-w-28"
+                  className="rounded-xl border border-slate-200 bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-600 transition hover:border-blue-300 hover:bg-slate-200 hover:text-blue-700 sm:min-w-28"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={confirmResetForm}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-300/20 bg-cyan-500 px-4 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/10 transition hover:bg-cyan-400 hover:shadow-cyan-500/20 sm:min-w-36"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-cyan-500/10 transition hover:bg-blue-600 hover:shadow-cyan-500/20 sm:min-w-36"
                 >
                   <RotateCcw size={15} />
                   Yes, Clear Form
@@ -1864,7 +1864,7 @@ function Contact() {
 
         <div
 
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/80 px-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-white px-4 backdrop-blur-sm"
 
           onMouseDown={(e) => {
 
@@ -1882,23 +1882,23 @@ function Contact() {
 
         >
 
-          <div className="w-full max-w-sm rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-2xl sm:p-6">
+          <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-slate-100 p-5 shadow-2xl sm:p-6">
 
             <div className="mb-5">
 
-              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-400">
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
 
                 <FileText size={20} />
 
               </div>
 
-              <h3 className="text-xl font-bold text-white">
+              <h3 className="text-xl font-bold text-slate-900">
 
                 Protected Resume
 
               </h3>
 
-              <p className="mt-1.5 text-xs leading-5 text-slate-400 sm:text-sm">
+              <p className="mt-1.5 text-xs leading-5 text-slate-500 sm:text-sm">
 
                 Enter the password to access your resume.
 
@@ -1980,7 +1980,7 @@ function Contact() {
 
                   disabled={isResumeDownloading}
 
-                  className="rounded-lg border border-slate-700 bg-slate-950/70 px-4 py-2.5 text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white disabled:opacity-50 sm:text-sm"
+                  className="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-slate-600 transition hover:border-blue-300 hover:text-blue-700 disabled:opacity-50 sm:text-sm"
 
                 >
 
@@ -1994,7 +1994,7 @@ function Contact() {
 
                   disabled={isResumeDownloading}
 
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-500 px-4 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-cyan-400 disabled:opacity-60 sm:text-sm"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-blue-600 disabled:opacity-60 sm:text-sm"
 
                 >
 
@@ -2030,19 +2030,19 @@ function Contact() {
 
       {isResumePreviewOpen && resumePreviewUrl && (
 
-        <div className="fixed inset-0 z-[250] flex items-center justify-center bg-slate-950/90 p-3 backdrop-blur-md sm:p-6">
+        <div className="fixed inset-0 z-[250] flex items-center justify-center bg-white p-3 backdrop-blur-md sm:p-6">
 
-          <div className="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl">
+          <div className="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-2xl">
 
-            <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+            <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
 
               <div className="flex items-center gap-2">
 
-                <FileText size={18} className="text-cyan-400" />
+                <FileText size={18} className="text-blue-600" />
 
                 <div>
 
-                  <p className="text-sm font-semibold text-white">
+                  <p className="text-sm font-semibold text-slate-900">
 
                     Resume Preview
 
@@ -2066,7 +2066,7 @@ function Contact() {
 
                   download="resume.pdf"
 
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3 py-2 text-xs font-bold text-slate-950 transition hover:bg-cyan-400"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-blue-600"
 
                 >
 
@@ -2082,7 +2082,7 @@ function Contact() {
 
                   onClick={closeResumePreview}
 
-                  className="rounded-lg border border-slate-700 p-2 text-slate-300 transition hover:border-red-500/50 hover:text-red-400"
+                  className="rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:border-red-500/50 hover:text-red-400"
 
                   aria-label="Close resume preview"
 

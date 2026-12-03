@@ -16,14 +16,14 @@ export default function AdminSidebar({
   const tabClass = (tab: AdminTab) =>
     `inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
       activeTab === tab
-        ? "bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-950/20"
-        : "text-slate-400 hover:bg-slate-800 hover:text-white"
+        ? "bg-blue-600 text-slate-950 shadow-lg shadow-cyan-950/20"
+        : "text-slate-500 hover:bg-slate-200 hover:text-blue-700"
     }`
 
   return (
     <nav
       aria-label="Admin dashboard navigation"
-      className="flex flex-wrap gap-2 rounded-2xl border border-slate-800 bg-slate-900/70 p-2"
+      className="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-slate-100 p-2"
     >
       <button
         type="button"
@@ -51,7 +51,7 @@ export default function AdminSidebar({
           <path d="m12 16 5-7" strokeLinecap="round" />
         </svg>
         Announcements
-        <span className={`rounded-full px-2 py-0.5 text-[10px] ${activeTab === "announcements" ? "bg-slate-950/15" : "bg-slate-800 text-slate-300"}`}>
+        <span className={`rounded-full px-2 py-0.5 text-[10px] ${activeTab === "announcements" ? "bg-white" : "bg-slate-200 text-slate-600"}`}>
           {announcementCount}
         </span>
       </button>

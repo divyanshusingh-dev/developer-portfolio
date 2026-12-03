@@ -77,7 +77,7 @@ function Certifications() {
     <section
       ref={sectionRef}
       id="certifications"
-      className="cert-premium relative isolate overflow-hidden border-t border-slate-800/80 bg-slate-950 px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
+      className="cert-premium relative isolate overflow-hidden border-t border-slate-200 bg-white px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
     >
       <style>{`
         .cert-premium {
@@ -342,21 +342,21 @@ function Certifications() {
       <div className="relative mx-auto max-w-6xl">
         {/* Section Heading */}
         <div className="cert-heading mb-12">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/5 px-3 py-1.5">
-            <Sparkles size={13} className="text-cyan-300" />
-            <span className="text-[10px] font-semibold uppercase tracking-[.22em] text-cyan-300">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5">
+            <Sparkles size={13} className="text-blue-700" />
+            <span className="text-[10px] font-semibold uppercase tracking-[.22em] text-blue-700">
               Learning & Recognition
             </span>
           </div>
 
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
             Certifications
              & achievements
           </h2>
 
           <div className="cert-title-line mt-5" />
 
-          <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
             Every achievement represents a step forward in my learning journey,
             creativity, and professional growth.
           </p>
@@ -373,7 +373,7 @@ function Certifications() {
               <div className="cert-shine" />
 
               <div className="relative flex items-start justify-between">
-                <div className="cert-icon-wrap flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300">
+                <div className="cert-icon-wrap flex h-12 w-12 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-700">
                   <div className="cert-icon-ring" />
                   <Award className="cert-award-icon" size={23} />
                 </div>
@@ -383,19 +383,19 @@ function Certifications() {
                 </span>
               </div>
 
-              <p className="mt-7 text-[10px] font-bold uppercase tracking-[.2em] text-cyan-300">
+              <p className="mt-7 text-[10px] font-bold uppercase tracking-[.2em] text-blue-700">
                 {item.type}
               </p>
 
-              <h3 className="mt-2 min-h-[48px] text-lg font-semibold leading-6 text-white transition-colors duration-300 group-hover:text-cyan-200">
+              <h3 className="mt-2 min-h-[48px] text-lg font-semibold leading-6 text-slate-900 transition-colors duration-300 group-hover:text-blue-700">
                 {item.title}
               </h3>
 
-              <p className="mt-2 text-sm font-medium text-slate-400">
+              <p className="mt-2 text-sm font-medium text-slate-500">
                 {item.issuer}
               </p>
 
-              <div className="my-5 h-px bg-gradient-to-r from-slate-700/80 via-slate-700/40 to-transparent" />
+              <div className="my-5 h-px bg-gradient-to-r from-slate-100 via-slate-100 to-transparent" />
 
               <p className="min-h-[40px] text-xs leading-5 text-slate-500">
                 {item.note}
@@ -406,7 +406,7 @@ function Certifications() {
                   Credential
                 </span>
 
-                <span className="cert-link inline-flex items-center gap-2 text-xs font-semibold text-slate-500 group-hover:text-cyan-300">
+                <span className="cert-link inline-flex items-center gap-2 text-xs font-semibold text-slate-500 group-hover:text-blue-700">
                   Link pending
                   <ExternalLink size={13} />
                 </span>
@@ -419,7 +419,7 @@ function Certifications() {
 
         {/* Bottom Note */}
         <div className="cert-reveal mt-10 flex flex-col items-center justify-center gap-2 text-center sm:flex-row">
-          <Sparkles size={14} className="text-cyan-400" />
+          <Sparkles size={14} className="text-blue-600" />
           <p className="text-xs text-slate-500">
             Always learning. Always growing. Always building.
           </p>

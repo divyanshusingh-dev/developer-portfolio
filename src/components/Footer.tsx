@@ -65,7 +65,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="premium-footer relative isolate overflow-hidden border-t border-white/[0.08] bg-[#020617] text-slate-300">
+    <footer className="premium-footer relative isolate overflow-hidden border-t border-slate-200 bg-slate-50 text-slate-600">
 
       <style>{`
         .premium-footer {
@@ -141,8 +141,8 @@ export default function Footer() {
 
         .footer-glass:hover {
           transform: translateY(-4px);
-          border-color: rgba(34, 211, 238, 0.32);
-          background: rgba(34, 211, 238, 0.055);
+          border-color: rgba(37, 99, 235, 0.28);
+          background: rgba(37, 99, 235, 0.05);
           box-shadow: 0 12px 30px rgba(8, 145, 178, 0.09);
         }
 
@@ -171,7 +171,7 @@ export default function Footer() {
 
         .footer-brand-mark:hover {
           transform: translateY(-3px) rotate(-4deg);
-          box-shadow: 0 0 24px rgba(34, 211, 238, 0.18);
+          box-shadow: 0 0 24px rgba(37, 99, 235, 0.12);
         }
 
         .footer-heading-line {
@@ -248,17 +248,17 @@ export default function Footer() {
               aria-label="Divyanshu Singh - Home"
               className="group inline-flex items-center gap-3"
             >
-              <span className="footer-brand-mark flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/25 bg-gradient-to-br from-cyan-400/[0.15] to-blue-500/[0.08] text-sm font-extrabold tracking-wide text-cyan-300">
+              <span className="footer-brand-mark flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-600/[0.15] to-blue-500/[0.08] text-sm font-extrabold tracking-wide text-blue-700">
                 DS
               </span>
 
-              <span className="text-xl font-bold tracking-tight text-white">
+              <span className="text-xl font-bold tracking-tight text-slate-900">
                 Divyanshu
-                <span className="ml-1 text-cyan-400">Singh</span>
+                <span className="ml-1 text-blue-600">Singh</span>
               </span>
             </Link>
 
-            <p className="mt-5 max-w-sm text-sm leading-7 text-slate-400">
+            <p className="mt-5 max-w-sm text-sm leading-7 text-slate-500">
               Exploring the world of software development, blending creativity
               with technology to craft modern web experiences, intuitive
               interfaces, and innovative digital solutions.
@@ -266,9 +266,9 @@ export default function Footer() {
 
             <a
               href="mailto:divyanshusingh2006r@gmail.com"
-              className="group mt-6 inline-flex items-center gap-2.5 text-sm font-medium text-slate-300 transition-colors duration-300 hover:text-cyan-300"
+              className="group mt-6 inline-flex items-center gap-2.5 text-sm font-medium text-slate-600 transition-colors duration-300 hover:text-blue-700"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] transition-all duration-300 group-hover:border-cyan-400/30 group-hover:bg-cyan-400/[0.08]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 transition-all duration-300 group-hover:border-blue-200 group-hover:bg-blue-50">
                 <svg
                   className="h-4 w-4"
                   viewBox="0 0 24 24"
@@ -291,7 +291,7 @@ export default function Footer() {
           {/* Social section */}
           <div>
             <div className="mb-6">
-              <h2 className="text-base font-semibold tracking-wide text-white">
+              <h2 className="text-base font-semibold tracking-wide text-slate-900">
                 Let's Connect
               </h2>
               <div className="footer-heading-line mt-3" />
@@ -308,7 +308,7 @@ export default function Footer() {
                   target={social.name === "Email" ? undefined : "_blank"}
                   rel={social.name === "Email" ? undefined : "noopener noreferrer"}
                   aria-label={social.label}
-                  className="footer-glass group flex min-h-[58px] items-center gap-2.5 rounded-xl px-3 py-3 text-sm text-slate-400"
+                  className="footer-glass group flex min-h-[58px] items-center gap-2.5 rounded-xl px-3 py-3 text-sm text-slate-500"
                 >
                   <svg
                     className="footer-social-icon h-[17px] w-[17px] shrink-0"
@@ -323,13 +323,13 @@ export default function Footer() {
                     {social.icon}
                   </svg>
 
-                  <span className="min-w-0 truncate transition-colors duration-300 group-hover:text-cyan-200">
+                  <span className="min-w-0 truncate transition-colors duration-300 group-hover:text-blue-700">
                     {social.name}
                   </span>
 
                   <span
                     aria-hidden="true"
-                    className="footer-social-arrow ml-auto text-xs text-cyan-400"
+                    className="footer-social-arrow ml-auto text-xs text-blue-600"
                   >
                     ↗
                   </span>
@@ -349,7 +349,7 @@ export default function Footer() {
             © {currentYear}{" "}
             <Link
               to="/copyright"
-              className="font-medium text-slate-300 transition-colors duration-300 hover:text-cyan-400"
+              className="font-medium text-slate-600 transition-colors duration-300 hover:text-blue-600"
             >
               Divyanshu Singh
             </Link>

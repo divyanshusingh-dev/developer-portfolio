@@ -36,34 +36,34 @@ export default function TermsOfUse() {
   const email = "divyanshusingh2006r@gmail.com";
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#020617] text-slate-300 selection:bg-cyan-400/30 selection:text-white">
+    <main className="relative min-h-screen overflow-hidden bg-slate-50 text-slate-600 selection:bg-blue-50 selection:text-slate-900">
       {/* Background effects */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0"
       >
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(8,145,178,0.13),transparent_50%)]" />
-        <div className="absolute -left-40 top-[35%] h-96 w-96 rounded-full bg-cyan-500/[0.06] blur-[130px]" />
+        <div className="absolute -left-40 top-[35%] h-96 w-96 rounded-full bg-blue-50 blur-[130px]" />
         <div className="absolute -right-40 top-[65%] h-96 w-96 rounded-full bg-blue-600/[0.07] blur-[130px]" />
         <div className="absolute inset-0 opacity-[0.035] [background-image:linear-gradient(rgba(148,163,184,0.35)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.35)_1px,transparent_1px)] [background-size:64px_64px]" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
         {/* Header */}
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
           <Link
             to="/"
-            className="group inline-flex items-center gap-3 text-sm text-slate-400 transition hover:text-cyan-300"
+            className="group inline-flex items-center gap-3 text-sm text-slate-500 transition hover:text-blue-700"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-lg transition group-hover:border-cyan-400/40 group-hover:bg-cyan-400/[0.08]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-lg transition group-hover:border-blue-200 group-hover:bg-blue-50">
               ←
             </span>
             <span>Back to portfolio</span>
           </Link>
 
-          <div className="flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/[0.04] px-3 py-2">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-300 sm:text-xs">
+          <div className="flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-2">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-600" />
+            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-700 sm:text-xs">
               Legal / Terms
             </span>
           </div>
@@ -71,31 +71,31 @@ export default function TermsOfUse() {
 
         {/* Hero */}
         <section className="relative py-12 sm:py-16 lg:py-20">
-          <div className="absolute right-0 top-10 hidden select-none font-mono text-[240px] font-black leading-none text-white/[0.018] xl:block">
+          <div className="absolute right-0 top-10 hidden select-none font-mono text-[240px] font-black leading-none text-slate-900/[0.04] xl:block">
             T
           </div>
 
           <div className="relative max-w-4xl">
             <div className="mb-6 flex items-center gap-3">
-              <span className="h-px w-8 bg-cyan-400" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-cyan-300 sm:text-xs">
+              <span className="h-px w-8 bg-blue-600" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-blue-700 sm:text-xs">
                 Clear terms. Responsible use.
               </span>
             </div>
 
-            <h1 className="font-sans text-4xl font-black leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
+            <h1 className="font-sans text-4xl font-black leading-tight tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
               Terms of Use
             </h1>
 
             <div className="mt-8 grid gap-5 sm:grid-cols-[1fr_auto] sm:items-end">
-              <p className="max-w-xl text-sm leading-7 text-slate-400 sm:text-base sm:leading-8">
+              <p className="max-w-xl text-sm leading-7 text-slate-500 sm:text-base sm:leading-8">
                 Important guidelines for accessing this portfolio,
                 respecting original work, and using external resources.
               </p>
 
-              <div className="flex items-center gap-3 border-l-2 border-cyan-400/50 pl-4">
+              <div className="flex items-center gap-3 border-l-2 border-blue-200 pl-4">
                 <div>
-                  <p className="font-mono text-2xl font-bold text-white">
+                  <p className="font-mono text-2xl font-bold text-slate-900">
                     {String(sections.length).padStart(2, "0")}
                   </p>
                   <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-slate-500">
@@ -106,14 +106,14 @@ export default function TermsOfUse() {
             </div>
           </div>
 
-          <div className="mt-10 h-px w-full bg-gradient-to-r from-cyan-400/50 via-white/10 to-transparent" />
+          <div className="mt-10 h-px w-full bg-gradient-to-r from-blue-600/50 via-white/10 to-transparent" />
         </section>
 
         {/* Content layout */}
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[235px_minmax(0,1fr)] lg:gap-12">
           {/* Sidebar */}
           <aside className="lg:sticky lg:top-8">
-            <div className="rounded-2xl border border-white/[0.09] bg-[#07101f]/90 p-4 backdrop-blur-xl sm:p-5">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 backdrop-blur-xl sm:p-5">
               <p className="px-2 text-[10px] font-bold uppercase tracking-[0.24em] text-slate-500">
                 On this page
               </p>
@@ -126,9 +126,9 @@ export default function TermsOfUse() {
                   <a
                     key={section.id}
                     href={`#section-${section.id}`}
-                    className="group flex min-w-0 items-center gap-2 rounded-lg px-2 py-2.5 text-xs text-slate-400 transition hover:bg-cyan-400/[0.06] hover:text-cyan-300 sm:px-3 sm:text-sm"
+                    className="group flex min-w-0 items-center gap-2 rounded-lg px-2 py-2.5 text-xs text-slate-500 transition hover:bg-blue-50 hover:text-blue-700 sm:px-3 sm:text-sm"
                   >
-                    <span className="font-mono text-[10px] text-slate-600 transition group-hover:text-cyan-400">
+                    <span className="font-mono text-[10px] text-slate-600 transition group-hover:text-blue-600">
                       {section.id}
                     </span>
                     <span className="truncate">{section.title}</span>
@@ -136,10 +136,10 @@ export default function TermsOfUse() {
                 ))}
               </nav>
 
-              <div className="mt-5 border-t border-white/[0.08] pt-5">
+              <div className="mt-5 border-t border-slate-200 pt-5">
                 <p className="text-xs text-slate-500">
                   Document
-                  <span className="mt-1 block font-medium text-slate-300">
+                  <span className="mt-1 block font-medium text-slate-600">
                     Terms of Use
                   </span>
                 </p>
@@ -149,17 +149,17 @@ export default function TermsOfUse() {
 
           {/* Main content */}
           <div className="min-w-0">
-            <section className="mb-5 rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-400/[0.07] to-transparent p-5 sm:p-7">
+            <section className="mb-5 rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-600/[0.07] to-transparent p-5 sm:p-7">
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/[0.08] text-xl text-cyan-300">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-xl text-blue-700">
                   i
                 </div>
 
                 <div>
-                  <h2 className="text-base font-bold text-white sm:text-lg">
+                  <h2 className="text-base font-bold text-slate-900 sm:text-lg">
                     Welcome to my portfolio
                   </h2>
-                  <p className="mt-2 text-sm leading-7 text-slate-400">
+                  <p className="mt-2 text-sm leading-7 text-slate-500">
                     By accessing this website, you agree to use it
                     responsibly and respect applicable laws, intellectual
                     property rights, and third-party terms.
@@ -173,10 +173,10 @@ export default function TermsOfUse() {
                 <section
                   id={`section-${section.id}`}
                   key={section.id}
-                  className="scroll-mt-8 rounded-2xl border border-white/[0.08] bg-gradient-to-br from-white/[0.035] to-transparent p-5 transition duration-300 hover:border-cyan-400/25 sm:p-7"
+                  className="scroll-mt-8 rounded-2xl border border-slate-200 bg-gradient-to-br from-white/[0.035] to-transparent p-5 transition duration-300 hover:border-blue-200 sm:p-7"
                 >
                   <div className="flex items-start gap-4 sm:gap-5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/[0.06] font-mono text-xs font-bold text-cyan-300 sm:h-12 sm:w-12 sm:text-sm">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 font-mono text-xs font-bold text-blue-700 sm:h-12 sm:w-12 sm:text-sm">
                       {section.id}
                     </div>
 
@@ -185,11 +185,11 @@ export default function TermsOfUse() {
                         {section.label}
                       </p>
 
-                      <h2 className="text-lg font-bold leading-snug text-white sm:text-xl">
+                      <h2 className="text-lg font-bold leading-snug text-slate-900 sm:text-xl">
                         {section.title}
                       </h2>
 
-                      <p className="mt-3 text-sm leading-7 text-slate-400 sm:text-[15px] sm:leading-8">
+                      <p className="mt-3 text-sm leading-7 text-slate-500 sm:text-[15px] sm:leading-8">
                         {section.content}
                       </p>
                     </div>
@@ -199,22 +199,22 @@ export default function TermsOfUse() {
             </div>
 
             {/* Contact panel */}
-            <section className="relative mt-5 overflow-hidden rounded-2xl border border-cyan-400/25 bg-[#07182a] p-6 sm:p-8">
+            <section className="relative mt-5 overflow-hidden rounded-2xl border border-blue-200 bg-white p-6 sm:p-8">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-cyan-400/[0.08] blur-[80px]"
+                className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-blue-50 blur-[80px]"
               />
 
               <div className="relative">
-                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-300">
+                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-blue-700">
                   Open communication
                 </p>
 
-                <h2 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                   Have a question?
                 </h2>
 
-                <p className="mt-3 max-w-xl text-sm leading-7 text-slate-400">
+                <p className="mt-3 max-w-xl text-sm leading-7 text-slate-500">
                   If you have questions about these terms or the use
                   of this portfolio, feel free to contact me.
                 </p>
@@ -222,14 +222,14 @@ export default function TermsOfUse() {
                 <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <a
                     href={`mailto:${email}?subject=Terms%20of%20Use%20Question`}
-                    className="max-w-full break-all text-sm font-medium text-cyan-300 underline-offset-4 transition hover:text-white hover:underline"
+                    className="max-w-full break-all text-sm font-medium text-blue-700 underline-offset-4 transition hover:text-blue-700 hover:underline"
                   >
                     {email}
                   </a>
 
                   <a
                     href={`mailto:${email}?subject=Terms%20of%20Use%20Question`}
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-xl bg-cyan-400 px-5 py-3 text-sm font-bold text-[#020617] transition hover:bg-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-200 focus:ring-offset-2 focus:ring-offset-[#07182a] sm:w-auto"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-cyan-200 focus:ring-offset-2 focus:ring-offset-blue-50 sm:w-auto"
                   >
                     Contact me ↗
                   </a>
@@ -240,15 +240,15 @@ export default function TermsOfUse() {
         </div>
 
         {/* Footer */}
-        <footer className="mt-12 border-t border-white/[0.08] pt-6 sm:mt-16 sm:pt-8">
+        <footer className="mt-12 border-t border-slate-200 pt-6 sm:mt-16 sm:pt-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <Link
                 to="/"
-                className="text-sm font-bold tracking-wide text-white transition hover:text-cyan-300"
+                className="text-sm font-bold tracking-wide text-slate-900 transition hover:text-blue-700"
               >
                 Divyanshu Singh
-                <span className="text-cyan-400">.</span>
+                <span className="text-blue-600">.</span>
               </Link>
 
               <p className="mt-2 text-xs leading-5 text-slate-500">
@@ -262,21 +262,21 @@ export default function TermsOfUse() {
             >
               <Link
                 to="/"
-                className="text-slate-500 transition hover:text-cyan-300"
+                className="text-slate-500 transition hover:text-blue-700"
               >
                 Home
               </Link>
 
               <Link
                 to="/privacy-policy"
-                className="text-slate-500 transition hover:text-cyan-300"
+                className="text-slate-500 transition hover:text-blue-700"
               >
                 Privacy Policy
               </Link>
 
               <Link
                 to="/copyright"
-                className="text-slate-500 transition hover:text-cyan-300"
+                className="text-slate-500 transition hover:text-blue-700"
               >
                 Copyright
               </Link>
@@ -284,11 +284,11 @@ export default function TermsOfUse() {
           </div>
 
           <div className="mt-6 flex items-center gap-3">
-            <span className="h-px flex-1 bg-gradient-to-r from-cyan-400/30 to-transparent" />
+            <span className="h-px flex-1 bg-gradient-to-r from-blue-200 to-transparent" />
             <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-slate-600">
               End of document
             </span>
-            <span className="h-px flex-1 bg-gradient-to-l from-cyan-400/30 to-transparent" />
+            <span className="h-px flex-1 bg-gradient-to-l from-blue-200 to-transparent" />
           </div>
         </footer>
       </div>
