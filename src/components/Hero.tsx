@@ -27,33 +27,60 @@ function Hero() {
   const [resumeError, setResumeError] = useState("");
 
   const passwordInputRef = useRef<HTMLInputElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   // Typing Animation
   useEffect(() => {
     const currentRole = roles[roleIndex];
     const typingSpeed = isDeleting ? 50 : 85;
 
-    const timer = setTimeout(() => {
-      if (!isDeleting) {
-        setTypedRole(currentRole.slice(0, typedRole.length + 1));
-
-        if (typedRole === currentRole) {
-          setTimeout(() => {
+    const timer = setTimeout(
+      () => {
+        if (!isDeleting) {
+          if (typedRole.length < currentRole.length) {
+            setTypedRole(currentRole.slice(0, typedRole.length + 1));
+          } else {
             setIsDeleting(true);
-          }, 1400);
+          }
+        } else {
+          if (typedRole.length > 0) {
+            setTypedRole(currentRole.slice(0, typedRole.length - 1));
+          } else {
+            setIsDeleting(false);
+            setRoleIndex((prev) => (prev + 1) % roles.length);
+          }
         }
-      } else {
-        setTypedRole(currentRole.slice(0, typedRole.length - 1));
-
-        if (typedRole === "") {
-          setIsDeleting(false);
-          setRoleIndex((prev) => (prev + 1) % roles.length);
-        }
-      }
-    }, typingSpeed);
+      },
+      !isDeleting && typedRole === currentRole ? 1400 : typingSpeed
+    );
 
     return () => clearTimeout(timer);
   }, [typedRole, isDeleting, roleIndex]);
+
+  // Background Video Autoplay
+  useEffect(() => {
+    const video = videoRef.current;
+
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+
+    const playVideo = () => {
+      video.play().catch((error) => {
+        console.warn("Background video autoplay blocked:", error);
+      });
+    };
+
+    playVideo();
+
+    video.addEventListener("canplay", playVideo);
+
+    return () => {
+      video.removeEventListener("canplay", playVideo);
+    };
+  }, []);
 
   // Password Input Focus
   useEffect(() => {
@@ -125,7 +152,9 @@ function Hero() {
       link.click();
       link.remove();
 
-      window.URL.revokeObjectURL(blobUrl);
+      window.setTimeout(() => {
+        window.URL.revokeObjectURL(blobUrl);
+      }, 1000);
 
       setShowPasswordModal(false);
       setPassword("");
@@ -203,15 +232,21 @@ function Hero() {
       >
         {/* Background Portfolio Video */}
         <video
+          ref={videoRef}
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
+          disablePictureInPicture
+          controls={false}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
         >
-          <source src="/videos/portfolio-bg.mp4" type="video/mp4" />
+          <source
+            src="/videos/portfolio-bg.mp4"
+            type="video/mp4"
+          />
         </video>
 
         {/* Dark Video Overlay */}
