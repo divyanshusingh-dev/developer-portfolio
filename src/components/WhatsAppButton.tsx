@@ -5,8 +5,6 @@ import "./WhatsAppButton.css";
 const WhatsAppButton: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  // अपना WhatsApp नंबर country code के साथ डालें।
-  // India के लिए 91 + 10 digit mobile number.
   const phoneNumber = "919473681245";
 
   const message =
@@ -26,6 +24,7 @@ const WhatsAppButton: React.FC = () => {
 
               <div>
                 <h3>Divyanshu Singh</h3>
+
                 <span className="whatsapp-online-text">
                   <span className="online-dot" />
                   Available to chat
@@ -63,13 +62,10 @@ const WhatsAppButton: React.FC = () => {
             rel="noopener noreferrer"
             className="whatsapp-start-chat"
           >
-            <svg
-              viewBox="0 0 32 32"
-              fill="currentColor"
-              aria-hidden="true"
-            >
+            <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
               <path d="M16.04 3C8.87 3 3.04 8.82 3.04 16c0 2.29.6 4.52 1.74 6.5L3 29l6.67-1.75A13 13 0 1 0 16.04 3zm0 23.5c-1.98 0-3.92-.53-5.6-1.54l-.4-.24-3.95 1.04 1.05-3.85-.26-.41A10.47 10.47 0 1 1 16.04 26.5z" />
             </svg>
+
             Start WhatsApp Chat
           </a>
         </div>
@@ -83,7 +79,6 @@ const WhatsAppButton: React.FC = () => {
         aria-expanded={isOpen}
       >
         <span className="whatsapp-ring" aria-hidden="true" />
-
         <span
           className="whatsapp-ring whatsapp-ring-delay"
           aria-hidden="true"
