@@ -68,30 +68,33 @@ function Hero() {
     video.setAttribute("webkit-playsinline", "");
 
     const playVideo = async () => {
-      if (
-        document.visibilityState !== "visible" ||
-        !video.paused
-      ) {
-        return;
-      }
+      if (document.visibilityState !== "visible") return;
 
       try {
-        await video.play();
+        if (video.paused) {
+          await video.play();
+        }
       } catch (error) {
         console.warn("Background video playback failed:", error);
       }
     };
 
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        playVideo();
+      }
+    };
+
     video.addEventListener("loadeddata", playVideo);
     video.addEventListener("canplay", playVideo);
-    document.addEventListener("visibilitychange", playVideo);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     playVideo();
 
     return () => {
       video.removeEventListener("loadeddata", playVideo);
       video.removeEventListener("canplay", playVideo);
-      document.removeEventListener("visibilitychange", playVideo);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, []);
 
@@ -243,21 +246,21 @@ function Hero() {
         id="home"
         className="relative isolate min-h-[calc(100vh-4rem)] overflow-hidden px-4 pb-8 pt-24 text-white sm:px-6 sm:pb-12 sm:pt-28 lg:px-8 lg:pb-16 lg:pt-32"
       >
-        {/* Background Portfolio Video */}
+        {/* Optimized Mobile + Desktop Background Video */}
         <video
           ref={videoRef}
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           disablePictureInPicture
           controls={false}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
         >
           <source
-            src="/videos/portfolio-bg.mp4"
+            src="/videos/portfolio-bg-optimized.mp4"
             type="video/mp4"
           />
         </video>
