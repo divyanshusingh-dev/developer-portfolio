@@ -9,6 +9,19 @@
   bottom: 135px;
   z-index: 9997;
   isolation: isolate;
+  overflow: visible !important;
+}
+
+/* =========================================
+   BUTTON WRAPPER
+========================================= */
+
+.whatsapp-button-wrapper {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  isolation: isolate;
+  overflow: visible !important;
 }
 
 /* =========================================
@@ -17,6 +30,8 @@
 
 .whatsapp-float {
   position: relative;
+  z-index: 2;
+
   width: 62px;
   height: 62px;
   padding: 0;
@@ -36,8 +51,9 @@
     inset 0 1px 2px rgba(255,255,255,0.35);
 
   cursor: pointer;
+
+  overflow: visible !important;
   isolation: isolate;
-  overflow: visible;
 
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
@@ -61,30 +77,37 @@
 
 .whatsapp-icon {
   position: relative;
-  z-index: 2;
+  z-index: 3;
+
   width: 34px;
   height: 34px;
+
   display: block;
+
   transition: transform 0.3s ease;
 }
 
 /* =========================================
-   PULSE RINGS
+   EXTERNAL PULSE RINGS
 ========================================= */
 
 .whatsapp-ring {
   position: absolute;
-  inset: -6px;
 
-  display: block;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
 
-  border: 2px solid rgba(37,211,102,0.8);
+  border: 2px solid rgba(37,211,102,0.85);
   border-radius: 50%;
 
   pointer-events: none;
-  z-index: -1;
+
+  z-index: 1;
 
   opacity: 0;
+
   transform: scale(0.85);
 
   animation: whatsapp-pulse 2.4s ease-out infinite;
@@ -101,11 +124,11 @@
 @keyframes whatsapp-pulse {
   0% {
     transform: scale(0.85);
-    opacity: 0.8;
+    opacity: 0.85;
   }
 
   100% {
-    transform: scale(1.7);
+    transform: scale(1.8);
     opacity: 0;
   }
 }
@@ -113,11 +136,11 @@
 @-webkit-keyframes whatsapp-pulse {
   0% {
     -webkit-transform: scale(0.85);
-    opacity: 0.8;
+    opacity: 0.85;
   }
 
   100% {
-    -webkit-transform: scale(1.7);
+    -webkit-transform: scale(1.8);
     opacity: 0;
   }
 }
@@ -128,6 +151,7 @@
 
 .whatsapp-status-dot {
   position: absolute;
+
   top: 1px;
   right: 1px;
 
@@ -138,7 +162,8 @@
   border-radius: 50%;
 
   background: #22c55e;
-  z-index: 3;
+
+  z-index: 4;
 
   animation: status-pulse 1.8s ease-in-out infinite;
 }
@@ -202,6 +227,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   padding: 16px;
 
   background: linear-gradient(120deg,#15803d,#166534);
@@ -222,6 +248,7 @@
   justify-content: center;
 
   border-radius: 50%;
+
   color: #166534;
   background: #fff;
 
@@ -240,6 +267,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
+
   margin-top: 4px;
 
   color: #dcfce7;
@@ -274,9 +302,10 @@
 
   font-size: 23px;
   line-height: 1;
+
   cursor: pointer;
 
-  transition: transform 0.2s ease,background 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .whatsapp-close:active {
@@ -311,6 +340,7 @@
 
 .whatsapp-message {
   max-width: 95%;
+
   padding: 12px 14px;
 
   border: 1px solid rgba(148,163,184,0.1);
@@ -342,21 +372,18 @@
   background: linear-gradient(135deg,#25d366,#16a34a);
 
   text-decoration: none;
+
   font-size: 13px;
   font-weight: 700;
 
   box-shadow: 0 5px 15px rgba(37,211,102,0.2);
 
-  transition: transform 0.25s ease,box-shadow 0.25s ease;
+  transition: transform 0.25s ease;
 }
 
 .whatsapp-start-chat svg {
   width: 19px;
   height: 19px;
-}
-
-.whatsapp-start-chat:active {
-  transform: scale(0.97);
 }
 
 /* =========================================
@@ -366,7 +393,6 @@
 @media (hover: hover) and (pointer: fine) {
   .whatsapp-float:hover {
     transform: translateY(-5px) scale(1.07);
-    box-shadow: 0 12px 32px rgba(37,211,102,0.48);
   }
 
   .whatsapp-float:hover .whatsapp-icon {
@@ -374,31 +400,33 @@
   }
 
   .whatsapp-close:hover {
-    background: rgba(255,255,255,0.28);
     transform: rotate(90deg);
   }
 
   .whatsapp-start-chat:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(37,211,102,0.35);
   }
 }
 
 /* =========================================
-   MOBILE RESPONSIVE
+   MOBILE
 ========================================= */
 
 @media screen and (max-width: 640px) {
+
   .whatsapp-widget {
     right: 31px;
     bottom: 120px;
-    overflow: visible;
+  }
+
+  .whatsapp-button-wrapper {
+    width: 56px;
+    height: 56px;
   }
 
   .whatsapp-float {
     width: 56px;
     height: 56px;
-    overflow: visible;
   }
 
   .whatsapp-icon {
@@ -407,7 +435,6 @@
   }
 
   .whatsapp-ring {
-    inset: -6px;
     animation: whatsapp-pulse 2.4s ease-out infinite;
     -webkit-animation: whatsapp-pulse 2.4s ease-out infinite;
   }
@@ -417,13 +444,10 @@
     -webkit-animation-delay: 1.2s;
   }
 
-  .whatsapp-status-dot {
-    animation: status-pulse 1.8s ease-in-out infinite;
-  }
-
   .whatsapp-popup {
     width: min(320px,calc(100vw - 40px));
     max-width: calc(100vw - 40px);
+
     bottom: 70px;
     border-radius: 16px;
   }
@@ -449,14 +473,10 @@
   .whatsapp-widget {
     right: 20px;
   }
-
-  .whatsapp-popup {
-    max-width: calc(100vw - 30px);
-  }
 }
 
 /* =========================================
-   REDUCED MOTION ACCESSIBILITY
+   ACCESSIBILITY
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
