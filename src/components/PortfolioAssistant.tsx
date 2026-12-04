@@ -563,13 +563,13 @@ export default function PortfolioAssistant() {
           <style>
             :root {
               color-scheme: light;
-              --navy: #14243b;
-              --navy-deep: #0b1729;
+              --navy: #064e3b;
+              --navy-deep: #022c22;
               --cyan: #0f9f8f;
-              --ink: #26364a;
-              --muted: #718096;
-              --line: #e4eaf1;
-              --soft: #f4f7fa;
+              --ink: #173b32;
+              --muted: #527568;
+              --line: #d8e9e1;
+              --soft: #f0fdf4;
             }
             * { box-sizing: border-box; }
             html { background: #edf1f5; }
@@ -984,7 +984,7 @@ export default function PortfolioAssistant() {
           className="astra-chat-window fixed bottom-[118px] right-5 z-[9998] flex h-[min(690px,calc(100dvh-150px))] w-[min(440px,calc(100vw-32px))] flex-col overflow-hidden rounded-[24px] border border-emerald-200 bg-white shadow-[0_20px_90px_rgba(0,0,0,0.65)]"
         >
           {/* HEADER */}
-          <header className="astra-chat-header flex shrink-0 items-center justify-between border-b border-slate-200 bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-700 px-5 py-4">
+          <header className="astra-chat-header flex shrink-0 items-center justify-between border-b border-emerald-200 bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-700 px-5 py-4">
             <div className="flex items-center gap-3">
               <div className="astra-message-avatar relative flex h-[66px] w-[66px] items-center justify-center rounded-2xl border border-emerald-200 bg-white shadow-[0_0_20px_rgba(16,185,129,0.12)]">
                 <AstraLogo className="h-[58px] w-[58px]" />
@@ -994,7 +994,7 @@ export default function PortfolioAssistant() {
                   <h2 className="text-[17px] font-bold tracking-wide text-white">ASTRA AI</h2>
                   <Sparkles size={14} className="animate-[astraPulse_2.5s_ease-in-out_infinite] text-emerald-100" />
                 </div>
-                <div className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-500">
+                <div className="mt-1 flex items-center gap-1.5 text-[11px] text-emerald-500">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]" />
                   AI Portfolio Assistant
                 </div>
@@ -1019,22 +1019,22 @@ export default function PortfolioAssistant() {
 
           {/* HISTORY PANEL */}
           {showHistory && (
-            <div className="max-h-56 shrink-0 overflow-y-auto border-b border-slate-200 bg-white p-3">
+            <div className="max-h-56 shrink-0 overflow-y-auto border-b border-emerald-200 bg-white p-3">
               <div className="mb-2 flex items-center justify-between">
                 <span className="text-xs font-semibold text-emerald-700">Recent conversations</span>
-                <button type="button" onClick={() => setShowHistory(false)} className="text-[10px] text-slate-600 hover:text-emerald-700">Close</button>
+                <button type="button" onClick={() => setShowHistory(false)} className="text-[10px] text-emerald-600 hover:text-emerald-700">Close</button>
               </div>
               {chatHistory.length === 0 ? (
-                <p className="py-4 text-center text-xs text-slate-500">Your saved conversations will appear here.</p>
+                <p className="py-4 text-center text-xs text-emerald-500">Your saved conversations will appear here.</p>
               ) : (
                 <div className="space-y-1">
                   {chatHistory.map((session) => (
                     <div key={session.id} className="astra-history-item flex items-center gap-2 rounded-lg px-2 py-2">
                       <button type="button" onClick={() => openHistorySession(session)} className="min-w-0 flex-1 text-left">
-                        <span className="block truncate text-xs text-slate-700">{session.title}</span>
-                        <span className="mt-1 block text-[10px] text-slate-500">{formatDate(session.updatedAt)} · {formatTime(session.updatedAt)}</span>
+                        <span className="block truncate text-xs text-emerald-700">{session.title}</span>
+                        <span className="mt-1 block text-[10px] text-emerald-500">{formatDate(session.updatedAt)} · {formatTime(session.updatedAt)}</span>
                       </button>
-                      <button type="button" onClick={() => deleteHistorySession(session.id)} aria-label="Delete conversation" title="Delete" className="rounded-md p-1.5 text-slate-500 hover:bg-red-400/10 hover:text-red-300">
+                      <button type="button" onClick={() => deleteHistorySession(session.id)} aria-label="Delete conversation" title="Delete" className="rounded-md p-1.5 text-emerald-500 hover:bg-red-400/10 hover:text-red-300">
                         <Trash2 size={13} />
                       </button>
                     </div>
@@ -1057,7 +1057,7 @@ export default function PortfolioAssistant() {
                       </div>
                     )}
 
-                    <div className={`group relative min-w-0 max-w-[83%] rounded-2xl px-4 py-3 text-[13px] ${isAssistant ? "rounded-tl-md border border-slate-200 bg-white text-slate-600" : "rounded-tr-md border border-emerald-200 bg-gradient-to-br from-emerald-50 to-emerald-100 text-emerald-900"}`}>
+                    <div className={`group relative min-w-0 max-w-[83%] rounded-2xl px-4 py-3 text-[13px] ${isAssistant ? "rounded-tl-md border border-emerald-200 bg-white text-emerald-600" : "rounded-tr-md border border-emerald-200 bg-gradient-to-br from-emerald-50 to-emerald-100 text-emerald-900"}`}>
                       {isAssistant ? (
                         <div className="astra-markdown">
                           <ReactMarkdown remarkPlugins={[remarkGfm]}>{message.content}</ReactMarkdown>
@@ -1073,14 +1073,14 @@ export default function PortfolioAssistant() {
 
                       {isAssistant && (
                         <div className="mt-3 flex flex-wrap items-center gap-3">
-                          <button type="button" onClick={() => copyMessage(message.content, index)} aria-label="Copy AI response" title="Copy response" className="flex items-center gap-1.5 rounded-md text-[10px] text-slate-500 transition-all hover:text-emerald-700 focus:opacity-100">
+                          <button type="button" onClick={() => copyMessage(message.content, index)} aria-label="Copy AI response" title="Copy response" className="flex items-center gap-1.5 rounded-md text-[10px] text-emerald-500 transition-all hover:text-emerald-700 focus:opacity-100">
                             {copiedIndex === index ? <><Check size={12} /> Copied</> : <><Copy size={12} /> Copy</>}
                           </button>
-                          <button type="button" onClick={() => toggleVoice(message.content)} title={voiceEnabled ? "Stop voice" : "Listen to response"} className="flex items-center gap-1.5 text-[10px] text-slate-600 hover:text-emerald-700">
+                          <button type="button" onClick={() => toggleVoice(message.content)} title={voiceEnabled ? "Stop voice" : "Listen to response"} className="flex items-center gap-1.5 text-[10px] text-emerald-600 hover:text-emerald-700">
                             {voiceEnabled ? <><VolumeX size={12} /> Stop audio</> : <><Volume2 size={12} /> Listen</>}
                           </button>
                           {index === messages.length - 1 && lastUserPrompt && (
-                            <button type="button" onClick={regenerateResponse} disabled={loading} title="Regenerate response" className="flex items-center gap-1.5 text-[10px] text-slate-600 hover:text-emerald-700 disabled:opacity-40">
+                            <button type="button" onClick={regenerateResponse} disabled={loading} title="Regenerate response" className="flex items-center gap-1.5 text-[10px] text-emerald-600 hover:text-emerald-700 disabled:opacity-40">
                               <RotateCcw size={12} /> Regenerate
                             </button>
                           )}
@@ -1097,11 +1097,11 @@ export default function PortfolioAssistant() {
                   <div className="astra-message-avatar flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-white">
                     <AstraLogo className="h-[42px] w-[42px]" />
                   </div>
-                  <div className="flex items-center gap-2 rounded-2xl rounded-tl-md border border-slate-200 bg-white px-4 py-4">
+                  <div className="flex items-center gap-2 rounded-2xl rounded-tl-md border border-emerald-200 bg-white px-4 py-4">
                     <span className="astra-typing-dot" />
                     <span className="astra-typing-dot" />
                     <span className="astra-typing-dot" />
-                    <span className="ml-1 text-[11px] text-slate-500">ASTRA is thinking</span>
+                    <span className="ml-1 text-[11px] text-emerald-500">ASTRA is thinking</span>
                   </div>
                 </div>
               )}
@@ -1125,13 +1125,13 @@ export default function PortfolioAssistant() {
               {/* INITIAL SUGGESTIONS */}
               {messages.length === 1 && !loading && !error && (
                 <div className="astra-message pt-1">
-                  <div className="mb-3 flex items-center gap-2 text-[11px] font-medium text-slate-500">
+                  <div className="mb-3 flex items-center gap-2 text-[11px] font-medium text-emerald-500">
                     <Sparkles size={13} className="text-emerald-600" />
                     Explore the portfolio
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {suggestions.map((suggestion, index) => (
-                      <button key={suggestion} type="button" disabled={loading} onClick={() => sendMessage(suggestion)} className="astra-suggestion rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-left text-[11px] text-slate-600 disabled:opacity-50" style={{ animationDelay: `${index * 60}ms` }}>
+                      <button key={suggestion} type="button" disabled={loading} onClick={() => sendMessage(suggestion)} className="astra-suggestion rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-left text-[11px] text-emerald-600 disabled:opacity-50" style={{ animationDelay: `${index * 60}ms` }}>
                         {suggestion}
                       </button>
                     ))}
@@ -1142,7 +1142,7 @@ export default function PortfolioAssistant() {
               {/* SMART FOLLOW-UP SUGGESTIONS */}
               {followUps.length > 0 && !loading && (
                 <div className="astra-message ml-[56px] pt-1">
-                  <div className="mb-2 flex items-center gap-2 text-[10px] font-medium text-slate-500">
+                  <div className="mb-2 flex items-center gap-2 text-[10px] font-medium text-emerald-500">
                     <MessageSquare size={12} className="text-emerald-600" />
                     Continue the conversation
                   </div>
@@ -1161,7 +1161,7 @@ export default function PortfolioAssistant() {
           </div>
 
           {/* INPUT AREA */}
-          <footer className="shrink-0 border-t border-slate-200 bg-white px-4 pb-4 pt-3">
+          <footer className="shrink-0 border-t border-emerald-200 bg-white px-4 pb-4 pt-3">
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <button type="button" onClick={downloadPdf} className="astra-tool-button" title="Print or save conversation as PDF">
                 <Download size={12} /> Export PDF
@@ -1176,7 +1176,7 @@ export default function PortfolioAssistant() {
               )}
             </div>
 
-            <form onSubmit={(event) => { event.preventDefault(); sendMessage(); }} className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white p-1.5">
+            <form onSubmit={(event) => { event.preventDefault(); sendMessage(); }} className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-white p-1.5">
               <input
                 ref={inputRef}
                 type="text"
@@ -1185,10 +1185,10 @@ export default function PortfolioAssistant() {
                 placeholder={isListening ? "Listening..." : "Ask ASTRA anything..."}
                 aria-label="Message ASTRA AI"
                 disabled={loading}
-                className="astra-input min-w-0 flex-1 border border-transparent bg-transparent px-3 py-2.5 text-[13px] text-slate-900 outline-none placeholder:text-slate-500 disabled:opacity-50"
+                className="astra-input min-w-0 flex-1 border border-transparent bg-transparent px-3 py-2.5 text-[13px] text-emerald-900 outline-none placeholder:text-emerald-500 disabled:opacity-50"
               />
 
-              <button type="button" onClick={startVoiceInput} disabled={loading} aria-label={isListening ? "Stop voice input" : "Start voice input"} title={isListening ? "Stop listening" : "Voice input"} className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors disabled:opacity-40 ${isListening ? "bg-red-400/15 text-red-300" : "text-slate-500 hover:bg-slate-50 hover:text-emerald-700"}`}>
+              <button type="button" onClick={startVoiceInput} disabled={loading} aria-label={isListening ? "Stop voice input" : "Start voice input"} title={isListening ? "Stop listening" : "Voice input"} className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors disabled:opacity-40 ${isListening ? "bg-red-400/15 text-red-300" : "text-emerald-500 hover:bg-emerald-50 hover:text-emerald-700"}`}>
                 {isListening ? <MicOff size={17} /> : <Mic size={17} />}
               </button>
 
@@ -1202,10 +1202,10 @@ export default function PortfolioAssistant() {
             </form>
 
             {/* FOOTER */}
-            <div className="mt-3 flex items-center justify-center gap-1.5 text-[10px] text-slate-600">
+            <div className="mt-3 flex items-center justify-center gap-1.5 text-[10px] text-emerald-600">
               <Bot size={11} />
               <span>Powered by ASTRA AI</span>
-              <span className="text-slate-700">·</span>
+              <span className="text-emerald-700">·</span>
               <span>Designed by Divyanshu Singh</span>
             </div>
           </footer>
