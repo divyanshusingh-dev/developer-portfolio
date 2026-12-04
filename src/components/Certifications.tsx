@@ -81,10 +81,10 @@ function Certifications() {
     >
       <style>{`
         .cert-premium {
-          --cert-cyan: 34, 211, 238;
+          background-color: #FFFFFF;
           background-image:
-            radial-gradient(ellipse at 12% 20%, rgba(8,145,178,.10), transparent 38%),
-            radial-gradient(ellipse at 90% 75%, rgba(14,116,144,.10), transparent 35%);
+            radial-gradient(ellipse at 12% 20%, rgba(8,145,178,.08), transparent 38%),
+            radial-gradient(ellipse at 90% 75%, rgba(37,99,235,.06), transparent 35%);
         }
 
         .cert-grid-bg {
@@ -94,8 +94,8 @@ function Certifications() {
           opacity: .15;
           pointer-events: none;
           background-image:
-            linear-gradient(rgba(148,163,184,.08) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(148,163,184,.08) 1px, transparent 1px);
+            linear-gradient(rgba(148,163,184,.10) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(148,163,184,.10) 1px, transparent 1px);
           background-size: 48px 48px;
           mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
         }
@@ -106,7 +106,7 @@ function Certifications() {
           width: 260px;
           height: 260px;
           border-radius: 50%;
-          background: rgba(6,182,212,.10);
+          background: rgba(6,182,212,.08);
           filter: blur(90px);
           pointer-events: none;
           animation: certOrbFloat 9s ease-in-out infinite alternate;
@@ -155,7 +155,7 @@ function Certifications() {
           width: 68px;
           height: 3px;
           border-radius: 99px;
-          background: linear-gradient(90deg, #22d3ee, #0e7490, transparent);
+          background: linear-gradient(90deg, #2563EB, #22D3EE, transparent);
           animation: certLineGrow 1.2s ease both;
           transform-origin: left;
         }
@@ -165,16 +165,13 @@ function Certifications() {
           to { transform: scaleX(1); }
         }
 
+        /* White Premium Certificate Cards */
         .cert-card {
           position: relative;
           isolation: isolate;
-          border: 1px solid rgba(148,163,184,.14);
-          background: linear-gradient(
-            145deg,
-            rgba(30,41,59,.72),
-            rgba(15,23,42,.78)
-          );
-          box-shadow: 0 8px 30px rgba(0,0,0,.12);
+          border: 1px solid #E2E8F0;
+          background: #FFFFFF;
+          box-shadow: 0 8px 30px rgba(15,23,42,.07);
           transition:
             transform .45s cubic-bezier(.2,.75,.25,1),
             border-color .4s ease,
@@ -190,10 +187,10 @@ function Certifications() {
           padding: 1px;
           background: linear-gradient(
             135deg,
-            rgba(34,211,238,0),
-            rgba(34,211,238,.55),
-            rgba(99,102,241,.25),
-            rgba(34,211,238,0)
+            transparent,
+            rgba(37,99,235,.5),
+            rgba(34,211,238,.4),
+            transparent
           );
           opacity: 0;
           transition: opacity .45s ease;
@@ -207,10 +204,10 @@ function Certifications() {
 
         .cert-card:hover {
           transform: translateY(-10px) scale(1.015);
-          border-color: rgba(34,211,238,.35);
+          border-color: rgba(37,99,235,.4);
           box-shadow:
-            0 22px 55px rgba(0,0,0,.32),
-            0 0 35px rgba(34,211,238,.08);
+            0 22px 45px rgba(15,23,42,.10),
+            0 0 25px rgba(37,99,235,.08);
         }
 
         .cert-card:hover::before {
@@ -236,7 +233,7 @@ function Certifications() {
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(255,255,255,.07),
+            rgba(37,99,235,.06),
             transparent
           );
           transition: left .8s ease;
@@ -247,12 +244,12 @@ function Certifications() {
         }
 
         .cert-number {
-          color: rgba(148,163,184,.30);
+          color: #CBD5E1;
           transition: color .4s ease, transform .4s ease;
         }
 
         .cert-card:hover .cert-number {
-          color: rgba(34,211,238,.8);
+          color: #2563EB;
           transform: translateY(-3px);
         }
 
@@ -264,7 +261,7 @@ function Certifications() {
         .cert-icon-ring {
           position: absolute;
           inset: -5px;
-          border: 1px dashed rgba(34,211,238,.35);
+          border: 1px dashed rgba(37,99,235,.4);
           border-radius: 16px;
           opacity: 0;
           transition: opacity .4s ease;
@@ -310,7 +307,7 @@ function Certifications() {
           left: 15%;
           width: 70%;
           height: 1px;
-          background: linear-gradient(90deg, transparent, rgba(34,211,238,.6), transparent);
+          background: linear-gradient(90deg, transparent, rgba(37,99,235,.6), transparent);
           opacity: 0;
           transition: opacity .4s ease;
         }
@@ -350,8 +347,7 @@ function Certifications() {
           </div>
 
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Certifications
-             & achievements
+            Certifications & achievements
           </h2>
 
           <div className="cert-title-line mt-5" />
@@ -391,22 +387,22 @@ function Certifications() {
                 {item.title}
               </h3>
 
-              <p className="mt-2 text-sm font-medium text-slate-500">
+              <p className="mt-2 text-sm font-medium text-slate-600">
                 {item.issuer}
               </p>
 
-              <div className="my-5 h-px bg-gradient-to-r from-slate-100 via-slate-100 to-transparent" />
+              <div className="my-5 h-px bg-gradient-to-r from-slate-200 via-slate-200 to-transparent" />
 
               <p className="min-h-[40px] text-xs leading-5 text-slate-500">
                 {item.note}
               </p>
 
               <div className="mt-5 flex items-center justify-between">
-                <span className="text-[10px] font-medium uppercase tracking-wider text-slate-600">
+                <span className="text-[10px] font-medium uppercase tracking-wider text-slate-500">
                   Credential
                 </span>
 
-                <span className="cert-link inline-flex items-center gap-2 text-xs font-semibold text-slate-500 group-hover:text-blue-700">
+                <span className="cert-link inline-flex items-center gap-2 text-xs font-semibold text-blue-600 group-hover:text-blue-800">
                   Link pending
                   <ExternalLink size={13} />
                 </span>
