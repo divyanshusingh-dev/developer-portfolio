@@ -34,62 +34,75 @@ function Hero() {
     const currentRole = roles[roleIndex];
     const typingSpeed = isDeleting ? 50 : 85;
 
-    const timer = setTimeout(
-      () => {
-        if (!isDeleting) {
-          if (typedRole.length < currentRole.length) {
-            setTypedRole(currentRole.slice(0, typedRole.length + 1));
-          } else {
-            setIsDeleting(true);
-          }
+    const timer = window.setTimeout(() => {
+      if (!isDeleting) {
+        if (typedRole.length < currentRole.length) {
+          setTypedRole(currentRole.slice(0, typedRole.length + 1));
         } else {
-          if (typedRole.length > 0) {
-            setTypedRole(currentRole.slice(0, typedRole.length - 1));
-          } else {
-            setIsDeleting(false);
-            setRoleIndex((prev) => (prev + 1) % roles.length);
-          }
+          setIsDeleting(true);
         }
-      },
-      !isDeleting && typedRole === currentRole ? 1400 : typingSpeed
-    );
+      } else {
+        if (typedRole.length > 0) {
+          setTypedRole(currentRole.slice(0, typedRole.length - 1));
+        } else {
+          setIsDeleting(false);
+          setRoleIndex((prev) => (prev + 1) % roles.length);
+        }
+      }
+    }, !isDeleting && typedRole === currentRole ? 1400 : typingSpeed);
 
-    return () => clearTimeout(timer);
+    return () => window.clearTimeout(timer);
   }, [typedRole, isDeleting, roleIndex]);
 
-  // Background Video Autoplay
+  // Mobile + Desktop Background Video
   useEffect(() => {
     const video = videoRef.current;
-
     if (!video) return;
 
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
 
-    const playVideo = () => {
-      video.play().catch((error) => {
-        console.warn("Background video autoplay blocked:", error);
-      });
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+
+    const playVideo = async () => {
+      if (
+        document.visibilityState !== "visible" ||
+        !video.paused
+      ) {
+        return;
+      }
+
+      try {
+        await video.play();
+      } catch (error) {
+        console.warn("Background video playback failed:", error);
+      }
     };
+
+    video.addEventListener("loadeddata", playVideo);
+    video.addEventListener("canplay", playVideo);
+    document.addEventListener("visibilitychange", playVideo);
 
     playVideo();
 
-    video.addEventListener("canplay", playVideo);
-
     return () => {
+      video.removeEventListener("loadeddata", playVideo);
       video.removeEventListener("canplay", playVideo);
+      document.removeEventListener("visibilitychange", playVideo);
     };
   }, []);
 
   // Password Input Focus
   useEffect(() => {
     if (showPasswordModal) {
-      const timer = setTimeout(() => {
+      const timer = window.setTimeout(() => {
         passwordInputRef.current?.focus();
       }, 100);
 
-      return () => clearTimeout(timer);
+      return () => window.clearTimeout(timer);
     }
   }, [showPasswordModal]);
 
@@ -237,7 +250,7 @@ function Hero() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           disablePictureInPicture
           controls={false}
           aria-hidden="true"
@@ -254,7 +267,6 @@ function Hero() {
 
         {/* Background Glow */}
         <div className="pointer-events-none absolute left-[8%] top-[15%] z-[2] h-56 w-56 rounded-full" />
-
         <div className="pointer-events-none absolute bottom-[5%] right-[8%] z-[2] h-64 w-64 rounded-full" />
 
         {/* Main Container */}
@@ -300,7 +312,6 @@ function Hero() {
             {/* Buttons */}
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
 
-              {/* Projects */}
               <a
                 href="#projects"
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-green-600 px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-green-700 hover:shadow-lg hover:shadow-green-500/20 sm:w-auto"
@@ -311,7 +322,6 @@ function Hero() {
                 </span>
               </a>
 
-              {/* Contact */}
               <a
                 href="#contact"
                 className="inline-flex w-full items-center justify-center rounded-lg border border-white/30 bg-slate-950/70 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-400 hover:bg-slate-800 sm:w-auto"
@@ -319,7 +329,6 @@ function Hero() {
                 Contact Me
               </a>
 
-              {/* Resume */}
               <button
                 type="button"
                 onClick={handleResumeDownload}
