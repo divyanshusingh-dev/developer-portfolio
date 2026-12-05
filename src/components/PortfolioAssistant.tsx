@@ -289,7 +289,7 @@ export default function PortfolioAssistant() {
     window.speechSynthesis.cancel();
     const plainText = content
       .replace(/```[\s\S]*?```/g, " Code block omitted. ")
-      .replace(/[#*_>`[\]()]/g, " ")
+      .replace(/[#*_>\[\]()]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
 
@@ -563,13 +563,13 @@ export default function PortfolioAssistant() {
           <style>
             :root {
               color-scheme: light;
-              --navy: #064e3b;
-              --navy-deep: #022c22;
-              --cyan: #059669;
+              --navy: #16a34a;
+              --navy-deep: #16a34a;
+              --cyan: #16a34a;
               --ink: #10251a;
               --muted: #6b7280;
-              --line: #a7f3d0;
-              --soft: #ecfdf5;
+              --line: #bbf7d0;
+              --soft: #f0fdf4;
             }
             * { box-sizing: border-box; }
             html { background: #ffffff; }
@@ -590,7 +590,7 @@ export default function PortfolioAssistant() {
             .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
             .brand-logo {
               width: 48px; height: 48px; object-fit: contain; border-radius: 12px;
-              background: var(--navy-deep); padding: 4px;
+              background: #16a34a; padding: 4px;
             }
             .brand-name {
               color: var(--navy); font-size: 17pt; font-weight: 800;
@@ -601,8 +601,8 @@ export default function PortfolioAssistant() {
               font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
             }
             .document-tag {
-              flex-shrink: 0; padding: 7px 11px; border: 1px solid #ddd6fe;
-              border-radius: 5px; background: #ffffff; color: #047857;
+              flex-shrink: 0; padding: 7px 11px; border: 1px solid #bbf7d0;
+              border-radius: 5px; background: #ffffff; color: #16a34a;
               font-size: 7pt; font-weight: 800; letter-spacing: .12em;
             }
             .intro { padding: 29px 0 23px; }
@@ -645,7 +645,7 @@ export default function PortfolioAssistant() {
               border: 1px solid var(--line); border-radius: 8px; background: #fff;
               page-break-inside: avoid; break-inside: avoid;
             }
-            .message.assistant { border-left: 3px solid #059669; background: #ffffff; }
+            .message.assistant { border-left: 3px solid #16a34a; background: #ffffff; }
             .message.user { border-left: 3px solid #64748b; background: #fff; }
             .message-topline {
               display: flex; align-items: center; justify-content: space-between;
@@ -659,14 +659,14 @@ export default function PortfolioAssistant() {
               display: inline-flex; width: 23px; height: 23px; align-items: center;
               justify-content: center; border-radius: 6px; font-size: 8pt; font-weight: 800;
             }
-            .ai-mark { background: #d1fae5; color: #047857; }
+            .ai-mark { background: #dcfce7; color: #16a34a; }
             .user-mark { background: #e9edf2; color: #42536a; }
             time { color: var(--muted); font-size: 7.5pt; }
             .message-content {
               color: #344256; font-size: 9.5pt; line-height: 1.75;
               overflow-wrap: anywhere; white-space: normal;
             }
-            .message-content a { color: #059669; text-decoration: underline; overflow-wrap: anywhere; }
+            .message-content a { color: #16a34a; text-decoration: underline; overflow-wrap: anywhere; }
             .message-index {
               margin-top: 11px; color: #a0acba; font-size: 6pt;
               font-weight: 700; letter-spacing: .12em; text-align: right;
@@ -686,7 +686,7 @@ export default function PortfolioAssistant() {
                 break-inside: avoid;
               }
               .message { page-break-inside: avoid; break-inside: avoid; }
-              a { color: #059669 !important; }
+              a { color: #16a34a !important; }
             }
             @media screen and (max-width: 650px) {
               body { padding: 0; }
@@ -777,8 +777,8 @@ export default function PortfolioAssistant() {
           50% { transform: translateY(-5px); }
         }
         @keyframes astraBreathing {
-          0%, 100% { box-shadow: 0 0 12px rgba(16,185,129,.14), 0 0 28px rgba(34,197,94,.12); }
-          50% { box-shadow: 0 0 24px rgba(16,185,129,.28), 0 0 45px rgba(34,197,94,.24); }
+          0%, 100% { box-shadow: 0 0 12px rgba(22,163,74,.14), 0 0 28px rgba(22,163,74,.12); }
+          50% { box-shadow: 0 0 24px rgba(22,163,74,.28), 0 0 45px rgba(22,163,74,.24); }
         }
         @keyframes astraGlow {
           0%, 100% { opacity: .45; transform: scale(.96); }
@@ -814,18 +814,18 @@ export default function PortfolioAssistant() {
         }
         .astra-logo-wrapper::before {
           content: ""; position: absolute; inset: -12%; border-radius: 50%;
-          background: rgba(0,143,90,.10);
+          background: rgba(22,163,74,.10);
           filter: blur(12px); animation: astraGlow 3s ease-in-out infinite;
           pointer-events: none;
         }
         .astra-logo-image {
           position: relative; z-index: 1; width: 100%; height: 100%;
           object-fit: contain; user-select: none; border-radius: 22px;
-          filter: drop-shadow(0 0 8px rgba(16,185,129,.14));
+          filter: drop-shadow(0 0 8px rgba(22,163,74,.14));
           transition: transform .35s ease, filter .35s ease;
         }
         .astra-logo-wrapper:hover .astra-logo-image {
-          transform: scale(1.06); filter: drop-shadow(0 0 14px rgba(16,185,129,.4));
+          transform: scale(1.06); filter: drop-shadow(0 0 14px rgba(22,163,74,.4));
         }
         .astra-floating-button {
           -webkit-animation: astraFloat 4s ease-in-out infinite, astraBreathing 3.5s ease-in-out infinite;
@@ -846,30 +846,52 @@ export default function PortfolioAssistant() {
         }
         .astra-message { animation: astraMessageIn .35s cubic-bezier(.16,1,.3,1) both; }
         .astra-message-avatar { transition: transform .25s ease, box-shadow .25s ease; }
-        .astra-message-avatar:hover { transform: scale(1.08); box-shadow: 0 0 18px rgba(16,185,129,.22); }
+        .astra-message-avatar:hover { transform: scale(1.08); box-shadow: 0 0 18px rgba(22,163,74,.22); }
         .astra-typing-dot {
-          width: 6px; height: 6px; border-radius: 50%; background: #6ee7b7;
+          width: 6px; height: 6px; border-radius: 50%; background: #86efac;
           animation: astraTyping 1.2s ease-in-out infinite;
         }
         .astra-typing-dot:nth-child(2) { animation-delay: .15s; }
         .astra-typing-dot:nth-child(3) { animation-delay: .3s; }
-        .astra-input { transition: border-color .25s ease, box-shadow .25s ease; }
-        .astra-input:focus { border-color: rgba(16,185,129,.6); box-shadow: 0 0 0 3px rgba(16,185,129,.08); }
+        .astra-input {
+          outline: none !important;
+          border: 0 !important;
+          box-shadow: none !important;
+          -webkit-appearance: none;
+          appearance: none;
+          -webkit-tap-highlight-color: transparent;
+        }
+        .astra-input:focus,
+        .astra-input:focus-visible,
+        .astra-input:active {
+          outline: none !important;
+          border: 0 !important;
+          box-shadow: none !important;
+        }
+        .astra-chat-window button {
+          -webkit-tap-highlight-color: transparent;
+        }
+        .astra-chat-window button:focus { outline: none; }
+        .astra-chat-window button:focus-visible {
+          outline: 2px solid #16a34a !important;
+          outline-offset: 3px;
+          box-shadow: 0 0 0 3px rgba(22,163,74,.12);
+        }
         .astra-send-button { transition: transform .2s ease, opacity .2s ease, box-shadow .2s ease; }
-        .astra-send-button:hover:not(:disabled) { transform: scale(1.06); box-shadow: 0 0 18px rgba(16,185,129,.25); }
+        .astra-send-button:hover:not(:disabled) { transform: scale(1.06); box-shadow: 0 0 18px rgba(22,163,74,.25); }
         .astra-send-button:active:not(:disabled) { transform: scale(.92); }
         .astra-suggestion {
           transition: background .2s ease, border-color .2s ease, transform .2s ease;
           animation: astraMessageIn .4s both;
         }
         .astra-suggestion:hover {
-          transform: translateY(-2px); border-color: rgba(16,185,129,.45);
-          background: rgba(16,185,129,.08);
+          transform: translateY(-2px); border-color: rgba(22,163,74,.45);
+          background: rgba(22,163,74,.08);
         }
         .astra-chat-scroll::-webkit-scrollbar { width: 5px; }
         .astra-chat-scroll::-webkit-scrollbar-track { background: transparent; }
         .astra-chat-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 20px; }
-        .astra-chat-scroll::-webkit-scrollbar-thumb:hover { background: #10b981; }
+        .astra-chat-scroll::-webkit-scrollbar-thumb:hover { background: #16a34a; }
         .astra-markdown { overflow-wrap: anywhere; line-height: 1.75; color: #334155; }
         .astra-markdown p { margin: 0 0 10px; }
         .astra-markdown p:last-child { margin-bottom: 0; }
@@ -881,15 +903,15 @@ export default function PortfolioAssistant() {
         .astra-markdown h1 { font-size: 1.15rem; }
         .astra-markdown h2 { font-size: 1.05rem; }
         .astra-markdown h3 { font-size: .98rem; }
-        .astra-markdown strong { color: #047857; font-weight: 700; }
-         .astra-markdown a { color: #047857; text-decoration: underline; text-underline-offset: 3px; }
-        .astra-markdown code { padding: 2px 5px; border-radius: 5px; background: #ffffff; color: #065f46; font-size: .86em; }
-        .astra-markdown pre { overflow-x: auto; padding: 12px; margin: 10px 0; border: 1px solid #6ee7b7; border-radius: 10px; background: #f8fafc; }
+        .astra-markdown strong { color: #16a34a; font-weight: 700; }
+         .astra-markdown a { color: #16a34a; text-decoration: underline; text-underline-offset: 3px; }
+        .astra-markdown code { padding: 2px 5px; border-radius: 5px; background: #ffffff; color: #16a34a; font-size: .86em; }
+        .astra-markdown pre { overflow-x: auto; padding: 12px; margin: 10px 0; border: 1px solid #86efac; border-radius: 10px; background: #f8fafc; }
         .astra-markdown pre code { padding: 0; background: transparent; }
-        .astra-markdown blockquote { margin: 10px 0; padding-left: 12px; border-left: 2px solid #10b981; color: #475569; }
+        .astra-markdown blockquote { margin: 10px 0; padding-left: 12px; border-left: 2px solid #16a34a; color: #475569; }
         .astra-markdown table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
         .astra-markdown th, .astra-markdown td { padding: 7px 10px; border: 1px solid #e2e8f0; }
-        .astra-markdown th { color: #065f46; background: #ffffff; }
+        .astra-markdown th { color: #16a34a; background: #ffffff; }
         .astra-tool-button {
           display: inline-flex; align-items: center; justify-content: center; gap: 6px;
           min-height: 34px; border: 1px solid #e2e8f0;
@@ -897,11 +919,11 @@ export default function PortfolioAssistant() {
           background: rgba(255,255,255,.025); font-size: 11px;
           transition: all .2s ease;
         }
-        .astra-tool-button:hover { color: #047857; border-color: #6ee7b7; background: #ffffff; }
+        .astra-tool-button:hover { color: #16a34a; border-color: #86efac; background: #ffffff; }
         .astra-tool-button:disabled { opacity: .4; cursor: not-allowed; }
         .astra-timestamp { font-size: 9px; color: #64748b; margin-top: 7px; text-align: right; }
         .astra-history-item { transition: background .2s ease; }
-        .astra-history-item:hover { background: rgba(16,185,129,.07); }
+        .astra-history-item:hover { background: rgba(22,163,74,.07); }
         @media (max-width: 480px) {
           .astra-chat-window {
             right: 12px !important; bottom: 88px !important;
@@ -913,20 +935,18 @@ export default function PortfolioAssistant() {
           .astra-chat-messages { padding: 14px !important; }
         }
 
-        /* Solid White + Emerald Green theme — no gradients */
+        /* Solid White + Green 600 theme — no gradients */
         .astra-chat-window { background: #ffffff !important; }
-        .astra-chat-window .astra-chat-header { background: #008f5a !important; }
+        .astra-chat-window .astra-chat-header { background: #16a34a !important; }
         .astra-chat-window .astra-chat-messages { background: #ffffff !important; }
         .astra-chat-window .astra-message { background-image: none !important; }
-        .astra-chat-window .text-emerald-300,
-        .astra-chat-window .text-emerald-400 { color: #047857 !important; }
-        .astra-chat-window .astra-message .text-emerald-50,
-        .astra-chat-window .astra-message .text-emerald-100 { color: #1f2937 !important; }
-        .astra-chat-window .astra-chat-header .text-emerald-400,
-        .astra-chat-window .astra-chat-header .text-emerald-300 { color: #d1fae5 !important; }
-        .astra-chat-window .astra-chat-header .bg-emerald-400 { background: #d1fae5 !important; }
+        .astra-chat-window .text-green-600 { color: #16a34a !important; }
+        .astra-chat-window .astra-message .text-green-50,
+        .astra-chat-window .astra-message .text-green-100 { color: #1f2937 !important; }
+        .astra-chat-window .astra-chat-header .text-green-600 { color: #dcfce7 !important; }
+        .astra-chat-window .astra-chat-header .bg-green-600 { background: #dcfce7 !important; }
         .astra-chat-window .astra-send-button,
-        .astra-floating-button { background: #008f5a !important; }
+        .astra-floating-button { background: #16a34a !important; }
         .astra-chat-window .astra-input { color: #111827 !important; }
 
         @media (prefers-reduced-motion: reduce) {
@@ -979,14 +999,14 @@ export default function PortfolioAssistant() {
         onClick={() => setIsOpen((previous) => !previous)}
         aria-label={isOpen ? "Close ASTRA AI" : "Open ASTRA AI"}
         aria-expanded={isOpen}
-        className="astra-floating-button fixed bottom-5 right-5 z-[9999] flex h-[82px] w-[82px] items-center justify-center rounded-full border border-emerald-500/30 bg-[#008f5a] shadow-[0_0_30px_rgba(16,185,129,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-green-300"
+        className="astra-floating-button fixed bottom-5 right-5 z-[9999] flex h-[82px] w-[82px] items-center justify-center rounded-full border border-green-600/30 bg-[#16a34a] shadow-[0_0_30px_rgba(22,163,74,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-green-600"
       >
         {isOpen ? (
-          <X size={30} className="text-emerald-100 transition-transform duration-300" />
+          <X size={30} className="text-green-100 transition-transform duration-300" />
         ) : (
           <>
             <AstraLogo className="h-[66px] w-[66px]" />
-            <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500 text-white shadow-[0_0_14px_rgba(16,185,129,0.25)]">
+            <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full border border-green-600/30 bg-green-600 text-white shadow-[0_0_14px_rgba(22,163,74,0.25)]">
               <Sparkles size={13} />
             </span>
           </>
@@ -998,21 +1018,21 @@ export default function PortfolioAssistant() {
         <section
           ref={chatRef}
           aria-label="ASTRA AI Chat"
-          className="astra-chat-window fixed bottom-[118px] right-5 z-[9998] flex h-[min(690px,calc(100dvh-150px))] w-[min(440px,calc(100vw-32px))] flex-col overflow-hidden rounded-[24px] border border-emerald-500/30 bg-white shadow-[0_20px_90px_rgba(0,0,0,0.65)]"
+          className="astra-chat-window fixed bottom-[118px] right-5 z-[9998] flex h-[min(690px,calc(100dvh-150px))] w-[min(440px,calc(100vw-32px))] flex-col overflow-hidden rounded-[24px] border border-green-600/30 bg-white shadow-[0_20px_90px_rgba(0,0,0,0.65)]"
         >
           {/* HEADER */}
-          <header className="astra-chat-header flex shrink-0 items-center justify-between border-b border-emerald-500/30 bg-[#008f5a] px-5 py-4">
+          <header className="astra-chat-header flex shrink-0 items-center justify-between border-b border-green-600/30 bg-[#16a34a] px-5 py-4">
             <div className="flex items-center gap-3">
-              <div className="astra-message-avatar relative flex h-[66px] w-[66px] items-center justify-center rounded-2xl border border-emerald-500/30 bg-white shadow-[0_0_20px_rgba(16,185,129,0.12)]">
+              <div className="astra-message-avatar relative flex h-[66px] w-[66px] items-center justify-center rounded-2xl border border-green-600/30 bg-white shadow-[0_0_20px_rgba(22,163,74,0.12)]">
                 <AstraLogo className="h-[58px] w-[58px]" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="text-[17px] font-bold tracking-wide text-white">ASTRA AI</h2>
-                  <Sparkles size={14} className="animate-[astraPulse_2.5s_ease-in-out_infinite] text-emerald-100" />
+                  <Sparkles size={14} className="animate-[astraPulse_2.5s_ease-in-out_infinite] text-green-100" />
                 </div>
-                <div className="mt-1 flex items-center gap-1.5 text-[11px] text-emerald-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]" />
+                <div className="mt-1 flex items-center gap-1.5 text-[11px] text-green-600">
+                  <span className="h-1.5 w-1.5 rounded-full bg-green-600 shadow-[0_0_8px_rgba(22,163,74,0.5)]" />
                   AI Portfolio Assistant
                 </div>
               </div>
@@ -1036,22 +1056,22 @@ export default function PortfolioAssistant() {
 
           {/* HISTORY PANEL */}
           {showHistory && (
-            <div className="max-h-56 shrink-0 overflow-y-auto border-b border-emerald-500/30 bg-white p-3">
+            <div className="max-h-56 shrink-0 overflow-y-auto border-b border-green-600/30 bg-white p-3">
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-xs font-semibold text-emerald-300">Recent conversations</span>
-                <button type="button" onClick={() => setShowHistory(false)} className="text-[10px] text-emerald-300 hover:text-emerald-300">Close</button>
+                <span className="text-xs font-semibold text-green-600">Recent conversations</span>
+                <button type="button" onClick={() => setShowHistory(false)} className="text-[10px] text-green-600 hover:text-green-600">Close</button>
               </div>
               {chatHistory.length === 0 ? (
-                <p className="py-4 text-center text-xs text-emerald-400">Your saved conversations will appear here.</p>
+                <p className="py-4 text-center text-xs text-green-600">Your saved conversations will appear here.</p>
               ) : (
                 <div className="space-y-1">
                   {chatHistory.map((session) => (
                     <div key={session.id} className="astra-history-item flex items-center gap-2 rounded-lg px-2 py-2">
                       <button type="button" onClick={() => openHistorySession(session)} className="min-w-0 flex-1 text-left">
-                        <span className="block truncate text-xs text-emerald-300">{session.title}</span>
-                        <span className="mt-1 block text-[10px] text-emerald-400">{formatDate(session.updatedAt)} · {formatTime(session.updatedAt)}</span>
+                        <span className="block truncate text-xs text-green-600">{session.title}</span>
+                        <span className="mt-1 block text-[10px] text-green-600">{formatDate(session.updatedAt)} · {formatTime(session.updatedAt)}</span>
                       </button>
-                      <button type="button" onClick={() => deleteHistorySession(session.id)} aria-label="Delete conversation" title="Delete" className="rounded-md p-1.5 text-emerald-400 hover:bg-red-400/10 hover:text-red-300">
+                      <button type="button" onClick={() => deleteHistorySession(session.id)} aria-label="Delete conversation" title="Delete" className="rounded-md p-1.5 text-green-600 hover:bg-red-400/10 hover:text-red-300">
                         <Trash2 size={13} />
                       </button>
                     </div>
@@ -1069,12 +1089,12 @@ export default function PortfolioAssistant() {
                 return (
                   <div key={`${index}-${message.role}-${message.timestamp}`} className={`astra-message flex items-start gap-2.5 ${isAssistant ? "justify-start" : "justify-end"}`} style={{ animationDelay: `${Math.min(index * 30, 180)}ms` }}>
                     {isAssistant && (
-                      <div className="astra-message-avatar flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-white">
+                      <div className="astra-message-avatar flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl border border-green-600/30 bg-white">
                         <AstraLogo className="h-[42px] w-[42px]" />
                       </div>
                     )}
 
-                    <div className={`group relative min-w-0 max-w-[83%] rounded-2xl px-4 py-3 text-[13px] ${isAssistant ? "rounded-tl-md border border-emerald-500/30 bg-white text-[#1f2937]" : "rounded-tr-md border border-emerald-500/30 bg-[#e8f5ee] text-[#1f2937]"}`}>
+                    <div className={`group relative min-w-0 max-w-[83%] rounded-2xl px-4 py-3 text-[13px] ${isAssistant ? "rounded-tl-md border border-green-600/30 bg-white text-[#1f2937]" : "rounded-tr-md border border-green-600/30 bg-[#f0fdf4] text-[#1f2937]"}`}>
                       {isAssistant ? (
                         <div className="astra-markdown">
                           <ReactMarkdown remarkPlugins={[remarkGfm]}>{message.content}</ReactMarkdown>
@@ -1090,14 +1110,14 @@ export default function PortfolioAssistant() {
 
                       {isAssistant && (
                         <div className="mt-3 flex flex-wrap items-center gap-3">
-                          <button type="button" onClick={() => copyMessage(message.content, index)} aria-label="Copy AI response" title="Copy response" className="flex items-center gap-1.5 rounded-md text-[10px] text-emerald-400 transition-all hover:text-emerald-300 focus:opacity-100">
+                          <button type="button" onClick={() => copyMessage(message.content, index)} aria-label="Copy AI response" title="Copy response" className="flex items-center gap-1.5 rounded-md text-[10px] text-green-600 transition-all hover:text-green-600 focus:opacity-100">
                             {copiedIndex === index ? <><Check size={12} /> Copied</> : <><Copy size={12} /> Copy</>}
                           </button>
-                          <button type="button" onClick={() => toggleVoice(message.content)} title={voiceEnabled ? "Stop voice" : "Listen to response"} className="flex items-center gap-1.5 text-[10px] text-emerald-300 hover:text-emerald-300">
+                          <button type="button" onClick={() => toggleVoice(message.content)} title={voiceEnabled ? "Stop voice" : "Listen to response"} className="flex items-center gap-1.5 text-[10px] text-green-600 hover:text-green-600">
                             {voiceEnabled ? <><VolumeX size={12} /> Stop audio</> : <><Volume2 size={12} /> Listen</>}
                           </button>
                           {index === messages.length - 1 && lastUserPrompt && (
-                            <button type="button" onClick={regenerateResponse} disabled={loading} title="Regenerate response" className="flex items-center gap-1.5 text-[10px] text-emerald-300 hover:text-emerald-300 disabled:opacity-40">
+                            <button type="button" onClick={regenerateResponse} disabled={loading} title="Regenerate response" className="flex items-center gap-1.5 text-[10px] text-green-600 hover:text-green-600 disabled:opacity-40">
                               <RotateCcw size={12} /> Regenerate
                             </button>
                           )}
@@ -1111,14 +1131,14 @@ export default function PortfolioAssistant() {
               {/* TYPING ANIMATION */}
               {loading && (
                 <div className="astra-message flex items-start gap-2.5">
-                  <div className="astra-message-avatar flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-white">
+                  <div className="astra-message-avatar flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl border border-green-600/30 bg-white">
                     <AstraLogo className="h-[42px] w-[42px]" />
                   </div>
-                  <div className="flex items-center gap-2 rounded-2xl rounded-tl-md border border-emerald-500/30 bg-white px-4 py-4">
+                  <div className="flex items-center gap-2 rounded-2xl rounded-tl-md border border-green-600/30 bg-white px-4 py-4">
                     <span className="astra-typing-dot" />
                     <span className="astra-typing-dot" />
                     <span className="astra-typing-dot" />
-                    <span className="ml-1 text-[11px] text-emerald-400">ASTRA is thinking</span>
+                    <span className="ml-1 text-[11px] text-green-600">ASTRA is thinking</span>
                   </div>
                 </div>
               )}
@@ -1131,7 +1151,7 @@ export default function PortfolioAssistant() {
                     <p className="font-medium">Unable to connect to ASTRA AI</p>
                     <p className="mt-1 break-words text-red-700/90">{error}</p>
                     {lastFailedMessage && (
-                      <button type="button" onClick={() => sendMessage(lastFailedMessage)} disabled={loading} className="mt-2 font-semibold text-emerald-300 hover:text-emerald-100 disabled:opacity-50">
+                      <button type="button" onClick={() => sendMessage(lastFailedMessage)} disabled={loading} className="mt-2 font-semibold text-green-600 hover:text-green-100 disabled:opacity-50">
                         Try again
                       </button>
                     )}
@@ -1142,13 +1162,13 @@ export default function PortfolioAssistant() {
               {/* INITIAL SUGGESTIONS */}
               {messages.length === 1 && !loading && !error && (
                 <div className="astra-message pt-1">
-                  <div className="mb-3 flex items-center gap-2 text-[11px] font-medium text-emerald-400">
-                    <Sparkles size={13} className="text-emerald-300" />
+                  <div className="mb-3 flex items-center gap-2 text-[11px] font-medium text-green-600">
+                    <Sparkles size={13} className="text-green-600" />
                     Explore the portfolio
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {suggestions.map((suggestion, index) => (
-                      <button key={suggestion} type="button" disabled={loading} onClick={() => sendMessage(suggestion)} className="astra-suggestion rounded-xl border border-emerald-500/30 bg-[#f0fdf4] px-3 py-2 text-left text-[11px] text-emerald-300 disabled:opacity-50" style={{ animationDelay: `${index * 60}ms` }}>
+                      <button key={suggestion} type="button" disabled={loading} onClick={() => sendMessage(suggestion)} className="astra-suggestion rounded-xl border border-green-600/30 bg-[#f0fdf4] px-3 py-2 text-left text-[11px] text-green-600 disabled:opacity-50" style={{ animationDelay: `${index * 60}ms` }}>
                         {suggestion}
                       </button>
                     ))}
@@ -1159,13 +1179,13 @@ export default function PortfolioAssistant() {
               {/* SMART FOLLOW-UP SUGGESTIONS */}
               {followUps.length > 0 && !loading && (
                 <div className="astra-message ml-[56px] pt-1">
-                  <div className="mb-2 flex items-center gap-2 text-[10px] font-medium text-emerald-400">
-                    <MessageSquare size={12} className="text-emerald-300" />
+                  <div className="mb-2 flex items-center gap-2 text-[10px] font-medium text-green-600">
+                    <MessageSquare size={12} className="text-green-600" />
                     Continue the conversation
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {followUps.map((item) => (
-                      <button key={item} type="button" onClick={() => sendMessage(item)} className="astra-suggestion rounded-xl border border-emerald-500/30 bg-[#f0fdf4] px-3 py-2 text-left text-[10px] text-white">
+                      <button key={item} type="button" onClick={() => sendMessage(item)} className="astra-suggestion rounded-xl border border-green-600/30 bg-[#f0fdf4] px-3 py-2 text-left text-[10px] text-white">
                         {item}
                       </button>
                     ))}
@@ -1178,7 +1198,7 @@ export default function PortfolioAssistant() {
           </div>
 
           {/* INPUT AREA */}
-          <footer className="shrink-0 border-t border-emerald-500/30 bg-white px-4 pb-4 pt-3">
+          <footer className="shrink-0 border-t border-green-600/30 bg-white px-4 pb-4 pt-3">
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <button type="button" onClick={downloadPdf} className="astra-tool-button" title="Print or save conversation as PDF">
                 <Download size={12} /> Export PDF
@@ -1193,7 +1213,10 @@ export default function PortfolioAssistant() {
               )}
             </div>
 
-            <form onSubmit={(event) => { event.preventDefault(); sendMessage(); }} className="flex items-center gap-2 rounded-2xl border border-emerald-500/30 bg-white p-1.5">
+            <form
+              onSubmit={(event) => { event.preventDefault(); sendMessage(); }}
+              className="group flex min-h-[58px] items-center gap-2 rounded-[20px] border border-green-600/20 bg-white p-1.5 shadow-[0_2px_12px_rgba(22,163,74,0.06)] transition-all duration-200 hover:border-green-600/35 focus-within:border-green-600/60 focus-within:shadow-[0_0_0_3px_rgba(22,163,74,0.10)]"
+            >
               <input
                 ref={inputRef}
                 type="text"
@@ -1202,27 +1225,44 @@ export default function PortfolioAssistant() {
                 placeholder={isListening ? "Listening..." : "Ask ASTRA anything..."}
                 aria-label="Message ASTRA AI"
                 disabled={loading}
-                className="astra-input min-w-0 flex-1 border border-transparent bg-transparent px-3 py-2.5 text-[13px] text-[#1f2937] outline-none placeholder:text-emerald-400 disabled:opacity-50"
+                className="astra-input h-11 min-w-0 flex-1 border-0 bg-transparent px-3 text-[14px] text-[#1f2937] outline-none ring-0 placeholder:text-[#16a34a]/75 focus:border-0 focus:outline-none focus:ring-0 disabled:opacity-50"
               />
 
-              <button type="button" onClick={startVoiceInput} disabled={loading} aria-label={isListening ? "Stop voice input" : "Start voice input"} title={isListening ? "Stop listening" : "Voice input"} className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors disabled:opacity-40 ${isListening ? "bg-red-400/15 text-red-300" : "text-emerald-400 hover:bg-[#f0fdf4] hover:text-emerald-300"}`}>
-                {isListening ? <MicOff size={17} /> : <Mic size={17} />}
+              <button
+                type="button"
+                onClick={startVoiceInput}
+                disabled={loading}
+                aria-label={isListening ? "Stop voice input" : "Start voice input"}
+                title={isListening ? "Stop listening" : "Voice input"}
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-40 ${
+                  isListening
+                    ? "bg-red-50 text-red-600 ring-1 ring-red-200"
+                    : "text-green-700 hover:bg-green-50 hover:text-green-800"
+                }`}
+              >
+                {isListening ? <MicOff size={18} /> : <Mic size={18} />}
               </button>
 
-              <button type="submit" disabled={!input.trim() || loading} aria-label="Send message" className="astra-send-button flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#008f5a] text-white disabled:cursor-not-allowed disabled:opacity-35">
+              <button
+                type="submit"
+                disabled={!input.trim() || loading}
+                aria-label="Send message"
+                title="Send message"
+                className="astra-send-button flex h-11 w-11 shrink-0 items-center justify-center rounded-[15px] bg-[#16a34a] text-white shadow-sm shadow-green-600/20 transition-all duration-200 hover:bg-[#15803d] active:scale-95 disabled:cursor-not-allowed disabled:bg-[#16a34a]/45 disabled:shadow-none"
+              >
                 {loading ? (
-                  <span className="h-4 w-4 animate-[astraSpin_0.8s_linear_infinite] rounded-full border-2 border-emerald-500/30 border-t-emerald-600" />
+                  <span className="h-[17px] w-[17px] animate-[astraSpin_0.8s_linear_infinite] rounded-full border-2 border-white/35 border-t-white" />
                 ) : (
-                  <ArrowUp size={19} />
+                  <ArrowUp size={20} strokeWidth={2.2} />
                 )}
               </button>
             </form>
 
             {/* FOOTER */}
-            <div className="mt-3 flex items-center justify-center gap-1.5 text-[10px] text-emerald-300">
+            <div className="mt-3 flex items-center justify-center gap-1.5 text-[10px] text-green-600">
               <Bot size={11} />
               <span>Powered by ASTRA AI</span>
-              <span className="text-emerald-300">·</span>
+              <span className="text-green-600">·</span>
               <span>Designed by Divyanshu Singh</span>
             </div>
           </footer>
