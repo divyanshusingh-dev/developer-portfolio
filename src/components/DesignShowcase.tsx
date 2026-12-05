@@ -33,7 +33,7 @@ function DesignCard({
 
   return (
     <article
-      className="showcase-card group overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 transition-colors duration-300 hover:border-blue-200"
+      className="showcase-card group overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 transition-all duration-300 hover:-translate-y-1 hover:border-green-300 hover:shadow-lg hover:shadow-green-900/5"
       aria-hidden={index >= designs.length ? true : undefined}
     >
       <a
@@ -69,7 +69,7 @@ function DesignCard({
       </a>
 
       <div className="p-4 sm:p-5">
-        <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-blue-600 sm:text-xs">
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-green-600 sm:text-xs">
           {design.category}
         </p>
 
@@ -85,9 +85,9 @@ function DesignCard({
           onClick={(event) => {
             if (imageError) event.preventDefault();
           }}
-          className="mt-4 inline-flex text-sm font-medium text-slate-600 transition-colors hover:text-blue-600"
+          className="mt-4 inline-flex text-sm font-medium text-slate-600 transition-colors hover:text-green-600"
         >
-          View Design ↗
+          View Design <span className="ml-1">↗</span>
         </a>
       </div>
     </article>
@@ -186,24 +186,27 @@ export default function DesignShowcase() {
   return (
     <section
       id="design-showcase"
-      className="relative overflow-hidden px-5 py-16 sm:px-10 sm:py-20 lg:px-16"
+      className="relative overflow-hidden bg-white px-5 py-16 sm:px-10 sm:py-20 lg:px-16"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-8 sm:mb-10">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-blue-600 sm:text-sm">
+
+        {/* Section Heading */}
+        <div className="mb-9 sm:mb-12">
+          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-green-600 sm:text-xs">
             Creative Work
           </p>
 
-          <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">
-            Design Showcase
+          <h2 className="text-[clamp(2.5rem,6vw,4.5rem)] font-medium leading-[1.05] tracking-[-0.055em] text-black">
+            Design <span className="text-green-600">Showcase</span>
           </h2>
 
-          <p className="mt-4 max-w-2xl text-sm leading-6 text-slate-500 sm:text-base">
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
             A selection of graphic designs, posters, banners and
             social media creatives.
           </p>
         </div>
 
+        {/* Auto Scrolling Design Cards */}
         <div ref={sliderRef} className="showcase-slider">
           <div ref={trackRef} className="showcase-track">
             {scrollingDesigns.map((design, index) => (
@@ -216,9 +219,10 @@ export default function DesignShowcase() {
           </div>
         </div>
 
-        <p className="mt-5 text-center text-xs text-slate-500">
+        {/* Bottom Text */}
+        <p className="mt-6 text-center text-xs font-medium text-slate-500">
           Explore my creative work
-          <span className="ml-2 text-blue-600">→</span>
+          <span className="ml-2 text-green-600">→</span>
         </p>
       </div>
 
@@ -245,7 +249,7 @@ export default function DesignShowcase() {
 
         .showcase-image {
           display: block;
-          background: #0f172a;
+          background: #f1f5f9;
         }
 
         @media (max-width: 640px) {
@@ -267,6 +271,13 @@ export default function DesignShowcase() {
         @media (min-width: 641px) and (max-width: 1024px) {
           .showcase-card {
             flex: 0 0 280px;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .showcase-card,
+          .showcase-image {
+            transition: none !important;
           }
         }
       `}</style>

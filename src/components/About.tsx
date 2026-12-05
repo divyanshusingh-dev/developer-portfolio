@@ -118,9 +118,9 @@ function About() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="about-orb about-orb-cyan absolute -left-48 top-10 h-[420px] w-[420px] rounded-full bg-blue-50 blur-[120px]" />
+        <div className="about-orb about-orb-cyan absolute -left-48 top-10 h-[420px] w-[420px] rounded-full bg-green-50 blur-[120px]" />
 
-        <div className="about-orb about-orb-purple absolute -right-48 top-[35%] h-[460px] w-[460px] rounded-full bg-violet-600/[0.075] blur-[140px]" />
+        <div className="about-orb about-orb-purple absolute -right-48 top-[35%] h-[460px] w-[460px] rounded-full bg-green-600/[0.075] blur-[140px]" />
 
         <div className="about-grid absolute inset-0 opacity-30" />
 
@@ -128,12 +128,12 @@ function About() {
           className="about-spotlight absolute inset-0"
           style={{
             background: spotlightEnabled
-              ? `radial-gradient(480px circle at ${pointer.x}% ${pointer.y}%, rgba(34,211,238,0.075), transparent 65%)`
-              : "radial-gradient(480px circle at 50% 35%, rgba(34,211,238,0.025), transparent 65%)",
+              ? `radial-gradient(480px circle at ${pointer.x}% ${pointer.y}%, rgba(34,197,94,0.075), transparent 65%)`
+              : "radial-gradient(480px circle at 50% 35%, rgba(34,197,94,0.025), transparent 65%)",
           }}
         />
 
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/30 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-green-500/30 to-transparent" />
       </div>
 
       <div className="mx-auto max-w-6xl">
@@ -144,23 +144,20 @@ function About() {
         >
           <div className="max-w-3xl">
             <div className="mb-6 flex items-center gap-3">
-              <span className="about-heading-line h-px w-8 bg-blue-600" />
+              <span className="about-heading-line h-px w-8 bg-green-700" />
 
-              <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-blue-700">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-green-700">
                 A little introduction
               </span>
 
-              <span className="about-status-dot h-1.5 w-1.5 rounded-full bg-blue-600" />
+              <span className="about-status-dot h-1.5 w-1.5 rounded-full bg-green-600" />
             </div>
 
-            <h2 className="text-4xl font-semibold leading-[1.08] tracking-[-0.055em] text-slate-900 sm:text-5xl md:text-6xl">
-              Beyond the
-              <br />
-
-              
-                code &amp; pixels.
-              
-            </h2>
+            <h2 className="text-4xl font-semibold leading-[1.08] tracking-[-0.055em] text-green-600 sm:text-5xl md:text-6xl">
+  <span className="text-black">Beyond the</span>
+  <br />
+  code &amp; pixels.
+</h2>
           </div>
 
           <div className="max-w-xs md:pb-2">
@@ -170,7 +167,7 @@ function About() {
             </p>
 
             <div className="mt-5 flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+              <span className="h-1.5 w-1.5 rounded-full bg-green-600" />
 
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
                 Introduction / 001
@@ -234,7 +231,7 @@ function About() {
                   <span
                     key={technology}
                     style={{ "--tag-index": index } as React.CSSProperties}
-                    className="about-tech rounded-full border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-600 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+                    className="about-tech rounded-full border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-600 transition-all duration-300 hover:-translate-y-1 hover:border-green-300 hover:bg-green-50 hover:text-green-700"
                   >
                     {technology}
                   </span>
@@ -243,9 +240,9 @@ function About() {
             </div>
 
             {/* Personal principle */}
-            <div className="about-principle mt-12 flex items-start gap-4 border-l-2 border-blue-200 pl-5 transition-colors duration-300 hover:border-violet-400">
+            <div className="about-principle mt-12 flex items-start gap-4 border-l-2 border-green-200 pl-5 transition-colors duration-300 hover:border-green-600">
               <div>
-                <p className="text-sm font-medium text-slate-900">
+                <p className="text-sm font-medium text-slate-900 transition-colors duration-300 hover:text-green-700">
                   Learn with curiosity. Build with purpose.
                 </p>
 
@@ -262,7 +259,7 @@ function About() {
             <div className="flex h-full flex-col border-t border-slate-200 pt-6">
               <div className="mb-8 flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-blue-700">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-green-700">
                     The essentials
                   </p>
 
@@ -276,22 +273,22 @@ function About() {
                 </span>
               </div>
 
-              <div className="divide-y divide-white/[0.08]">
+              <div className="divide-y divide-slate-200">
                 {details.map((detail) => (
                   <div
                     key={detail.number}
                     className="about-detail group grid grid-cols-[36px_1fr] gap-3 py-6 transition-all duration-300 first:pt-2 hover:translate-x-1"
                   >
-                    <span className="pt-1 font-mono text-[10px] text-slate-600 transition-colors duration-300 group-hover:text-blue-700">
+                    <span className="pt-1 font-mono text-[10px] text-slate-600 transition-colors duration-300 group-hover:text-green-700">
                       {detail.number}
                     </span>
 
                     <div>
-                      <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-slate-500">
+                      <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-slate-500 transition-colors duration-300 group-hover:text-green-700">
                         {detail.label}
                       </p>
 
-                      <p className="mt-2 text-sm font-medium leading-6 text-slate-700 transition-colors duration-300 group-hover:text-blue-700">
+                      <p className="mt-2 text-sm font-medium leading-6 text-slate-700 transition-colors duration-300 group-hover:text-green-700">
                         {detail.value}
                       </p>
                     </div>
@@ -300,30 +297,27 @@ function About() {
               </div>
 
               {/* Philosophy panel */}
-              <div className="about-philosophy relative mt-7 overflow-hidden border border-slate-200 bg-slate-50 p-5 transition-all duration-500 hover:border-green-400/25 hover:bg-slate-50 sm:p-6">
-                <div className="about-line absolute left-0 top-0 h-px w-1/3 bg-gradient-to-r from-green-400 to-green-400" />
+              <div className="about-philosophy group relative mt-7 overflow-hidden border border-white/30 bg-green-600 p-5 transition-all duration-500 hover:border-green-300 hover:bg-white sm:p-6">
+                <div className="about-line absolute left-0 top-0 h-px w-1/3 bg-gradient-to-r from-white to-white/20 transition-all duration-500 group-hover:from-green-600 group-hover:to-green-300" />
 
-                <div className="about-corner absolute right-0 top-0 h-16 w-16 border-r border-t border-green-400/20" />
+                <div className="about-corner absolute right-0 top-0 h-16 w-16 border-r border-t border-white/40 transition-colors duration-500 group-hover:border-green-600/40" />
 
-                <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500">
+                <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/80 transition-colors duration-500 group-hover:text-green-700">
                   The mindset
                 </p>
 
-                <p className="mt-4 text-lg font-medium leading-7 tracking-tight text-slate-900">
+                <p className="mt-4 text-lg font-medium leading-7 tracking-tight text-white transition-colors duration-500 group-hover:text-green-700">
                   Small details.
                   <br />
                   Thoughtful solutions.
                   <br />
-
-                  <span className="">
-                    Continuous growth.
-                  </span>
+                  Continuous growth.
                 </p>
 
                 <div className="mt-5 flex items-center gap-2">
-                  <span className="h-1 w-7 rounded-full bg-green-400" />
-                  <span className="h-1 w-3 rounded-full bg-green-400/60" />
-                  <span className="h-1 w-1 rounded-full bg-green-500" />
+                  <span className="h-1 w-7 rounded-full bg-white transition-colors duration-500 group-hover:bg-green-600" />
+                  <span className="h-1 w-3 rounded-full bg-white/70 transition-colors duration-500 group-hover:bg-green-500/70" />
+                  <span className="h-1 w-1 rounded-full bg-white transition-colors duration-500 group-hover:bg-green-600" />
                 </div>
               </div>
             </div>
@@ -341,9 +335,9 @@ function About() {
                 My approach
               </p>
 
-              <p className="mt-2 text-sm font-medium text-slate-700 transition-colors duration-300 group-hover:text-blue-700">
-                Understand <span className="text-blue-600">→</span> Create{" "}
-                <span className="text-blue-600">→</span> Refine
+              <p className="mt-2 text-sm font-medium text-slate-700 transition-colors duration-300 group-hover:text-green-700">
+                Understand <span className="text-green-600">→</span> Create{" "}
+                <span className="text-green-600">→</span> Refine
               </p>
             </div>
 
@@ -352,7 +346,7 @@ function About() {
                 My focus
               </p>
 
-              <p className="mt-2 text-sm font-medium text-slate-700 transition-colors duration-300 group-hover:text-blue-700">
+              <p className="mt-2 text-sm font-medium text-slate-700 transition-colors duration-300 group-hover:text-green-700">
                 Modern Web Applications
               </p>
             </div>
@@ -362,7 +356,7 @@ function About() {
                 My direction
               </p>
 
-              <p className="mt-2 text-sm font-medium text-slate-700 transition-colors duration-300 group-hover:text-blue-700">
+              <p className="mt-2 text-sm font-medium text-slate-700 transition-colors duration-300 group-hover:text-green-700">
                 Learn. Build. Evolve.
               </p>
             </div>
@@ -419,11 +413,11 @@ function About() {
           background: linear-gradient(
             105deg,
             #ffffff 0%,
-            #a5f3fc 24%,
-            #67e8f9 42%,
-            #c4b5fd 67%,
+            #bbf7d0 24%,
+            #4ade80 42%,
+            #86efac 67%,
             #ffffff 85%,
-            #a5f3fc 100%
+            #bbf7d0 100%
           );
           background-size: 250% 100%;
           background-position: 0% 50%;
@@ -475,19 +469,19 @@ function About() {
         }
 
         .about-tech:hover {
-          box-shadow: 0 5px 22px rgba(34,211,238,0.07);
+          box-shadow: 0 5px 22px rgba(34,197,94,0.12);
         }
 
         .about-principle:hover {
           background: linear-gradient(
             90deg,
-            rgba(34,211,238,0.035),
+            rgba(34,197,94,0.06),
             transparent
           );
         }
 
         .about-philosophy:hover .about-corner {
-          border-color: rgba(34,211,238,0.4);
+          border-color: rgba(22,163,74,0.4);
         }
 
         .about-corner {
@@ -529,11 +523,11 @@ function About() {
         @keyframes about-status-pulse {
           0%, 100% {
             opacity: 0.45;
-            box-shadow: 0 0 0 0 rgba(34,211,238,0);
+            box-shadow: 0 0 0 0 rgba(34,197,94,0);
           }
           50% {
             opacity: 1;
-            box-shadow: 0 0 12px 3px rgba(34,211,238,0.16);
+            box-shadow: 0 0 12px 3px rgba(34,197,94,0.2);
           }
         }
 

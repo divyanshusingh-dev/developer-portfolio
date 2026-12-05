@@ -1,297 +1,354 @@
 
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 
-const sections = [
-  {
-    id: "01",
-    label: "ACCEPTABLE USE",
-    title: "Use of This Website",
-    content:
-      "Please use this portfolio website lawfully and responsibly. Do not attempt unauthorized access, disrupt website functionality, or interfere with its normal operation.",
-  },
-  {
-    id: "02",
-    label: "OWNERSHIP",
-    title: "Intellectual Property",
-    content:
-      "Original designs, projects, written content, and other materials may be protected by applicable intellectual property laws. Third-party content remains subject to its respective licenses and terms.",
-  },
-  {
-    id: "03",
-    label: "EXTERNAL RESOURCES",
-    title: "Third-Party Links",
-    content:
-      "This portfolio may contain links to external websites and services for convenience. Their content, security, and availability are outside the control of this portfolio owner.",
-  },
-  {
-    id: "04",
-    label: "AVAILABILITY",
-    title: "Website Availability",
-    content:
-      "The website may occasionally be updated, modified, or temporarily unavailable due to maintenance or technical issues. Continuous, uninterrupted access cannot be guaranteed.",
-  },
-];
+function TermsOfUse() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
-export default function TermsOfUse() {
-  const email = "divyanshusingh2006r@gmail.com";
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
+
+  const sections = [
+    {
+      number: "01",
+      title: "Acceptance of Terms",
+      content:
+        "By accessing and using this website, you acknowledge that you have read, understood, and agreed to comply with these Terms of Use. If you do not agree with any part of these terms, please discontinue using this website.",
+    },
+    {
+      number: "02",
+      title: "Website Purpose",
+      content:
+        "This website serves as a personal portfolio to showcase professional experience, technical skills, creative projects, certifications, and other relevant work. The information is provided for general informational and professional purposes.",
+    },
+    {
+      number: "03",
+      title: "Intellectual Property",
+      content:
+        "Unless otherwise stated, the original content, design elements, graphics, text, branding, and other materials available on this website belong to the website owner. Unauthorized copying, reproduction, modification, or redistribution of original content is not permitted without prior written permission.",
+    },
+    {
+      number: "04",
+      title: "Permitted Use",
+      content:
+        "You agree to use this website responsibly and only for lawful purposes. You must not attempt to damage, disrupt, gain unauthorized access to, or interfere with the website, its services, or its underlying systems.",
+    },
+    {
+      number: "05",
+      title: "Projects and Information",
+      content:
+        "Project descriptions, portfolio materials, skills, and professional information are presented to demonstrate experience and capabilities. While reasonable efforts are made to keep information accurate and updated, no guarantee is made that all information will always be complete, current, or error-free.",
+    },
+    {
+      number: "06",
+      title: "External Links",
+      content:
+        "This website may contain links to third-party websites, platforms, or services for additional information and convenience. These external websites operate independently, and the website owner is not responsible for their content, availability, privacy practices, or policies.",
+    },
+    {
+      number: "07",
+      title: "Privacy and Communication",
+      content:
+        "Any information voluntarily submitted through contact forms or communication channels may be used to respond to your enquiries. Please refer to the Privacy Policy for further information about how personal information is handled.",
+    },
+    {
+      number: "08",
+      title: "Limitation of Liability",
+      content:
+        "This website is provided on an 'as is' and 'as available' basis. To the extent permitted by applicable law, the website owner shall not be liable for any direct or indirect loss resulting from the use of, or inability to access, this website.",
+    },
+    {
+      number: "09",
+      title: "Changes to These Terms",
+      content:
+        "These Terms of Use may be updated or modified from time to time to reflect changes in website functionality, content, or applicable requirements. Any revised version will be published on this page with an updated effective date where appropriate.",
+    },
+    {
+      number: "10",
+      title: "Contact Information",
+      content:
+        "If you have any questions, concerns, or requests regarding these Terms of Use, you may contact the website owner through the contact section available on this portfolio website.",
+    },
+  ];
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-slate-50 text-slate-600 selection:bg-blue-50 selection:text-slate-900">
-      {/* Background effects */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(8,145,178,0.13),transparent_50%)]" />
-        <div className="absolute -left-40 top-[35%] h-96 w-96 rounded-full bg-blue-50 blur-[130px]" />
-        <div className="absolute -right-40 top-[65%] h-96 w-96 rounded-full bg-blue-600/[0.07] blur-[130px]" />
-        <div className="absolute inset-0 opacity-[0.035] [background-image:linear-gradient(rgba(148,163,184,0.35)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.35)_1px,transparent_1px)] [background-size:64px_64px]" />
-      </div>
+    <section
+      ref={sectionRef}
+      className="relative isolate min-h-screen overflow-hidden bg-white px-5 py-24 selection:bg-green-100 selection:text-green-900 sm:px-6 lg:py-28"
+    >
+      {/* Background Effects */}
+      <div className="pointer-events-none absolute -left-48 top-20 -z-10 h-96 w-96 rounded-full bg-green-50 blur-[130px]" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
-        {/* Header */}
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
-          <Link
-            to="/"
-            className="group inline-flex items-center gap-3 text-sm text-slate-500 transition hover:text-blue-700"
+      <div className="pointer-events-none absolute -right-48 bottom-0 -z-10 h-96 w-96 rounded-full bg-green-500/[0.06] blur-[130px]" />
+
+      <div className="mx-auto max-w-7xl">
+        {/* Page Header */}
+        <div
+          className={`mb-14 max-w-3xl transition-all duration-700 ${
+            isVisible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-8 opacity-0"
+          }`}
+        >
+          {/* Label */}
+          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-green-200 bg-green-50 px-4 py-2">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-600 opacity-50" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-green-600" />
+            </span>
+
+            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-green-700">
+              Website Guidelines
+            </span>
+          </div>
+
+          {/* Heading */}
+          <h1 className="font-sans text-4xl font-semibold leading-[1.08] tracking-[-0.055em] text-slate-900 sm:text-5xl md:text-6xl">
+            Terms of <span className="text-green-600">Use.</span>
+          </h1>
+
+          {/* Description */}
+          <p className="mt-6 max-w-2xl text-sm leading-8 text-slate-500 sm:text-base">
+            Please review the terms and conditions that govern your access to
+            and use of this portfolio website. These guidelines help maintain
+            a transparent and respectful digital experience.
+          </p>
+
+          {/* Effective Date */}
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-4 py-2 text-xs font-semibold text-green-700">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4"
+                aria-hidden="true"
+              >
+                <rect x="3" y="4" width="18" height="17" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+              Terms & Conditions
+            </span>
+
+            <span className="text-xs text-slate-400">
+              Last updated: December 2026
+            </span>
+          </div>
+        </div>
+
+        {/* Main Content Layout */}
+        <div className="grid items-start gap-8 lg:grid-cols-[280px_1fr]">
+          {/* Sidebar */}
+          <aside
+            className={`transition-all duration-700 delay-150 ${
+              isVisible
+                ? "translate-y-0 opacity-100"
+                : "translate-y-8 opacity-0"
+            }`}
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-lg transition group-hover:border-blue-200 group-hover:bg-blue-50">
-              ←
-            </span>
-            <span>Back to portfolio</span>
-          </Link>
+            <div className="sticky top-28 rounded-2xl border border-slate-200 bg-slate-50 p-6">
+              <div className="mb-5 flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-green-200 bg-green-50 text-green-600">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-5 w-5"
+                    aria-hidden="true"
+                  >
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 2v6h6M8 13h8M8 17h8M8 9h2" />
+                  </svg>
+                </div>
 
-          <div className="flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-2">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-600" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-700 sm:text-xs">
-              Legal / Terms
-            </span>
-          </div>
-        </header>
-
-        {/* Hero */}
-        <section className="relative py-12 sm:py-16 lg:py-20">
-          <div className="absolute right-0 top-10 hidden select-none font-mono text-[240px] font-black leading-none text-slate-900/[0.04] xl:block">
-            T
-          </div>
-
-          <div className="relative max-w-4xl">
-            <div className="mb-6 flex items-center gap-3">
-              <span className="h-px w-8 bg-blue-600" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-blue-700 sm:text-xs">
-                Clear terms. Responsible use.
-              </span>
-            </div>
-
-            <h1 className="font-sans text-4xl font-black leading-tight tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
-              Terms of Use
-            </h1>
-
-            <div className="mt-8 grid gap-5 sm:grid-cols-[1fr_auto] sm:items-end">
-              <p className="max-w-xl text-sm leading-7 text-slate-500 sm:text-base sm:leading-8">
-                Important guidelines for accessing this portfolio,
-                respecting original work, and using external resources.
-              </p>
-
-              <div className="flex items-center gap-3 border-l-2 border-blue-200 pl-4">
                 <div>
-                  <p className="font-mono text-2xl font-bold text-slate-900">
-                    {String(sections.length).padStart(2, "0")}
-                  </p>
-                  <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-slate-500">
-                    Terms sections
+                  <h3 className="text-sm font-bold text-slate-800">
+                    Quick Navigation
+                  </h3>
+                  <p className="text-[10px] text-slate-500">
+                    Explore the sections
                   </p>
                 </div>
               </div>
-            </div>
-          </div>
 
-          <div className="mt-10 h-px w-full bg-gradient-to-r from-blue-600/50 via-white/10 to-transparent" />
-        </section>
+              <div className="mb-5 h-px bg-slate-200" />
 
-        {/* Content layout */}
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[235px_minmax(0,1fr)] lg:gap-12">
-          {/* Sidebar */}
-          <aside className="lg:sticky lg:top-8">
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 backdrop-blur-xl sm:p-5">
-              <p className="px-2 text-[10px] font-bold uppercase tracking-[0.24em] text-slate-500">
-                On this page
-              </p>
-
-              <nav
-                aria-label="Terms of use sections"
-                className="mt-4 grid grid-cols-2 gap-1 lg:grid-cols-1"
-              >
-                {sections.map((section) => (
+              <nav className="space-y-1">
+                {sections.map((item) => (
                   <a
-                    key={section.id}
-                    href={`#section-${section.id}`}
-                    className="group flex min-w-0 items-center gap-2 rounded-lg px-2 py-2.5 text-xs text-slate-500 transition hover:bg-blue-50 hover:text-blue-700 sm:px-3 sm:text-sm"
+                    key={item.number}
+                    href={`#terms-${item.number}`}
+                    className="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition-all duration-300 hover:bg-green-50"
                   >
-                    <span className="font-mono text-[10px] text-slate-600 transition group-hover:text-blue-600">
-                      {section.id}
+                    <span className="text-[10px] font-bold text-green-600">
+                      {item.number}
                     </span>
-                    <span className="truncate">{section.title}</span>
+
+                    <span className="text-xs font-medium text-slate-600 transition-colors group-hover:text-green-700">
+                      {item.title}
+                    </span>
                   </a>
                 ))}
               </nav>
 
-              <div className="mt-5 border-t border-slate-200 pt-5">
-                <p className="text-xs text-slate-500">
-                  Document
-                  <span className="mt-1 block font-medium text-slate-600">
-                    Terms of Use
-                  </span>
+              <div className="mt-6 rounded-xl border border-green-200 bg-green-50 p-4">
+                <p className="text-xs font-semibold text-green-800">
+                  Important Notice
+                </p>
+
+                <p className="mt-2 text-[11px] leading-6 text-green-700/80">
+                  By continuing to use this website, you agree to follow these
+                  guidelines.
                 </p>
               </div>
             </div>
           </aside>
 
-          {/* Main content */}
-          <div className="min-w-0">
-            <section className="mb-5 rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-600/[0.07] to-transparent p-5 sm:p-7">
-              <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-xl text-blue-700">
-                  i
-                </div>
+          {/* Terms Content */}
+          <div className="space-y-4">
+            {sections.map((item, index) => (
+              <article
+                key={item.number}
+                id={`terms-${item.number}`}
+                style={{
+                  transitionDelay: `${index * 70}ms`,
+                }}
+                className={`group relative scroll-mt-28 overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_8px_30px_rgba(15,23,42,0.03)] transition-all duration-700 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_15px_40px_rgba(34,197,94,0.07)] sm:p-8 ${
+                  isVisible
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-6 opacity-0"
+                }`}
+              >
+                {/* Top Accent */}
+                <div className="absolute left-0 top-0 h-full w-[2px] origin-top scale-y-0 bg-green-500 transition-transform duration-500 group-hover:scale-y-100" />
 
-                <div>
-                  <h2 className="text-base font-bold text-slate-900 sm:text-lg">
-                    Welcome to my portfolio
-                  </h2>
-                  <p className="mt-2 text-sm leading-7 text-slate-500">
-                    By accessing this website, you agree to use it
-                    responsibly and respect applicable laws, intellectual
-                    property rights, and third-party terms.
-                  </p>
-                </div>
-              </div>
-            </section>
-
-            <div className="space-y-4">
-              {sections.map((section) => (
-                <section
-                  id={`section-${section.id}`}
-                  key={section.id}
-                  className="scroll-mt-8 rounded-2xl border border-slate-200 bg-gradient-to-br from-white/[0.035] to-transparent p-5 transition duration-300 hover:border-blue-200 sm:p-7"
-                >
-                  <div className="flex items-start gap-4 sm:gap-5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 font-mono text-xs font-bold text-blue-700 sm:h-12 sm:w-12 sm:text-sm">
-                      {section.id}
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-500/80">
-                        {section.label}
-                      </p>
-
-                      <h2 className="text-lg font-bold leading-snug text-slate-900 sm:text-xl">
-                        {section.title}
-                      </h2>
-
-                      <p className="mt-3 text-sm leading-7 text-slate-500 sm:text-[15px] sm:leading-8">
-                        {section.content}
-                      </p>
-                    </div>
+                <div className="flex items-start gap-4 sm:gap-5">
+                  {/* Number */}
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-green-200 bg-green-50 text-[11px] font-bold text-green-700 transition-all duration-300 group-hover:border-green-400 group-hover:bg-green-600 group-hover:text-white">
+                    {item.number}
                   </div>
-                </section>
-              ))}
+
+                  {/* Content */}
+                  <div className="min-w-0 flex-1">
+                    <h2 className="text-base font-semibold tracking-tight text-slate-900 transition-colors duration-300 group-hover:text-green-700 sm:text-lg">
+                      {item.title}
+                    </h2>
+
+                    <p className="mt-3 text-xs leading-7 text-slate-500 sm:text-sm sm:leading-8">
+                      {item.content}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+
+            {/* Bottom Contact Card */}
+            <div
+              className={`relative mt-8 overflow-hidden rounded-3xl border border-green-200 bg-green-50 p-7 transition-all duration-700 delay-500 sm:p-9 ${
+                isVisible
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-6 opacity-0"
+              }`}
+            >
+              <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-green-200/40 blur-[70px]" />
+
+              <div className="relative z-10">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-green-200 bg-white text-green-600">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-6 w-6"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z" />
+                  </svg>
+                </div>
+
+                <h3 className="mt-5 text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
+                  Have Questions About These Terms?
+                </h3>
+
+                <p className="mt-3 max-w-xl text-xs leading-7 text-slate-600 sm:text-sm">
+                  If you need clarification regarding any part of these terms,
+                  feel free to reach out through the contact section of this
+                  website.
+                </p>
+
+                <a
+                  href="/#contact"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-green-600 px-6 py-3 text-xs font-semibold text-white shadow-lg shadow-green-600/15 transition-all duration-300 hover:-translate-y-1 hover:bg-green-700 hover:shadow-green-600/25"
+                >
+                  Get in Touch
+
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
             </div>
 
-            {/* Contact panel */}
-            <section className="relative mt-5 overflow-hidden rounded-2xl border border-blue-200 bg-white p-6 sm:p-8">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-blue-50 blur-[80px]"
-              />
+            {/* Bottom Footer Note */}
+            <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 sm:flex-row">
+              <p className="text-[11px] text-slate-400">
+                © 2026 All rights reserved.
+              </p>
 
-              <div className="relative">
-                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-blue-700">
-                  Open communication
-                </p>
+              <div className="flex items-center gap-5">
+                <a
+                  href="/privacy-policy"
+                  className="text-[11px] font-medium text-slate-500 transition-colors hover:text-green-600"
+                >
+                  Privacy Policy
+                </a>
 
-                <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                  Have a question?
-                </h2>
-
-                <p className="mt-3 max-w-xl text-sm leading-7 text-slate-500">
-                  If you have questions about these terms or the use
-                  of this portfolio, feel free to contact me.
-                </p>
-
-                <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <a
-                    href={`mailto:${email}?subject=Terms%20of%20Use%20Question`}
-                    className="max-w-full break-all text-sm font-medium text-blue-700 underline-offset-4 transition hover:text-blue-700 hover:underline"
-                  >
-                    {email}
-                  </a>
-
-                  <a
-                    href={`mailto:${email}?subject=Terms%20of%20Use%20Question`}
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-cyan-200 focus:ring-offset-2 focus:ring-offset-blue-50 sm:w-auto"
-                  >
-                    Contact me ↗
-                  </a>
-                </div>
+                <a
+                  href="/copyright"
+                  className="text-[11px] font-medium text-slate-500 transition-colors hover:text-green-600"
+                >
+                  Copyright
+                </a>
               </div>
-            </section>
+            </div>
           </div>
         </div>
-
-        {/* Footer */}
-        <footer className="mt-12 border-t border-slate-200 pt-6 sm:mt-16 sm:pt-8">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <Link
-                to="/"
-                className="text-sm font-bold tracking-wide text-slate-900 transition hover:text-blue-700"
-              >
-                Divyanshu Singh
-                <span className="text-blue-600">.</span>
-              </Link>
-
-              <p className="mt-2 text-xs leading-5 text-slate-500">
-                © {new Date().getFullYear()} Divyanshu Singh. All rights reserved.
-              </p>
-            </div>
-
-            <nav
-              aria-label="Footer navigation"
-              className="flex flex-wrap gap-x-5 gap-y-3 text-xs sm:text-sm"
-            >
-              <Link
-                to="/"
-                className="text-slate-500 transition hover:text-blue-700"
-              >
-                Home
-              </Link>
-
-              <Link
-                to="/privacy-policy"
-                className="text-slate-500 transition hover:text-blue-700"
-              >
-                Privacy Policy
-              </Link>
-
-              <Link
-                to="/copyright"
-                className="text-slate-500 transition hover:text-blue-700"
-              >
-                Copyright
-              </Link>
-            </nav>
-          </div>
-
-          <div className="mt-6 flex items-center gap-3">
-            <span className="h-px flex-1 bg-gradient-to-r from-blue-200 to-transparent" />
-            <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-slate-600">
-              End of document
-            </span>
-            <span className="h-px flex-1 bg-gradient-to-l from-blue-200 to-transparent" />
-          </div>
-        </footer>
       </div>
-    </main>
+    </section>
   );
 }
+
+export default TermsOfUse;

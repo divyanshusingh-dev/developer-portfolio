@@ -31,25 +31,19 @@ const MAX_VISIBLE_REPOS = 6;
 
 async function fetchGitHubJson<T>(url: string): Promise<T> {
   const response = await fetch(url, {
-    headers: {
-      Accept: "application/vnd.github+json",
-    },
+    headers: { Accept: "application/vnd.github+json" },
   });
 
   if (!response.ok) {
     if (response.status === 403 || response.status === 429) {
-      throw new Error(
-        "GitHub API rate limit reached. Please try again shortly."
-      );
+      throw new Error("GitHub API rate limit reached. Please try again shortly.");
     }
 
     if (response.status === 404) {
       throw new Error("The requested GitHub profile was not found.");
     }
 
-    throw new Error(
-      `Unable to load GitHub data (${response.status}).`
-    );
+    throw new Error(`Unable to load GitHub data (${response.status}).`);
   }
 
   return response.json() as Promise<T>;
@@ -58,9 +52,7 @@ async function fetchGitHubJson<T>(url: string): Promise<T> {
 function formatDate(date: string) {
   const parsedDate = new Date(date);
 
-  if (Number.isNaN(parsedDate.getTime())) {
-    return "Unknown";
-  }
+  if (Number.isNaN(parsedDate.getTime())) return "Unknown";
 
   return parsedDate.toLocaleDateString("en-US", {
     month: "short",
@@ -75,105 +67,58 @@ function formatNumber(value: number) {
   }).format(value);
 }
 
-function ExternalLinkIcon() {
+function Icon({
+  name,
+  className = "h-5 w-5",
+}: {
+  name: "github" | "external" | "star" | "fork" | "code" | "activity" | "arrow";
+  className?: string;
+}) {
+  const paths = {
+    github: (
+      <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.23-5.06-5.49 0-1.21.43-2.2 1.15-2.97-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.66.12 2.94.71.77 1.14 1.76 1.14 2.97 0 4.27-2.6 5.2-5.08 5.48.4.35.75 1.02.75 2.06v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+    ),
+    external: (
+      <>
+        <path d="M14 4h6v6" />
+        <path d="M20 4 11 13" />
+        <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
+      </>
+    ),
+    star: (
+      <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z" />
+    ),
+    fork: (
+      <>
+        <circle cx="6" cy="5" r="2" />
+        <circle cx="18" cy="5" r="2" />
+        <circle cx="12" cy="19" r="2" />
+        <path d="M6 7v2a4 4 0 0 0 4 4h2m0 0a4 4 0 0 0 4-4V7m-4 6v4" />
+      </>
+    ),
+    code: (
+      <>
+        <path d="m8 8-4 4 4 4" />
+        <path d="m16 8 4 4-4 4" />
+        <path d="m14 4-4 16" />
+      </>
+    ),
+    activity: <path d="M3 12h4l3-8 4 16 3-8h4" />,
+    arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
+  };
+
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
+      fill={name === "github" ? "currentColor" : "none"}
+      stroke={name === "github" ? "none" : "currentColor"}
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-4 w-4 shrink-0"
-    >
-      <path d="M14 4h6v6" />
-      <path d="M20 4 11 13" />
-      <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
-    </svg>
-  );
-}
-
-function GitHubIcon({ className = "h-5 w-5" }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="currentColor"
       className={className}
     >
-      <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.23-5.06-5.49 0-1.21.43-2.2 1.15-2.97-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.66.12 2.94.71.77 1.14 1.76 1.14 2.97 0 4.27-2.6 5.2-5.08 5.48.4.35.75 1.02.75 2.06v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
-    </svg>
-  );
-}
-
-function StarIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      className="h-4 w-4"
-    >
-      <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z" />
-    </svg>
-  );
-}
-
-function ForkIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-4 w-4"
-    >
-      <circle cx="6" cy="5" r="2" />
-      <circle cx="18" cy="5" r="2" />
-      <circle cx="12" cy="19" r="2" />
-      <path d="M6 7v2a4 4 0 0 0 4 4h2m0 0a4 4 0 0 0 4-4V7m-4 6v4" />
-    </svg>
-  );
-}
-
-function CodeIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-5 w-5"
-    >
-      <path d="m8 8-4 4 4 4" />
-      <path d="m16 8 4 4-4 4" />
-      <path d="m14 4-4 16" />
-    </svg>
-  );
-}
-
-function ActivityIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-5 w-5"
-    >
-      <path d="M3 12h4l3-8 4 16 3-8h4" />
+      {paths[name]}
     </svg>
   );
 }
@@ -189,27 +134,22 @@ function GitHubActivity() {
   const [contributionFailed, setContributionFailed] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
 
-  // Scroll-triggered reveal animation.
+  const profileUrl = `https://github.com/${GITHUB_USERNAME}`;
+  const repositoriesUrl = `${profileUrl}?tab=repositories`;
+  const contributionsUrl = `${profileUrl}?tab=overview`;
+
+  // Reveal animation
   useEffect(() => {
     const section = sectionRef.current;
-
     if (!section) return;
 
-    const elements =
-      section.querySelectorAll<HTMLElement>("[data-reveal]");
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const elements = section.querySelectorAll<HTMLElement>("[data-reveal]");
 
     if (
-      reducedMotion ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       !("IntersectionObserver" in window)
     ) {
-      elements.forEach((element) => {
-        element.classList.add("gh-visible");
-      });
-
+      elements.forEach((element) => element.classList.add("gh-visible"));
       return;
     }
 
@@ -222,10 +162,7 @@ function GitHubActivity() {
           }
         });
       },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -35px 0px",
-      }
+      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
     );
 
     elements.forEach((element) => observer.observe(element));
@@ -233,9 +170,7 @@ function GitHubActivity() {
     return () => observer.disconnect();
   }, [loading, error, repos.length, selectedLanguage]);
 
-  // Fetch public repositories and profile statistics.
-  // A cancellation flag prevents stale state updates without aborting fetches.
-  // This also avoids noisy AbortError reports from browser inspector extensions.
+  // Fetch GitHub data
   useEffect(() => {
     let cancelled = false;
 
@@ -253,7 +188,6 @@ function GitHubActivity() {
           ),
         ]);
 
-        // Ignore results belonging to an old render or an unmounted component.
         if (cancelled) return;
 
         if (reposResult.status === "rejected") {
@@ -263,13 +197,9 @@ function GitHubActivity() {
         }
 
         setRepos(reposResult.value);
-
-        if (profileResult.status === "fulfilled") {
-          setProfile(profileResult.value);
-        } else {
-          // Repositories can still be displayed if profile stats fail.
-          setProfile(null);
-        }
+        setProfile(
+          profileResult.status === "fulfilled" ? profileResult.value : null
+        );
       } catch (err) {
         if (cancelled) return;
 
@@ -279,9 +209,7 @@ function GitHubActivity() {
             : "Unable to load GitHub data. Please try again."
         );
       } finally {
-        if (!cancelled) {
-          setLoading(false);
-        }
+        if (!cancelled) setLoading(false);
       }
     }
 
@@ -301,9 +229,7 @@ function GitHubActivity() {
       )
     ).sort((a, b) => a.localeCompare(b));
 
-    if (repos.some((repo) => !repo.language)) {
-      uniqueLanguages.push("Other");
-    }
+    if (repos.some((repo) => !repo.language)) uniqueLanguages.push("Other");
 
     return uniqueLanguages;
   }, [repos]);
@@ -315,9 +241,7 @@ function GitHubActivity() {
       return repos.filter((repo) => !repo.language);
     }
 
-    return repos.filter(
-      (repo) => repo.language === selectedLanguage
-    );
+    return repos.filter((repo) => repo.language === selectedLanguage);
   }, [repos, selectedLanguage]);
 
   const visibleRepos = filteredRepos.slice(0, MAX_VISIBLE_REPOS);
@@ -327,61 +251,49 @@ function GitHubActivity() {
     [repos]
   );
 
-  const spotlight = (
-    event: ReactPointerEvent<HTMLElement>
-  ) => {
-    const element = event.currentTarget;
-    const bounds = element.getBoundingClientRect();
+  const spotlight = (event: ReactPointerEvent<HTMLElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
 
-    element.style.setProperty(
+    event.currentTarget.style.setProperty(
       "--pointer-x",
       `${event.clientX - bounds.left}px`
     );
-    element.style.setProperty(
+
+    event.currentTarget.style.setProperty(
       "--pointer-y",
       `${event.clientY - bounds.top}px`
     );
   };
 
-  const resetSpotlight = (
-    event: ReactPointerEvent<HTMLElement>
-  ) => {
+  const resetSpotlight = (event: ReactPointerEvent<HTMLElement>) => {
     event.currentTarget.style.setProperty("--pointer-x", "50%");
     event.currentTarget.style.setProperty("--pointer-y", "50%");
   };
 
-  const profileUrl = `https://github.com/${GITHUB_USERNAME}`;
-  const repositoriesUrl = `${profileUrl}?tab=repositories`;
-  const contributionsUrl = `${profileUrl}?tab=overview`;
-
   const stats = [
     {
-      label: "Public repositories",
+      label: "Repositories",
       value: profile ? formatNumber(profile.public_repos) : "—",
-      detail: "Projects shared publicly",
-      icon: <CodeIcon />,
-      accent: "cyan",
+      description: "Public projects",
+      icon: <Icon name="code" />,
     },
     {
       label: "Followers",
       value: profile ? formatNumber(profile.followers) : "—",
-      detail: "Developer community",
-      icon: <GitHubIcon />,
-      accent: "purple",
+      description: "Community connections",
+      icon: <Icon name="github" />,
     },
     {
       label: "Stars earned",
       value: formatNumber(totalStars),
-      detail: "Across fetched repositories",
-      icon: <StarIcon />,
-      accent: "amber",
+      description: "Across repositories",
+      icon: <Icon name="star" />,
     },
     {
       label: "Following",
       value: profile ? formatNumber(profile.following) : "—",
-      detail: "Developer connections",
-      icon: <ActivityIcon />,
-      accent: "blue",
+      description: "Developer network",
+      icon: <Icon name="activity" />,
     },
   ];
 
@@ -390,464 +302,486 @@ function GitHubActivity() {
       ref={sectionRef}
       id="github-activity"
       aria-labelledby="github-heading"
-      className="gh-premium relative isolate overflow-hidden bg-slate-50 px-4 py-20 text-slate-900 sm:px-6 sm:py-24 lg:px-10"
+      className="gh-premium relative isolate overflow-hidden bg-[#f8faf8] px-4 py-20 text-slate-900 sm:px-6 sm:py-24 lg:px-10"
     >
-      {/* Ambient background effects */}
-      <div
-        aria-hidden="true"
-        className="gh-grid pointer-events-none absolute inset-0"
-      />
+      <div aria-hidden="true" className="gh-grid absolute inset-0" />
+      <div aria-hidden="true" className="gh-orb gh-orb-one" />
+      <div aria-hidden="true" className="gh-orb gh-orb-two" />
 
-      <div
-        aria-hidden="true"
-        className="gh-orb gh-orb-one pointer-events-none absolute"
-      />
+      <div className="relative mx-auto max-w-6xl">
 
-      <div
-        aria-hidden="true"
-        className="gh-orb gh-orb-two pointer-events-none absolute"
-      />
-
-      <div
-        aria-hidden="true"
-        className="gh-orb gh-orb-three pointer-events-none absolute"
-      />
-
-      <div className="relative mx-auto w-full max-w-6xl">
-        {/* Hero heading */}
-        <div
-          data-reveal
-          className="gh-reveal mb-12 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end"
-        >
-          <div className="min-w-0">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-2">
-              <span
-                aria-hidden="true"
-                className="gh-status-dot h-2 w-2 rounded-full bg-emerald-400"
-              />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-800 sm:text-xs">
-                Open Source · Developer Activity
-              </span>
-            </div>
-
-<h2 className="text-3xl font-semibold leading-[1.08] tracking-[-0.055em] text-slate-900 sm:text-4xl md:text-5xl">
-              Code in progress
-             
-
-              
-                Ideas in motion 
-              
-            </h2>
-
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base sm:leading-8">
-              Explore my recent projects, technologies, and public
-              development work. Every repository is a step forward
-              in building, learning, and experimenting.
-            </p>
-          </div>
-
-          <a
-  href={profileUrl}
-  target="_blank"
-  rel="noopener noreferrer"
-  className="inline-flex items-center justify-center gap-2.5 rounded-full border border-slate-200 bg-transparent px-6 py-3.5 text-sm font-semibold text-slate-900 transition-all duration-300 hover:border-slate-400 hover:bg-slate-50"
->
-  <GitHubIcon />
-  Visit GitHub Profile
-  <ExternalLinkIcon />
-</a>
-        </div>
-
-        {/* Profile identity panel */}
-        <div
-          data-reveal
-          className="gh-reveal gh-profile-panel mb-6 overflow-hidden rounded-3xl border border-slate-200 p-5 sm:p-7"
-          onPointerMove={spotlight}
-          onPointerLeave={resetSpotlight}
-        >
-          <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex min-w-0 items-center gap-4 sm:gap-5">
-              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 sm:h-24 sm:w-24">
-                {profile?.avatar_url ? (
-                  <img
-                    src={profile.avatar_url}
-                    alt={`${profile.login}'s GitHub avatar`}
-                    className="h-full w-full rounded-2xl object-cover"
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center rounded-2xl bg-slate-200">
-                    <GitHubIcon className="h-9 w-9 text-blue-700" />
-                  </div>
-                )}
-              </div>
-
-              <div className="min-w-0">
-                <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-                  Developer profile
-                </p>
-
-               
-<h3 className="mt-2 text-2xl font-medium tracking-tight text-slate-900">{profile?.name || GITHUB_USERNAME}</h3>
-                <a
-                  href={profileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 inline-flex max-w-full items-center gap-1.5 break-all text-sm text-blue-700 transition-colors hover:text-blue-700"
-                >
-                  @{GITHUB_USERNAME}
-                  <ExternalLinkIcon />
-                </a>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-                  Account since
-                </p>
-                <p className="mt-1 text-sm font-semibold text-slate-700">
-                  {profile ? formatDate(profile.created_at) : "—"}
-                </p>
-              </div>
-
-              <a
-                href={repositoriesUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="gh-outline-button inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold"
-              >
-                Repositories
-                <ExternalLinkIcon />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Statistics */}
-        <div
-          data-reveal
-          className="gh-reveal mb-16 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
-        >
-          {stats.map((stat, index) => (
-            <article
-              key={stat.label}
-              className={`gh-stat-card gh-accent-${stat.accent} rounded-2xl border border-slate-200 p-4 sm:p-5`}
-              style={
-                { "--gh-delay": `${index * 90}ms` } as CSSProperties
-              }
-            >
-              <div className="mb-5 flex items-center justify-between gap-2">
-                <span className="text-xs font-medium leading-5 text-slate-500 sm:text-sm">
-                  {stat.label}
-                </span>
-
-                <span className="gh-stat-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
-                  {stat.icon}
-                </span>
-              </div>
-
-              <p className="text-2xl tracking-tight text-slate-900 sm:text-3xl">
-                {stat.value}
-              </p>
-
-              <p className="mt-2 text-[11px] leading-5 text-slate-500 sm:text-xs">
-                {stat.detail}
-              </p>
-            </article>
-          ))}
-        </div>
-
-        {/* Repository showcase */}
-        <div
-          data-reveal
-          className="gh-reveal mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
-        >
-          <div>
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.24em] text-blue-600 sm:text-xs">
-              Selected from public repositories
-            </p>
-<h3 className="mt-2 text-2xl font-medium tracking-tight text-slate-900">The workbench</h3>
-            
-            
-
-            <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-              Recently updated projects, pulled directly from GitHub.
-            </p>
-          </div>
-
-          {!loading && !error && (
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-500">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
-              {repos.length} repositories loaded
+        {/* INTRO */}
+        <header data-reveal className="gh-reveal mb-14">
+          <div className="mb-6 flex flex-wrap items-center gap-3">
+            <span className="gh-live-dot" />
+            <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-green-700">
+              Developer Portfolio / GitHub
             </span>
-          )}
-        </div>
+          </div>
 
-        {/* Language filters */}
-        {!loading && !error && languages.length > 0 && (
-          <div
-            data-reveal
-            className="gh-reveal mb-7"
-          >
-            <div
-              className="flex flex-wrap gap-2"
-              role="group"
-              aria-label="Filter repositories by programming language"
+          <div className="grid gap-8 lg:grid-cols-[1fr_300px] lg:items-end">
+            <div>
+              <h2
+                id="github-heading"
+                className="max-w-3xl text-3xl font-medium leading-[1.2] tracking-[-0.04em] sm:text-4xl md:text-5xl"
+              >
+                <span className="text-slate-950">Building.</span>{" "}
+                <span className="text-green-600">Experimenting.</span>
+                <br />
+                <span className="text-slate-950">Contributing.</span>
+              </h2>
+
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base sm:leading-8">
+                A closer look at my development journey, open-source
+                projects, technical experiments and the work I continue
+                to build on GitHub.
+              </p>
+            </div>
+
+            <a
+              href={profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="gh-main-button inline-flex w-fit items-center gap-3 rounded-full px-6 py-4 text-sm font-bold"
             >
-              {["All", ...languages].map((language) => {
-                const active = selectedLanguage === language;
-
-                return (
-                  <button
-                    key={language}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setSelectedLanguage(language)}
-                    className={`gh-filter-chip rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 ${
-                      active
-                        ? "gh-filter-active border-blue-200 bg-blue-50 text-blue-700"
-                        : "border-slate-200 bg-slate-50 text-slate-500 hover:border-slate-200 hover:text-blue-700"
-                    }`}
-                  >
-                    {language}
-                    {language === "All" && (
-                      <span className="ml-2 opacity-70">
-                        {repos.length}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+              <Icon name="github" />
+              Explore GitHub
+              <Icon name="external" className="h-4 w-4" />
+            </a>
           </div>
-        )}
+        </header>
 
-        {/* Loading state */}
-        {loading && (
+        {/* PROFILE OVERVIEW */}
+        <div
+          data-reveal
+          className="gh-reveal gh-profile-layout mb-8 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]"
+        >
           <div
-            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
-            aria-label="Loading GitHub repositories"
-            aria-busy="true"
+            className="gh-profile-card relative overflow-hidden rounded-3xl border border-slate-200 p-6 sm:p-8"
+            onPointerMove={spotlight}
+            onPointerLeave={resetSpotlight}
           >
-            {Array.from({ length: 6 }).map((_, index) => (
-              <div
-                key={index}
-                className="gh-skeleton-card rounded-2xl border border-slate-200 p-5"
-              >
-                <div className="gh-skeleton mb-5 h-4 w-2/3 rounded" />
-                <div className="gh-skeleton mb-3 h-3 w-full rounded" />
-                <div className="gh-skeleton mb-8 h-3 w-4/5 rounded" />
-                <div className="gh-skeleton h-7 w-full rounded" />
+            <div className="relative z-10">
+              <div className="mb-8 flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-green-700">
+                  Profile Overview
+                </span>
+                <span className="rounded-full border border-green-200 bg-green-50 px-3 py-1.5 text-[10px] font-semibold text-green-700">
+                  Public Profile
+                </span>
               </div>
-            ))}
-          </div>
-        )}
 
-        {/* Error state */}
-        {!loading && error && (
-          <div
-            role="alert"
-            className="rounded-2xl border border-red-400/20 bg-red-500/[0.05] p-6 sm:p-8"
-          >
-            <p className="font-semibold text-slate-800">
-              GitHub data could not be loaded
-            </p>
-
-            <p className="mt-2 text-sm leading-6 text-slate-500">
-              {error}
-            </p>
-
-            <div className="mt-5 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => setRetryKey((key) => key + 1)}
-                className="gh-primary-button rounded-xl px-4 py-3 text-sm font-semibold text-slate-900"
-              >
-                Try again
-              </button>
-
-              <a
-                href={repositoriesUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="gh-outline-button inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold"
-              >
-                View repositories
-                <ExternalLinkIcon />
-              </a>
-            </div>
-          </div>
-        )}
-
-        {/* Repository cards */}
-        {!loading && !error && (
-          <>
-            {filteredRepos.length === 0 ? (
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center">
-                <CodeIcon />
-                <p className="mt-3 font-semibold text-slate-700">
-                  No repositories found for this filter
-                </p>
-                <p className="mt-2 text-sm text-slate-500">
-                  Try another programming language.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setSelectedLanguage("All")}
-                  className="mt-4 text-sm font-semibold text-blue-700 hover:text-blue-700"
-                >
-                  Show all repositories
-                </button>
-              </div>
-            ) : (
-              <>
-                <div className="mb-5 flex items-center justify-between gap-3">
-                  <p
-                    className="text-xs text-slate-500"
-                    aria-live="polite"
-                  >
-                    Showing {visibleRepos.length} of {filteredRepos.length}
-                    {" "}matching repositories
-                  </p>
-
-                  {filteredRepos.length > MAX_VISIBLE_REPOS && (
-                    <a
-                      href={
-                        selectedLanguage === "All"
-                          ? repositoriesUrl
-                          : `${repositoriesUrl}&language=${encodeURIComponent(selectedLanguage)}`
-                      }
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-700"
-                    >
-                      View all on GitHub
-                      <ExternalLinkIcon />
-                    </a>
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                <div className="gh-avatar-wrap h-24 w-24 shrink-0 overflow-hidden rounded-3xl border-4 border-white bg-green-50 shadow-lg sm:h-28 sm:w-28">
+                  {profile?.avatar_url ? (
+                    <img
+                      src={profile.avatar_url}
+                      alt={`${profile.login}'s GitHub avatar`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center text-green-700">
+                      <Icon name="github" className="h-12 w-12" />
+                    </div>
                   )}
                 </div>
 
-                <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {visibleRepos.map((repo, index) => (
-                    <article
-                      key={repo.id}
-                      data-reveal
-                      onPointerMove={spotlight}
-                      onPointerLeave={resetSpotlight}
-                      className="gh-reveal gh-repo-card group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 focus-within:outline-none"
-                      style={
-                        {
-                          "--gh-delay": `${index * 85}ms`,
-                        } as CSSProperties
-                      }
-                    >
-                      <div
-                        aria-hidden="true"
-                        className="gh-card-spotlight pointer-events-none absolute inset-0"
-                      />
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-slate-500">
+                    Developer & Creator
+                  </p>
 
-                      <div className="relative flex flex-1 flex-col">
-                        <div className="mb-5 flex items-start justify-between gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-blue-700 transition duration-300 group-hover:border-blue-200 group-hover:bg-blue-50">
-                            <GitHubIcon className="h-5 w-5" />
-                          </div>
+                  <h3 className="mt-2 break-words text-2xl font-medium tracking-tight text-slate-950 sm:text-3xl">
+                    {profile?.name || GITHUB_USERNAME}
+                  </h3>
 
-                          <a
-                            href={repo.html_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`Open ${repo.name} on GitHub`}
-                            title="Open repository on GitHub"
-                            className="gh-repo-link inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition duration-200 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-                          >
-                            <ExternalLinkIcon />
-                          </a>
-                        </div>
+                  <a
+                    href={profileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-green-700 hover:text-green-800"
+                  >
+                    @{GITHUB_USERNAME}
+                    <Icon name="external" className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
 
-                        <h4 className="break-words text-base font-bold leading-6 text-slate-800 transition-colors group-hover:text-blue-800 [overflow-wrap:anywhere]">
-                          {repo.name}
-                        </h4>
-
-                        <p className="mt-3 min-h-[4.5rem] flex-1 break-words text-sm leading-6 text-slate-500 [overflow-wrap:anywhere]">
-                          {repo.description ||
-                            "Explore this public project on GitHub."}
-                        </p>
-
-                        <div className="mt-5 flex flex-wrap items-center gap-2">
-                          {repo.language ? (
-                            <span className="gh-language-tag inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-[11px] font-semibold text-blue-700">
-                              <span
-                                aria-hidden="true"
-                                className="h-1.5 w-1.5 rounded-full bg-blue-600"
-                              />
-                              {repo.language}
-                            </span>
-                          ) : (
-                            <span className="rounded-full border border-slate-200 px-3 py-1.5 text-[11px] text-slate-500">
-                              Language not specified
-                            </span>
-                          )}
-
-                          {repo.fork && (
-                            <span className="rounded-full border border-purple-400/20 bg-purple-400/[0.05] px-2.5 py-1.5 text-[10px] font-medium text-purple-200">
-                              Fork
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-slate-200 pt-4 text-xs text-slate-500">
-                          <span
-                            className="inline-flex items-center gap-1.5"
-                            title={`${repo.stargazers_count} stars`}
-                          >
-                            <StarIcon />
-                            {formatNumber(repo.stargazers_count)}
-                          </span>
-
-                          <span
-                            className="inline-flex items-center gap-1.5"
-                            title={`${repo.forks_count} forks`}
-                          >
-                            <ForkIcon />
-                            {formatNumber(repo.forks_count)}
-                          </span>
-
-                          <span className="ml-auto text-right">
-                            Updated {formatDate(repo.updated_at)}
-                          </span>
-                        </div>
-                      </div>
-                    </article>
-                  ))}
+              <div className="mt-8 flex flex-wrap gap-3 border-t border-slate-200 pt-6">
+                <div className="rounded-xl bg-slate-50 px-4 py-3">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    Member since
+                  </p>
+                  <p className="mt-1 text-sm font-bold text-slate-800">
+                    {profile ? formatDate(profile.created_at) : "—"}
+                  </p>
                 </div>
 
-                {repos.length === 0 && (
-                  <p className="mt-5 text-center text-sm text-slate-500">
-                    No public repositories were returned by GitHub.
-                  </p>
-                )}
-              </>
-            )}
-          </>
-        )}
+                <a
+                  href={repositoriesUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gh-outline-button inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold"
+                >
+                  All repositories
+                  <Icon name="external" className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          </div>
 
-        {/* Contribution calendar */}
-        <div
-          data-reveal
-          className="gh-reveal mt-20"
-        >
-          <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.24em] text-violet-700 sm:text-xs">
-                Consistency over time
+          {/* DEVELOPMENT HIGHLIGHT */}
+          <div className="gh-highlight-card relative flex flex-col justify-between overflow-hidden rounded-3xl p-6 text-white sm:p-8">
+            <div className="relative z-10">
+              <div className="mb-8 flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-green-100">
+                  Development Journey
+                </span>
+                <Icon name="activity" className="h-6 w-6 text-green-200" />
+              </div>
+
+              <p className="text-5xl font-medium tracking-[-0.06em] sm:text-6xl">
+                {loading ? "..." : formatNumber(repos.length)}
               </p>
 
-              
-<h3 className="mt-2 text-3xl font-medium tracking-tight text-slate-900">Contribution activity</h3>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-                Explore the public contribution calendar on my GitHub profile.
+              <p className="mt-2 text-sm font-medium text-green-100">
+                Public repositories discovered
+              </p>
+
+              <div className="my-8 h-px bg-white/20" />
+
+              <p className="max-w-xs text-sm leading-7 text-green-50/90">
+                Every project represents a new opportunity to explore
+                technology, strengthen skills and turn ideas into reality.
+              </p>
+            </div>
+
+            <a
+              href={repositoriesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative z-10 mt-8 inline-flex w-fit items-center gap-3 rounded-full bg-white px-5 py-3 text-xs font-bold text-green-800 transition hover:-translate-y-1 hover:bg-green-50"
+            >
+              Browse my work
+              <Icon name="arrow" className="h-4 w-4" />
+            </a>
+
+            <div aria-hidden="true" className="gh-highlight-orb" />
+          </div>
+        </div>
+
+        {/* STATISTICS */}
+        <div data-reveal className="gh-reveal mb-20">
+          <div className="mb-5 flex items-center justify-between gap-4">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-green-700">
+                At a glance
+              </p>
+              <h3 className="mt-2 text-xl font-medium tracking-tight text-slate-950">
+                GitHub Statistics
+              </h3>
+            </div>
+            <span className="text-xs text-slate-400">Live public data</span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            {stats.map((stat, index) => (
+              <article
+                key={stat.label}
+                className="gh-stat-card rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+                style={{ "--gh-delay": `${index * 80}ms` } as CSSProperties}
+              >
+                <div className="mb-5 flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium text-slate-500">
+                    {stat.label}
+                  </span>
+                  <span className="gh-stat-icon flex h-9 w-9 items-center justify-center rounded-xl">
+                    {stat.icon}
+                  </span>
+                </div>
+
+                <p className="text-3xl font-medium tracking-tight text-slate-950 sm:text-4xl">
+                  {stat.value}
+                </p>
+
+                <p className="mt-2 text-[11px] text-slate-400">
+                  {stat.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        {/* REPOSITORY EXPLORER */}
+        <div data-reveal className="gh-reveal">
+          <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-green-700">
+                Explore my development work
+              </p>
+
+              <h3 className="mt-3 text-3xl font-medium tracking-tight text-slate-950 sm:text-4xl">
+                Repository Explorer<span className="text-green-600">.</span>
+              </h3>
+
+              <p className="mt-3 max-w-xl text-sm leading-7 text-slate-500">
+                A collection of projects, experiments and technologies
+                from my GitHub workspace.
+              </p>
+            </div>
+
+            {!loading && !error && (
+              <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                <span className="gh-live-dot" />
+                {repos.length} repositories available
+              </div>
+            )}
+          </div>
+
+          {/* FILTER BAR */}
+          {!loading && !error && languages.length > 0 && (
+            <div className="mb-7 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+              <div className="mb-3 flex items-center gap-2">
+                <Icon name="code" className="h-4 w-4 text-green-700" />
+                <span className="text-xs font-bold text-slate-700">
+                  Filter by technology
+                </span>
+              </div>
+
+              <div
+                className="flex flex-wrap gap-2"
+                role="group"
+                aria-label="Filter repositories by programming language"
+              >
+                {["All", ...languages].map((language) => {
+                  const active = selectedLanguage === language;
+
+                  return (
+                    <button
+                      key={language}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setSelectedLanguage(language)}
+                      className={`gh-filter-chip rounded-full border px-4 py-2.5 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 ${
+                        active
+                          ? "border-green-600 bg-green-600 text-white shadow-md shadow-green-600/15"
+                          : "border-slate-200 bg-white text-slate-600 hover:border-green-300 hover:bg-green-50 hover:text-green-800"
+                      }`}
+                    >
+                      {language}
+                      {language === "All" && (
+                        <span className="ml-2 opacity-70">{repos.length}</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* LOADING */}
+          {loading && (
+            <div
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+              aria-label="Loading GitHub repositories"
+              aria-busy="true"
+            >
+              {Array.from({ length: 6 }).map((_, index) => (
+                <div
+                  key={index}
+                  className="rounded-2xl border border-slate-200 bg-white p-6"
+                >
+                  <div className="gh-skeleton mb-6 h-10 w-10 rounded-xl" />
+                  <div className="gh-skeleton mb-4 h-4 w-2/3 rounded" />
+                  <div className="gh-skeleton mb-3 h-3 w-full rounded" />
+                  <div className="gh-skeleton mb-8 h-3 w-4/5 rounded" />
+                  <div className="gh-skeleton h-7 w-1/2 rounded-full" />
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* ERROR */}
+          {!loading && error && (
+            <div
+              role="alert"
+              className="rounded-3xl border border-red-200 bg-red-50 p-7 sm:p-9"
+            >
+              <p className="text-lg font-semibold text-slate-900">
+                GitHub data could not be loaded
+              </p>
+
+              <p className="mt-2 text-sm leading-6 text-slate-600">{error}</p>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => setRetryKey((key) => key + 1)}
+                  className="gh-main-button rounded-full px-6 py-3 text-sm font-bold"
+                >
+                  Try again
+                </button>
+
+                <a
+                  href={repositoriesUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gh-outline-button inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+                >
+                  Open GitHub
+                  <Icon name="external" className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          )}
+
+          {/* REPOSITORY RESULTS */}
+          {!loading && !error && (
+            <>
+              {filteredRepos.length === 0 ? (
+                <div className="rounded-3xl border border-slate-200 bg-white px-6 py-14 text-center">
+                  <Icon name="code" className="mx-auto h-8 w-8 text-green-700" />
+
+                  <h4 className="mt-4 font-semibold text-slate-800">
+                    No repositories found
+                  </h4>
+
+                  <p className="mt-2 text-sm text-slate-500">
+                    Try selecting another technology.
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedLanguage("All")}
+                    className="mt-5 text-sm font-semibold text-green-700 hover:text-green-800"
+                  >
+                    Show all repositories
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="mb-5 flex items-center justify-between gap-3">
+                    <p className="text-xs text-slate-500" aria-live="polite">
+                      Showing {visibleRepos.length} of {filteredRepos.length} projects
+                    </p>
+
+                    {filteredRepos.length > MAX_VISIBLE_REPOS && (
+                      <a
+                        href={repositoriesUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-xs font-semibold text-green-700 hover:text-green-800"
+                      >
+                        View all projects
+                        <Icon name="arrow" className="h-4 w-4" />
+                      </a>
+                    )}
+                  </div>
+
+                  <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {visibleRepos.map((repo, index) => (
+                      <article
+                        key={repo.id}
+                        data-reveal
+                        onPointerMove={spotlight}
+                        onPointerLeave={resetSpotlight}
+                        className="gh-reveal gh-repo-card group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+                        style={{ "--gh-delay": `${index * 75}ms` } as CSSProperties}
+                      >
+                        <div aria-hidden="true" className="gh-card-glow" />
+
+                        <div className="relative z-10 flex flex-1 flex-col">
+                          <div className="mb-6 flex items-center justify-between">
+                            <div className="gh-repo-icon flex h-11 w-11 items-center justify-center rounded-xl">
+                              <Icon name="github" />
+                            </div>
+
+                            <a
+                              href={repo.html_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Open ${repo.name} on GitHub`}
+                              className="gh-repo-external flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition"
+                            >
+                              <Icon name="external" className="h-4 w-4" />
+                            </a>
+                          </div>
+
+                          <h4 className="break-words text-base font-semibold text-slate-900 transition-colors group-hover:text-green-800 [overflow-wrap:anywhere]">
+                            {repo.name}
+                          </h4>
+
+                          <p className="mt-3 min-h-[4.5rem] flex-1 break-words text-sm leading-6 text-slate-500 [overflow-wrap:anywhere]">
+                            {repo.description ||
+                              "Explore this public project on GitHub."}
+                          </p>
+
+                          <div className="mt-5 flex flex-wrap gap-2">
+                            {repo.language ? (
+                              <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-3 py-1.5 text-[11px] font-semibold text-green-800">
+                                <span className="h-1.5 w-1.5 rounded-full bg-green-600" />
+                                {repo.language}
+                              </span>
+                            ) : (
+                              <span className="rounded-full border border-slate-200 px-3 py-1.5 text-[11px] text-slate-500">
+                                Other
+                              </span>
+                            )}
+
+                            {repo.fork && (
+                              <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[10px] font-semibold text-slate-600">
+                                Fork
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-slate-100 pt-4 text-xs text-slate-500">
+                            <span className="inline-flex items-center gap-1.5">
+                              <Icon name="star" className="h-4 w-4" />
+                              {formatNumber(repo.stargazers_count)}
+                            </span>
+
+                            <span className="inline-flex items-center gap-1.5">
+                              <Icon name="fork" className="h-4 w-4" />
+                              {formatNumber(repo.forks_count)}
+                            </span>
+
+                            <span className="ml-auto text-right">
+                              {formatDate(repo.updated_at)}
+                            </span>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+
+                  {repos.length === 0 && (
+                    <p className="mt-5 text-center text-sm text-slate-500">
+                      No public repositories were returned by GitHub.
+                    </p>
+                  )}
+                </>
+              )}
+            </>
+          )}
+        </div>
+
+        {/* CONTRIBUTION ACTIVITY */}
+        <div data-reveal className="gh-reveal mt-24">
+          <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-green-700">
+                Consistency & Growth
+              </p>
+
+              <h3 className="mt-3 text-3xl font-medium tracking-tight text-slate-950 sm:text-4xl">
+                Contribution Activity<span className="text-green-600">.</span>
+              </h3>
+
+              <p className="mt-3 max-w-xl text-sm leading-7 text-slate-500">
+                A visual overview of my public GitHub contribution history.
               </p>
             </div>
 
@@ -855,64 +789,76 @@ function GitHubActivity() {
               href={contributionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-violet-700 transition hover:text-purple-200"
+              className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-green-700 hover:text-green-800"
             >
-              Open contribution history
-              <ExternalLinkIcon />
+              View contribution history
+              <Icon name="external" className="h-4 w-4" />
             </a>
           </div>
 
           <div
-            className="gh-contribution-panel relative overflow-hidden rounded-3xl border border-slate-200 p-4 sm:p-7"
+            className="gh-contribution-panel overflow-hidden rounded-3xl border border-slate-200 p-4 sm:p-7"
             onPointerMove={spotlight}
             onPointerLeave={resetSpotlight}
           >
-            <div className="relative">
-              <div className="mb-5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-sm font-semibold text-slate-700">
-                  <ActivityIcon />
-                  <span>GitHub contribution graph</span>
+            <div className="relative z-10">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="gh-repo-icon flex h-10 w-10 items-center justify-center rounded-xl">
+                    <Icon name="activity" />
+                  </div>
+
+                  <div>
+                    <p className="text-sm font-semibold text-slate-800">
+                      Contribution Calendar
+                    </p>
+                    <p className="mt-1 text-[11px] text-slate-400">
+                      github.com/{GITHUB_USERNAME}
+                    </p>
+                  </div>
                 </div>
 
-                <span className="hidden rounded-full border border-slate-200 px-3 py-1.5 text-[10px] text-slate-500 sm:inline-flex">
-                  Public profile data
+                <span className="rounded-full border border-green-200 bg-green-50 px-3 py-1.5 text-[10px] font-semibold text-green-800">
+                  Public Activity
                 </span>
               </div>
 
               {!contributionFailed ? (
-                <div className="gh-calendar-image-wrap overflow-x-auto rounded-xl border border-slate-200 bg-slate-50/70 p-3 sm:p-4">
+                <div className="gh-calendar-wrap overflow-x-auto rounded-2xl border border-slate-200 bg-white p-3 sm:p-5">
                   <img
                     src={`https://github.com/users/${GITHUB_USERNAME}/contributions`}
                     alt={`Public contribution calendar for ${GITHUB_USERNAME}. Open the GitHub profile to inspect contribution details.`}
                     loading="lazy"
-                    className="gh-calendar-image mx-auto block h-auto w-full min-w-[640px] max-w-full"
+                    className="mx-auto block h-auto w-full min-w-[640px] max-w-full"
                     onError={() => setContributionFailed(true)}
                   />
                 </div>
               ) : (
-                <div className="rounded-2xl border border-slate-200 bg-slate-50/60 px-5 py-10 text-center">
-                  <ActivityIcon />
-                  <p className="mt-3 font-semibold text-slate-700">
-                    Contribution graph unavailable here
+                <div className="rounded-2xl border border-slate-200 bg-white px-5 py-12 text-center">
+                  <Icon name="activity" className="mx-auto h-8 w-8 text-green-700" />
+
+                  <p className="mt-4 font-semibold text-slate-800">
+                    Contribution graph unavailable
                   </p>
-                  <p className="mt-2 text-sm leading-6 text-slate-500">
-                    GitHub hosts the full contribution calendar on the public
-                    profile.
+
+                  <p className="mt-2 text-sm text-slate-500">
+                    Visit GitHub to view the complete contribution calendar.
                   </p>
+
                   <a
                     href={contributionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-700"
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-green-700"
                   >
-                    View calendar on GitHub
-                    <ExternalLinkIcon />
+                    Open GitHub
+                    <Icon name="external" className="h-4 w-4" />
                   </a>
                 </div>
               )}
 
               <div className="mt-5 flex flex-col gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs leading-5 text-slate-500">
+                <p className="text-xs leading-6 text-slate-500">
                   Contributions are displayed by GitHub. Private activity may
                   not be visible on this public graph.
                 </p>
@@ -921,112 +867,92 @@ function GitHubActivity() {
                   href={profileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-fit shrink-0 items-center gap-2 text-xs font-semibold text-slate-600 transition hover:text-blue-700"
+                  className="inline-flex w-fit items-center gap-2 text-xs font-semibold text-green-700 hover:text-green-800"
                 >
                   Explore profile
-                  <ExternalLinkIcon />
+                  <Icon name="arrow" className="h-4 w-4" />
                 </a>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Closing call to action */}
+        {/* FINAL CTA */}
         <div
           data-reveal
-          className="gh-reveal gh-closing-panel relative mt-12 overflow-hidden rounded-3xl border border-blue-200 p-6 sm:p-9"
+          className="gh-reveal gh-final-cta relative mt-14 overflow-hidden rounded-3xl p-7 sm:p-10"
         >
-          <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative z-10 flex flex-col gap-7 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.24em] text-blue-700">
-                Let's build something
+              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-green-700">
+                Let's Connect & Collaborate
               </p>
-<h3 className="mt-2 text-2xl font-medium tracking-tight text-slate-900">Curious about the code behind the projects?</h3>
-              
 
-              <p className="mt-3 text-sm leading-6 text-slate-500">
-                Browse the repositories, explore the implementation, and
-                follow along as the projects evolve.
+              <h3 className="mt-3 text-2xl font-medium tracking-tight text-slate-950 sm:text-3xl">
+                Have an idea worth building?
+              </h3>
+
+              <p className="mt-3 text-sm leading-7 text-slate-500">
+                Explore my repositories, discover my projects and connect
+                with me as I continue learning, creating and building.
               </p>
             </div>
 
             <a
-  href={repositoriesUrl}
-  target="_blank"
-  rel="noopener noreferrer"
-  className="inline-flex w-fit shrink-0 items-center justify-center gap-2.5 rounded-full border border-slate-200 bg-transparent px-6 py-3.5 text-sm font-semibold text-slate-900 transition-all duration-300 hover:border-slate-400 hover:bg-slate-50"
->
-  Explore Repositories
-  <ExternalLinkIcon />
-</a>
+              href={profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="gh-main-button inline-flex w-fit shrink-0 items-center gap-3 rounded-full px-6 py-4 text-sm font-semibold"
+            >
+              <Icon name="github" />
+              Connect on GitHub
+              <Icon name="arrow" className="h-4 w-4" />
+            </a>
           </div>
+
+          <div aria-hidden="true" className="gh-cta-decoration" />
         </div>
       </div>
 
-      {/* Component-scoped styles */}
+      {/* COMPONENT STYLES */}
       <style>{`
         .gh-premium {
-          --gh-cyan: 34, 211, 238;
-          --gh-purple: 168, 85, 247;
           isolation: isolate;
         }
 
         .gh-grid {
           z-index: -3;
-          opacity: 0.32;
+          opacity: .45;
           background-image:
-            linear-gradient(rgba(148,163,184,0.045) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(148,163,184,0.045) 1px, transparent 1px);
+            linear-gradient(rgba(100,116,139,.055) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(100,116,139,.055) 1px, transparent 1px);
           background-size: 48px 48px;
-          mask-image: linear-gradient(to bottom, black, transparent 92%);
+          mask-image: linear-gradient(to bottom, black, transparent 95%);
         }
 
         .gh-orb {
+          position: absolute;
           z-index: -2;
-          width: 26rem;
-          height: 26rem;
-          border-radius: 9999px;
-          filter: blur(105px);
-          opacity: 0.12;
+          width: 25rem;
+          height: 25rem;
+          border-radius: 50%;
+          filter: blur(110px);
+          opacity: .12;
           pointer-events: none;
-          animation: gh-orb-float 16s ease-in-out infinite alternate;
+          animation: gh-float 15s ease-in-out infinite alternate;
         }
 
         .gh-orb-one {
-          top: 4rem;
-          left: -14rem;
-          background: rgb(6, 182, 212);
+          top: 5rem;
+          left: -15rem;
+          background: #22c55e;
         }
 
         .gh-orb-two {
-          top: 35rem;
+          top: 48rem;
           right: -15rem;
-          background: rgb(124, 58, 237);
-          animation-delay: -5s;
-        }
-
-        .gh-orb-three {
-          bottom: 0;
-          left: 35%;
-          background: rgb(14, 165, 233);
-          opacity: 0.07;
-          animation-delay: -9s;
-        }
-
-        .gh-gradient-text {
-          color: #67e8f9;
-          background: linear-gradient(
-            100deg,
-            #67e8f9 0%,
-            #a5b4fc 45%,
-            #c084fc 75%,
-            #67e8f9 100%
-          );
-          background-size: 220% auto;
-          -webkit-background-clip: text;
-          background-clip: text;
-          -webkit-text-fill-color: transparent;
-          animation: gh-gradient-shift 9s ease-in-out infinite;
+          background: #86efac;
+          animation-delay: -6s;
         }
 
         .gh-reveal {
@@ -1043,267 +969,246 @@ function GitHubActivity() {
           transform: translateY(0);
         }
 
-        .gh-profile-panel,
+        .gh-live-dot {
+          position: relative;
+          display: inline-block;
+          width: 8px;
+          height: 8px;
+          flex-shrink: 0;
+          border-radius: 50%;
+          background: #16a34a;
+          box-shadow: 0 0 12px rgba(22,163,74,.55);
+        }
+
+        .gh-live-dot::after {
+          position: absolute;
+          inset: -4px;
+          border: 1px solid rgba(22,163,74,.35);
+          border-radius: 50%;
+          content: "";
+          animation: gh-pulse 2s ease-out infinite;
+        }
+
+        .gh-profile-card,
         .gh-contribution-panel {
           background:
             radial-gradient(
               circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-              rgba(37,99,235,0.07),
-              transparent 38%
+              rgba(34,197,94,.09),
+              transparent 42%
             ),
-            linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
-          box-shadow: 0 14px 38px rgba(15,23,42,0.055);
-          transition: border-color 250ms ease, box-shadow 250ms ease;
+            linear-gradient(135deg, #fff, #f8fcf8);
+          box-shadow: 0 12px 35px rgba(15,23,42,.045);
+          transition: border-color .25s ease, box-shadow .25s ease;
         }
 
-        .gh-profile-panel:hover,
+        .gh-profile-card:hover,
         .gh-contribution-panel:hover {
-          border-color: rgba(37,99,235,0.28);
-          box-shadow: 0 18px 42px rgba(15,23,42,0.085);
+          border-color: rgba(22,163,74,.3);
+          box-shadow: 0 18px 40px rgba(15,23,42,.075);
         }
 
-        .gh-avatar-frame {
-          width: 68px;
-          height: 68px;
-          padding: 3px;
-          border-radius: 19px;
-          background: linear-gradient(135deg, #2563eb, #7c3aed);
-          box-shadow: 0 8px 22px rgba(37,99,235,0.16);
+        .gh-highlight-card {
+          background: linear-gradient(135deg, #14532d 0%, #166534 55%, #15803d 100%);
+          box-shadow: 0 18px 45px rgba(22,101,52,.16);
         }
 
-        .gh-primary-button {
-          border: 1px solid rgba(103,232,249,0.3);
-          background: linear-gradient(
-            110deg,
-            rgba(8,145,178,0.9),
-            rgba(109,40,217,0.9)
-          );
-          box-shadow: 0 8px 30px rgba(8,145,178,0.12);
-          transition:
-            transform 220ms ease,
-            border-color 220ms ease,
-            box-shadow 220ms ease,
-            filter 220ms ease;
+        .gh-highlight-orb {
+          position: absolute;
+          right: -5rem;
+          bottom: -10rem;
+          width: 24rem;
+          height: 24rem;
+          border: 1px solid rgba(255,255,255,.13);
+          border-radius: 50%;
+          box-shadow:
+            0 0 0 30px rgba(255,255,255,.035),
+            0 0 0 60px rgba(255,255,255,.025),
+            0 0 0 90px rgba(255,255,255,.02);
+          pointer-events: none;
         }
 
-        .gh-primary-button:hover {
-          transform: translateY(-2px);
-          border-color: rgba(165,243,252,0.7);
-          box-shadow: 0 12px 35px rgba(34,211,238,0.2);
-          filter: brightness(1.12);
+        .gh-main-button {
+          color: #fff;
+          background: linear-gradient(110deg, #16a34a, #15803d);
+          box-shadow: 0 9px 25px rgba(22,163,74,.18);
+          transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+        }
+
+        .gh-main-button:hover {
+          transform: translateY(-3px);
+          filter: brightness(1.06);
+          box-shadow: 0 14px 32px rgba(22,163,74,.25);
         }
 
         .gh-outline-button {
           border: 1px solid #dbe3ee;
-          background: #ffffff;
+          background: #fff;
           color: #334155;
-          transition:
-            color 200ms ease,
-            border-color 200ms ease,
-            background 200ms ease;
+          transition: all .2s ease;
         }
 
         .gh-outline-button:hover {
-          border-color: #93c5fd;
-          background: #eff6ff;
-          color: #1d4ed8;
-        }
-
-        .gh-status-dot {
-          box-shadow: 0 0 12px rgba(52,211,153,0.8);
-          animation: gh-status-pulse 2.6s ease-in-out infinite;
+          border-color: #86efac;
+          background: #f0fdf4;
+          color: #15803d;
         }
 
         .gh-stat-card {
           position: relative;
           overflow: hidden;
-          background: linear-gradient(145deg, #ffffff 0%, #f8fbff 100%);
-          box-shadow: 0 8px 24px rgba(15,23,42,0.045);
-          transition:
-            transform 280ms ease,
-            border-color 280ms ease,
-            background 280ms ease,
-            box-shadow 280ms ease;
-          transition-delay: 0ms;
+          transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+          animation: gh-card-enter .65s both;
+          animation-delay: var(--gh-delay, 0ms);
         }
 
         .gh-stat-card::before {
           position: absolute;
           top: 0;
-          right: 18%;
-          left: 18%;
-          height: 1px;
+          left: 15%;
+          right: 15%;
+          height: 2px;
           content: "";
-          opacity: 0.65;
-          background: linear-gradient(
-            90deg,
-            transparent,
-            rgba(34,211,238,0.7),
-            transparent
-          );
+          background: linear-gradient(90deg, transparent, #4ade80, transparent);
         }
 
         .gh-stat-card:hover {
-          transform: translateY(-4px);
-          border-color: rgba(34,211,238,0.22);
-          background: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%);
-          box-shadow: 0 16px 34px rgba(15,23,42,0.09);
+          transform: translateY(-5px);
+          border-color: #86efac;
+          box-shadow: 0 15px 32px rgba(15,23,42,.075);
         }
 
-        .gh-stat-icon {
-          border: 1px solid #dbeafe;
-          background: #eff6ff;
-          color: #2563eb;
-          transition: transform 250ms ease;
+        .gh-stat-icon,
+        .gh-repo-icon {
+          border: 1px solid #bbf7d0;
+          background: #f0fdf4;
+          color: #15803d;
+          transition: transform .25s ease, background .25s ease;
         }
 
         .gh-stat-card:hover .gh-stat-icon {
-          transform: rotate(-5deg) scale(1.07);
+          transform: rotate(-6deg) scale(1.08);
         }
 
-        .gh-accent-purple .gh-stat-icon {
-          color: #7c3aed;
-        }
-
-        .gh-accent-amber .gh-stat-icon {
-          color: #d97706;
-        }
-
-        .gh-accent-blue .gh-stat-icon {
-          color: #2563eb;
+        .gh-filter-chip {
+          min-height: 38px;
         }
 
         .gh-repo-card {
           background:
             radial-gradient(
               circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-              rgba(37,99,235,0.075),
-              transparent 44%
+              rgba(34,197,94,.075),
+              transparent 45%
             ),
-            linear-gradient(145deg, #ffffff 0%, #fbfdff 100%);
+            #fff;
           transition:
-            transform 280ms cubic-bezier(.2,.7,.2,1),
-            border-color 280ms ease,
-            box-shadow 280ms ease,
-            background-color 280ms ease;
-          will-change: transform;
+            transform .3s cubic-bezier(.2,.7,.2,1),
+            border-color .3s ease,
+            box-shadow .3s ease;
         }
 
         .gh-repo-card:hover {
-          transform: translateY(-5px);
-          border-color: rgba(37,99,235,0.35);
-          box-shadow:
-            0 18px 42px rgba(15,23,42,0.10),
-            0 0 26px rgba(37,99,235,0.055);
+          transform: translateY(-6px);
+          border-color: #86efac;
+          box-shadow: 0 18px 38px rgba(15,23,42,.08);
         }
 
-        .gh-repo-card:focus-within {
-          border-color: rgba(37,99,235,0.48);
-        }
-
-        .gh-card-spotlight {
+        .gh-card-glow {
+          position: absolute;
+          inset: 0;
           background: radial-gradient(
-            280px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-            rgba(37,99,235,0.065),
-            transparent 72%
+            260px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+            rgba(34,197,94,.08),
+            transparent 75%
           );
           opacity: 0;
-          transition: opacity 250ms ease;
+          transition: opacity .25s ease;
+          pointer-events: none;
         }
 
-        .gh-repo-card:hover .gh-card-spotlight {
+        .gh-repo-card:hover .gh-card-glow {
           opacity: 1;
         }
 
-        .gh-repo-card > div {
-          z-index: 1;
-        }
-
-        .gh-repo-link:hover {
-          transform: translateY(-1px);
-        }
-
-        .gh-filter-chip {
-          min-height: 36px;
-        }
-
-        .gh-filter-active {
-          box-shadow: inset 0 0 0 1px rgba(34,211,238,0.06);
-        }
-
-        .gh-skeleton-card {
-          background: #ffffff;
+        .gh-repo-external:hover {
+          transform: translateY(-2px);
+          border-color: #86efac;
+          background: #f0fdf4;
+          color: #15803d;
         }
 
         .gh-skeleton {
           background: linear-gradient(
             100deg,
-            rgba(203,213,225,0.28) 25%,
-            rgba(226,232,240,0.85) 45%,
-            rgba(203,213,225,0.28) 65%
+            #e2e8f0 25%,
+            #dcfce7 45%,
+            #e2e8f0 65%
           );
           background-size: 200% 100%;
-          animation: gh-skeleton-shimmer 1.8s ease-in-out infinite;
+          animation: gh-shimmer 1.7s ease-in-out infinite;
         }
 
-        .gh-calendar-image-wrap {
-          scrollbar-color: rgba(100,116,139,0.5) transparent;
+        .gh-calendar-wrap {
           scrollbar-width: thin;
+          scrollbar-color: #86efac transparent;
         }
 
-        .gh-calendar-image {
-          min-height: 100px;
-          object-fit: contain;
-        }
-
-        .gh-closing-panel {
+        .gh-final-cta {
+          border: 1px solid #bbf7d0;
           background:
-            radial-gradient(
-              ellipse at 100% 0%,
-              rgba(168,85,247,0.11),
-              transparent 48%
-            ),
-            radial-gradient(
-              ellipse at 0% 100%,
-              rgba(34,211,238,0.09),
-              transparent 50%
-            ),
-            #ffffff;
+            radial-gradient(ellipse at 100% 0%, rgba(34,197,94,.12), transparent 48%),
+            radial-gradient(ellipse at 0% 100%, rgba(134,239,172,.15), transparent 48%),
+            #fff;
         }
 
-        @keyframes gh-gradient-shift {
-          0%, 100% { background-position: 0% center; }
-          50% { background-position: 100% center; }
+        .gh-cta-decoration {
+          position: absolute;
+          top: -8rem;
+          right: -7rem;
+          width: 20rem;
+          height: 20rem;
+          border: 1px solid rgba(22,163,74,.12);
+          border-radius: 50%;
+          box-shadow:
+            0 0 0 25px rgba(22,163,74,.025),
+            0 0 0 50px rgba(22,163,74,.02),
+            0 0 0 75px rgba(22,163,74,.015);
+          pointer-events: none;
         }
 
-        @keyframes gh-orb-float {
-          0% { transform: translate3d(0,0,0) scale(1); }
-          100% { transform: translate3d(28px,-22px,0) scale(1.08); }
+        @keyframes gh-float {
+          from { transform: translate3d(0,0,0) scale(1); }
+          to { transform: translate3d(25px,-25px,0) scale(1.08); }
         }
 
-        @keyframes gh-status-pulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.5; }
+        @keyframes gh-pulse {
+          0% { transform: scale(.8); opacity: .8; }
+          100% { transform: scale(1.8); opacity: 0; }
         }
 
-        @keyframes gh-skeleton-shimmer {
-          0% { background-position: 100% 0; }
-          100% { background-position: -100% 0; }
+        @keyframes gh-shimmer {
+          from { background-position: 100% 0; }
+          to { background-position: -100% 0; }
+        }
+
+        @keyframes gh-card-enter {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
         }
 
         @media (max-width: 640px) {
-          .gh-avatar-frame {
-            width: 58px;
-            height: 58px;
-            border-radius: 16px;
-          }
-
           .gh-grid {
-            background-size: 36px 36px;
+            background-size: 34px 34px;
           }
 
-          .gh-repo-card:hover {
+          .gh-repo-card:hover,
+          .gh-stat-card:hover {
             transform: translateY(-2px);
+          }
+
+          .gh-highlight-orb {
+            right: -12rem;
           }
         }
 
@@ -1311,10 +1216,10 @@ function GitHubActivity() {
           .gh-premium *,
           .gh-premium *::before,
           .gh-premium *::after {
-            animation-duration: 0.01ms !important;
+            animation-duration: .01ms !important;
             animation-iteration-count: 1 !important;
             scroll-behavior: auto !important;
-            transition-duration: 0.01ms !important;
+            transition-duration: .01ms !important;
           }
 
           .gh-reveal {
@@ -1322,10 +1227,8 @@ function GitHubActivity() {
             transform: none;
           }
 
-          .gh-repo-card:hover,
-          .gh-stat-card:hover,
-          .gh-primary-button:hover {
-            transform: none;
+          .gh-stat-card {
+            animation: none;
           }
         }
       `}</style>

@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 
 type Semester = {
   slot: string
@@ -101,9 +101,14 @@ const fallbackSemesters: Semester[] = [
 const fallbackCgpa = (8.72 + 8.95 + 8.49) / 3
 
 function Education() {
+  const sectionRef = useRef<HTMLElement | null>(null)
+
+  const [isVisible, setIsVisible] = useState(false)
+
   const [semesters, setSemesters] = useState<Semester[]>(
     fallbackSemesters
   )
+
   const [overallCgpa, setOverallCgpa] = useState<number | null>(
     fallbackCgpa
   )
@@ -116,7 +121,6 @@ function Education() {
   const [class12Percentage, setClass12Percentage] =
     useState<number | null>(60.4)
 
-  // Degree certificate availability
   const [degreeAvailable, setDegreeAvailable] = useState(false)
   const [degreeLoading, setDegreeLoading] = useState(true)
 
@@ -129,8 +133,31 @@ function Education() {
   const [error, setError] = useState("")
   const [isDownloading, setIsDownloading] = useState(false)
 
+  // Scroll reveal animation
+  useEffect(() => {
+    const section = sectionRef.current
+
+    if (!section) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.08 }
+    )
+
+    observer.observe(section)
+
+    return () => observer.disconnect()
+  }, [])
+
   // Load education information
   useEffect(() => {
+    let cancelled = false
+
     const loadEducation = async () => {
       try {
         setIsLoading(true)
@@ -145,6 +172,8 @@ function Education() {
         }
 
         const data = (await response.json()) as EducationResponse
+
+        if (cancelled) return
 
         const class10FromList = data.classMarksheets?.find(
           (item) => item.slot === "classX"
@@ -197,19 +226,27 @@ function Education() {
 
         setError("")
       } catch {
-        setSemesters(fallbackSemesters)
-        setOverallCgpa(fallbackCgpa)
-        setClass10Percentage(70.4)
-        setClass12Percentage(60.4)
+        if (!cancelled) {
+          setSemesters(fallbackSemesters)
+          setOverallCgpa(fallbackCgpa)
+          setClass10Percentage(70.4)
+          setClass12Percentage(60.4)
+        }
       } finally {
-        setIsLoading(false)
+        if (!cancelled) {
+          setIsLoading(false)
+        }
       }
     }
 
     void loadEducation()
+
+    return () => {
+      cancelled = true
+    }
   }, [])
 
-  // Automatically check degree certificate status
+  // Check degree certificate status
   useEffect(() => {
     let cancelled = false
 
@@ -361,7 +398,7 @@ function Education() {
       link.click()
       link.remove()
 
-      URL.revokeObjectURL(url)
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 
       setShowPasswordModal(false)
       setDownloadFile(null)
@@ -405,21 +442,35 @@ function Education() {
     (semester) => semester.sgpa !== null
   ).length
 
+  const revealClass = (delay = 0) =>
+    `transition-all duration-700 ease-out ${
+      isVisible
+        ? "translate-y-0 opacity-100"
+        : "translate-y-8 opacity-0"
+    }`
+
+  const cardClass =
+    "group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-green-200 hover:bg-green-50/40 hover:shadow-lg hover:shadow-green-900/5 active:scale-[0.99] sm:p-7"
+
+  const buttonClass =
+    "flex w-full items-center justify-center gap-2 rounded-lg border border-green-200 bg-green-50 px-4 py-2.5 text-xs font-semibold text-green-700 transition-all duration-300 hover:border-green-600 hover:bg-green-600 hover:text-white active:scale-[0.97] sm:text-sm"
+
   return (
     <section
+      ref={sectionRef}
       id="education"
-      className="border-t border-slate-200 bg-white px-6 py-20"
+      className="overflow-hidden border-t border-slate-200 bg-white px-5 py-16 sm:px-6 sm:py-20"
     >
       <div className="mx-auto max-w-7xl">
 
         {/* Section Heading */}
-        <div className="mb-12">
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-blue-600">
+        <div className={`mb-10 sm:mb-12 ${revealClass()}`}>
+          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-green-600">
             Education
           </p>
 
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            My Education
+          <h2 className="text-4xl font-medium tracking-tight text-black sm:text-5xl md:text-6xl">
+            My <span className="font-semibold text-green-600">Education</span>
           </h2>
 
           <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
@@ -430,28 +481,27 @@ function Education() {
         {error && (
           <div
             role="alert"
-            className="mb-6 rounded-2xl border border-red-400/20 bg-red-400/5 px-5 py-4 text-sm text-red-300"
+            className="mb-6 rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-600"
           >
             {error}
           </div>
         )}
 
-        <div className="space-y-6">
+        <div className="space-y-5 sm:space-y-6">
 
           {/* BCA */}
-          <div className="group rounded-2xl border border-slate-200 bg-slate-100 p-6 transition-all duration-300 hover:border-blue-200 hover:bg-slate-100 sm:p-7">
-
+          <div className={`${cardClass} ${revealClass()}`}>
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0">
-                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-blue-600">
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-green-600">
                   Academic Journey
                 </p>
 
-                <h3 className="text-xl font-medium text-slate-900 sm:text-xl">
+                <h3 className="text-xl font-semibold text-slate-900 sm:text-2xl">
                   Bachelor of Computer Applications (BCA)
                 </h3>
 
-                <p className="mt-2 text-sm text-slate-500 sm:text-base">
+                <p className="mt-2 text-sm text-slate-600 sm:text-base">
                   I. K. Gujral Punjab Technical University (IKGPTU)
                 </p>
 
@@ -460,8 +510,8 @@ function Education() {
                 </p>
               </div>
 
-              <div className="w-fit rounded-full border border-blue-200 bg-blue-50 px-4 py-2">
-                <span className="text-xs font-medium text-blue-700">
+              <div className="w-fit rounded-full border border-green-200 bg-green-50 px-4 py-2">
+                <span className="text-xs font-semibold text-green-700">
                   2024 – 27
                 </span>
               </div>
@@ -476,8 +526,7 @@ function Education() {
               </p>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-
-                {semesterSlots.map((slot) => {
+                {semesterSlots.map((slot, index) => {
                   const semester =
                     semesterMap.get(slot) ||
                     fallbackSemesters.find(
@@ -487,27 +536,38 @@ function Education() {
                   const hasSgpa = semester.sgpa !== null
 
                   const canDownload = Boolean(
-                    semester.available && semester.hasFile
+                    semester.enabled &&
+                      semester.available &&
+                      semester.hasFile
                   )
 
                   return (
                     <div
                       key={slot}
-                      className={`rounded-xl border p-5 transition-all duration-300 ${
+                      style={{
+                        transitionDelay: isVisible
+                          ? `${index * 100}ms`
+                          : "0ms",
+                      }}
+                      className={`rounded-xl border p-5 transition-all duration-700 ease-out hover:-translate-y-1 hover:shadow-md active:scale-[0.98] ${
+                        isVisible
+                          ? "translate-y-0 opacity-100"
+                          : "translate-y-6 opacity-0"
+                      } ${
                         canDownload
-                          ? "border-slate-200 bg-white hover:border-blue-200"
+                          ? "border-green-100 bg-white hover:border-green-300 hover:shadow-green-900/5"
                           : "border-slate-200 bg-white"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <p className="text-sm font-medium text-slate-500">
+                        <p className="text-sm font-medium text-slate-600">
                           {semester.name}
                         </p>
 
                         <span
                           className={`shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-semibold sm:text-xs ${
                             canDownload
-                              ? "border-emerald-400/20 bg-emerald-400/5 text-emerald-300"
+                              ? "border-green-200 bg-green-50 text-green-700"
                               : "border-slate-200 bg-slate-100 text-slate-500"
                           }`}
                         >
@@ -516,8 +576,8 @@ function Education() {
                       </div>
 
                       <p
-                        className={`mt-4 text-xl font-medium ${
-                          hasSgpa ? "text-slate-900" : "text-slate-600"
+                        className={`mt-4 text-xl font-semibold ${
+                          hasSgpa ? "text-green-700" : "text-slate-400"
                         }`}
                       >
                         {hasSgpa
@@ -540,7 +600,7 @@ function Education() {
                               `${semester.name} DMC`
                             )
                           }
-                          className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2.5 text-xs font-semibold text-blue-600 transition hover:bg-blue-600 hover:text-white sm:text-sm"
+                          className={`${buttonClass} mt-5`}
                         >
                           Download DMC
                           <span>↓</span>
@@ -549,7 +609,7 @@ function Education() {
                         <button
                           type="button"
                           disabled
-                          className="mt-5 flex w-full cursor-not-allowed items-center justify-center rounded-lg border border-slate-200 bg-slate-100 px-3 py-2.5 text-xs font-semibold text-slate-600 sm:text-sm"
+                          className="mt-5 flex w-full cursor-not-allowed items-center justify-center rounded-lg border border-slate-200 bg-slate-100 px-3 py-2.5 text-xs font-semibold text-slate-400 sm:text-sm"
                         >
                           DMC Not Available
                         </button>
@@ -561,14 +621,14 @@ function Education() {
             </div>
 
             {/* CGPA */}
-            <div className="mt-6 rounded-xl border border-blue-200 bg-blue-50 px-5 py-4">
+            <div className="mt-6 rounded-xl border border-green-200 bg-green-50/70 px-5 py-4 transition-all duration-300 hover:border-green-300 hover:bg-green-50">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-xs text-slate-500 sm:text-sm">
+                  <p className="text-xs font-medium text-slate-600 sm:text-sm">
                     Current Calculated CGPA
                   </p>
 
-                  <p className="mt-1 text-2xl font-bold text-blue-600">
+                  <p className="mt-1 text-2xl font-bold text-green-700">
                     {overallCgpa !== null
                       ? overallCgpa.toFixed(2)
                       : "—"}
@@ -588,20 +648,21 @@ function Education() {
             )}
           </div>
 
-          {/* DEGREE CERTIFICATE - NEW */}
-          <div className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 p-6 transition-all duration-300 hover:border-blue-200 hover:bg-slate-100 sm:p-7">
-
-            <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-blue-50 blur-3xl" />
+          {/* Degree Certificate */}
+          <div
+            className={`group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-6 transition-all duration-700 hover:-translate-y-1 hover:border-green-200 hover:shadow-lg hover:shadow-green-900/5 sm:p-7 ${revealClass()}`}
+            style={{ transitionDelay: "100ms" }}
+          >
+            <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-green-100/70 blur-3xl transition-transform duration-700 group-hover:scale-150" />
 
             <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-
               <div className="min-w-0 flex-1">
-                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-blue-600">
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-green-600">
                   Academic Achievement
                 </p>
 
                 <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-green-200 bg-green-50 text-green-700 transition-transform duration-300 group-hover:scale-110">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="25"
@@ -612,7 +673,6 @@ function Education() {
                       strokeWidth="1.6"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className="text-blue-600"
                     >
                       <path d="M22 10v6M2 10l10-5 10 5-10 5-10-5Z" />
                       <path d="M6 12v5c3 3 9 3 12 0v-5" />
@@ -620,7 +680,7 @@ function Education() {
                   </div>
 
                   <div>
-                    <h3 className="text-xl font-bold text-slate-900 sm:text-2xl">
+                    <h3 className="text-xl font-semibold text-slate-900 sm:text-2xl">
                       Degree Certificate
                     </h3>
 
@@ -636,15 +696,15 @@ function Education() {
               </div>
 
               <div className="flex flex-col items-start gap-3 sm:items-end">
-                <span className="rounded-full border border-slate-200 px-4 py-2 text-xs font-medium text-slate-600">
+                <span className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-600">
                   2027
                 </span>
 
                 <span
                   className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${
                     degreeAvailable
-                      ? "border-emerald-400/20 bg-emerald-400/5 text-emerald-300"
-                      : "border-amber-400/20 bg-amber-400/5 text-amber-300"
+                      ? "border-green-200 bg-green-50 text-green-700"
+                      : "border-amber-200 bg-amber-50 text-amber-700"
                   }`}
                 >
                   {degreeLoading
@@ -657,9 +717,7 @@ function Education() {
             </div>
 
             <div className="relative mt-6 border-t border-slate-200 pt-5">
-
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-
                 <div>
                   <p className="text-sm font-semibold text-slate-900">
                     Official Degree Document
@@ -683,7 +741,7 @@ function Education() {
                         "BCA Degree Certificate"
                       )
                     }
-                    className="flex w-full items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-5 py-3 text-xs font-semibold text-blue-600 transition hover:bg-blue-600 hover:text-white sm:w-auto sm:text-sm"
+                    className={`${buttonClass} px-5 py-3 sm:w-auto`}
                   >
                     Download Degree Certificate
                     <span>↓</span>
@@ -692,7 +750,7 @@ function Education() {
                   <button
                     type="button"
                     disabled
-                    className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-3 text-xs font-semibold text-slate-500 sm:w-auto sm:text-sm"
+                    className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-3 text-xs font-semibold text-slate-400 sm:w-auto sm:text-sm"
                   >
                     Degree Certificate Pending
                   </button>
@@ -702,19 +760,21 @@ function Education() {
           </div>
 
           {/* Class XII */}
-          <div className="group rounded-2xl border border-slate-200 bg-slate-100 p-6 transition-all duration-300 hover:border-blue-200 hover:bg-slate-100 sm:p-7">
-
+          <div
+            className={`${cardClass} ${revealClass()}`}
+            style={{ transitionDelay: "150ms" }}
+          >
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0">
-                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-blue-600">
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-green-600">
                   Senior Secondary
                 </p>
 
-                <h3 className="text-xl font-bold text-slate-900 sm:text-2xl">
+                <h3 className="text-xl font-semibold text-slate-900 sm:text-2xl">
                   Senior Secondary (Class XII)
                 </h3>
 
-                <p className="mt-2 text-sm text-slate-500 sm:text-base">
+                <p className="mt-2 text-sm text-slate-600 sm:text-base">
                   Central Board of Secondary Education (CBSE)
                 </p>
 
@@ -724,11 +784,11 @@ function Education() {
               </div>
 
               <div className="flex w-full flex-col items-start gap-3 sm:w-auto sm:items-end">
-                <span className="rounded-full border border-slate-200 px-4 py-2 text-xs font-medium text-slate-600">
+                <span className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-600">
                   2023
                 </span>
 
-                <span className="text-sm font-semibold text-blue-600">
+                <span className="text-sm font-semibold text-green-700">
                   Percentage: {class12Percentage !== null
                     ? `${class12Percentage.toFixed(2)}%`
                     : "—"}
@@ -742,7 +802,7 @@ function Education() {
                       "Senior Secondary (Class XII) Marksheet"
                     )
                   }
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-semibold text-blue-600 transition hover:bg-blue-600 hover:text-white sm:w-auto sm:text-sm"
+                  className={buttonClass}
                 >
                   Download Marksheet
                   <span>↓</span>
@@ -756,7 +816,7 @@ function Education() {
                       "Migration Certificate"
                     )
                   }
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-semibold text-blue-600 transition hover:bg-blue-600 hover:text-white sm:w-auto sm:text-sm"
+                  className={buttonClass}
                 >
                   Download Migration Certificate
                   <span>↓</span>
@@ -766,19 +826,21 @@ function Education() {
           </div>
 
           {/* Class X */}
-          <div className="group rounded-2xl border border-slate-200 bg-slate-100 p-6 transition-all duration-300 hover:border-blue-200 hover:bg-slate-100 sm:p-7">
-
+          <div
+            className={`${cardClass} ${revealClass()}`}
+            style={{ transitionDelay: "200ms" }}
+          >
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0">
-                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-blue-600">
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-green-600">
                   Secondary
                 </p>
 
-                <h3 className="text-xl font-bold text-slate-900 sm:text-2xl">
+                <h3 className="text-xl font-semibold text-slate-900 sm:text-2xl">
                   Secondary (Class X)
                 </h3>
 
-                <p className="mt-2 text-sm text-slate-500 sm:text-base">
+                <p className="mt-2 text-sm text-slate-600 sm:text-base">
                   Central Board of Secondary Education (CBSE)
                 </p>
 
@@ -788,11 +850,11 @@ function Education() {
               </div>
 
               <div className="flex w-full flex-col items-start gap-3 sm:w-auto sm:items-end">
-                <span className="rounded-full border border-slate-200 px-4 py-2 text-xs font-medium text-slate-600">
+                <span className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-600">
                   2021
                 </span>
 
-                <span className="text-sm font-semibold text-blue-600">
+                <span className="text-sm font-semibold text-green-700">
                   Percentage: {class10Percentage !== null
                     ? `${class10Percentage.toFixed(2)}%`
                     : "—"}
@@ -806,7 +868,7 @@ function Education() {
                       "Secondary (Class X) Marksheet"
                     )
                   }
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-semibold text-blue-600 transition hover:bg-blue-600 hover:text-white sm:w-auto sm:text-sm"
+                  className={buttonClass}
                 >
                   Download Marksheet
                   <span>↓</span>
@@ -820,7 +882,7 @@ function Education() {
                       "Secondary (Class X) Migration Certificate"
                     )
                   }
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-semibold text-blue-600 transition hover:bg-blue-600 hover:text-white sm:w-auto sm:text-sm"
+                  className={buttonClass}
                 >
                   Download Migration Certificate
                   <span>↓</span>
@@ -832,46 +894,50 @@ function Education() {
 
         {/* Bottom Highlight */}
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          {[
+            {
+              label: "Current CGPA",
+              value:
+                overallCgpa !== null
+                  ? overallCgpa.toFixed(2)
+                  : "—",
+            },
+            {
+              label: "Completed Semesters",
+              value: `${completedSemesters} Semesters`,
+            },
+            {
+              label: "Academic Focus",
+              value: "Computer Applications",
+            },
+          ].map((item, index) => (
+            <div
+              key={item.label}
+              style={{
+                transitionDelay: `${index * 100}ms`,
+              }}
+              className={`rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 transition-all duration-700 hover:-translate-y-1 hover:border-green-200 hover:bg-green-50/60 hover:shadow-md ${
+                isVisible
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-6 opacity-0"
+              }`}
+            >
+              <p className="text-xs uppercase tracking-wider text-slate-500">
+                {item.label}
+              </p>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-100 px-5 py-4">
-            <p className="text-xs uppercase tracking-wider text-slate-500">
-              Current CGPA
-            </p>
-
-            <p className="mt-1 text-sm font-semibold text-slate-900">
-              {overallCgpa !== null
-                ? overallCgpa.toFixed(2)
-                : "—"}
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-slate-200 bg-slate-100 px-5 py-4">
-            <p className="text-xs uppercase tracking-wider text-slate-500">
-              Completed Semesters
-            </p>
-
-            <p className="mt-1 text-sm font-semibold text-slate-900">
-              {completedSemesters} Semesters
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-slate-200 bg-slate-100 px-5 py-4">
-            <p className="text-xs uppercase tracking-wider text-slate-500">
-              Academic Focus
-            </p>
-
-            <p className="mt-1 text-sm font-semibold text-slate-900">
-              Computer Applications
-            </p>
-          </div>
-
+              <p className="mt-1 text-sm font-semibold text-slate-900">
+                {item.value}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
 
       {/* PDF PASSWORD MODAL */}
       {showPasswordModal && downloadFile && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-white px-4 py-6 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 py-6 backdrop-blur-sm animate-[educationFadeIn_0.25s_ease-out]"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               closePasswordModal()
@@ -882,18 +948,17 @@ function Education() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="pdf-modal-title"
-            className="w-full max-w-md rounded-2xl border border-slate-200 bg-slate-100 p-6 shadow-2xl"
+            className="w-full max-w-md animate-[educationModalIn_0.3s_ease-out] rounded-2xl border border-green-100 bg-white p-6 shadow-2xl shadow-green-950/20"
           >
-
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-green-600">
                   Protected Document
                 </p>
 
                 <h2
                   id="pdf-modal-title"
-                  className="mt-2 text-xl font-bold text-slate-900"
+                  className="mt-2 text-xl font-semibold text-slate-900"
                 >
                   Enter PDF password
                 </h2>
@@ -907,7 +972,7 @@ function Education() {
                 type="button"
                 onClick={closePasswordModal}
                 disabled={isDownloading}
-                className="text-xl text-slate-500 transition hover:text-blue-700 disabled:opacity-40"
+                className="text-xl text-slate-400 transition hover:text-green-700 disabled:opacity-40"
                 aria-label="Close"
               >
                 ×
@@ -924,7 +989,8 @@ function Education() {
               onKeyDown={(event) => {
                 if (
                   event.key === "Enter" &&
-                  !isDownloading
+                  !isDownloading &&
+                  downloadPassword.trim()
                 ) {
                   void downloadPdf(
                     downloadFile,
@@ -939,9 +1005,9 @@ function Education() {
               aria-describedby={
                 passwordError ? "pdf-password-error" : undefined
               }
-              className={`mt-6 w-full rounded-xl border bg-white px-4 py-3.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 ${
+              className={`mt-6 w-full rounded-xl border bg-white px-4 py-3.5 text-sm text-slate-900 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100 ${
                 passwordError
-                  ? "border-red-500"
+                  ? "border-red-400"
                   : "border-slate-200"
               }`}
             />
@@ -951,7 +1017,7 @@ function Education() {
                 id="pdf-password-error"
                 role="alert"
                 aria-live="polite"
-                className="mt-3 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"
+                className="mt-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600"
               >
                 <p className="font-semibold">
                   Password verification failed
@@ -968,7 +1034,7 @@ function Education() {
                 type="button"
                 onClick={closePasswordModal}
                 disabled={isDownloading}
-                className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 transition hover:border-blue-300 hover:text-blue-700 disabled:opacity-50"
+                className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 transition hover:border-green-300 hover:bg-green-50 hover:text-green-700 disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -983,7 +1049,7 @@ function Education() {
                     downloadPassword
                   )
                 }
-                className="flex-1 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-600 disabled:opacity-50"
+                className="flex-1 rounded-xl bg-green-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-green-700 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isDownloading ? "Downloading..." : "Download"}
               </button>
@@ -991,6 +1057,40 @@ function Education() {
           </div>
         </div>
       )}
+
+      {/* Animation Styles */}
+      <style>{`
+        @keyframes educationFadeIn {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+
+        @keyframes educationModalIn {
+          from {
+            opacity: 0;
+            transform: translateY(18px) scale(0.97);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          #education *,
+          #education *::before,
+          #education *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+      `}</style>
     </section>
   )
 }

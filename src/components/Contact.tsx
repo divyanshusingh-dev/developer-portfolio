@@ -1,2121 +1,1277 @@
+
 import {
-
   useEffect,
-
   useRef,
-
   useState,
-
   type ChangeEvent,
-
   type FormEvent,
-
 } from "react";
 
 import {
-
   Copy,
-
   Check,
-
   Mail,
-
   Phone,
-
   MapPin,
-
   MessageCircle,
-
   BriefcaseBusiness,
-
   FileText,
-
   Download,
-
   Eye,
-
   RotateCcw,
-
   Send,
-
   X,
-
   ExternalLink,
-
+  ShieldCheck,
+  Globe,
+  Loader2,
+  LockKeyhole,
+  CheckCircle2,
+  AlertCircle,
 } from "lucide-react";
 
 const API_BASE =
-
-  window.location.hostname === "localhost" ||
-
-  window.location.hostname === "127.0.0.1"
-
+  window.location.hostname === "localhost"
     ? "http://localhost:5000"
-
     : "https://developer-portfolio-8.onrender.com";
 
 const EMAIL = "divyanshusingh2006r@gmail.com";
-
 const PHONE = "+919473681245";
-
 const WHATSAPP = "919473681245";
-
-const MESSAGE_MAX_LENGTH = 1000;
+const MAX_MESSAGE_LENGTH = 1000;
 
 type FormData = {
-
   name: string;
-
   email: string;
-
   phone: string;
-
   purpose: string;
-
   customPurpose: string;
-
   message: string;
-
 };
 
 const INITIAL_FORM: FormData = {
-
   name: "",
-
   email: "",
-
   phone: "",
-
   purpose: "",
-
   customPurpose: "",
-
   message: "",
-
 };
 
 const purposeOptions = [
-
-  {
-
-    title: "Job Opportunity",
-
-    description: "Full-time or part-time position",
-
-  },
-
-  {
-
-    title: "Internship",
-
-    description: "Internship or training opportunity",
-
-  },
-
-  {
-
-    title: "Freelance Project",
-
-    description: "Paid freelance work",
-
-  },
-
-  {
-
-    title: "Collaboration",
-
-    description: "Work together on a project",
-
-  },
-
-  {
-
-    title: "Graphic Design Work",
-
-    description: "Posters, banners and creative work",
-
-  },
-
-  {
-
-    title: "Website / Web Development",
-
-    description: "Website or web application",
-
-  },
-
-  {
-
-    title: "Project Inquiry",
-
-    description: "Discuss a project or idea",
-
-  },
-
-  {
-
-    title: "General Inquiry",
-
-    description: "Any general question",
-
-  },
-
-  {
-
-    title: "Others",
-
-    description: "Something else",
-
-  },
-
+  "Job Opportunity",
+  "Internship Opportunity",
+  "Freelance Project",
+  "Website Development",
+  "Graphic Design",
+  "Collaboration",
+  "General Inquiry",
+  "Other",
 ];
 
+type ResumeMode = "download" | "preview";
+
 function Contact() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const previewUrlRef = useRef<string | null>(null);
 
+  const [isVisible, setIsVisible] = useState(false);
   const [formData, setFormData] = useState<FormData>(INITIAL_FORM);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const [status, setStatus] = useState("");
+  const [submitStatus, setSubmitStatus] = useState<
+    "success" | "error" | null
+  >(null);
 
-  const [isSending, setIsSending] = useState(false);
-
-  const [isPurposeOpen, setIsPurposeOpen] = useState(false);
-  const [isResetModalOpen, setIsResetModalOpen] = useState(false);
-
-  const [copiedItem, setCopiedItem] = useState("");
-
-  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [submitMessage, setSubmitMessage] = useState("");
+  const [copied, setCopied] = useState("");
+  const [showResetModal, setShowResetModal] = useState(false);
 
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
-
   const [resumePassword, setResumePassword] = useState("");
-
   const [resumeError, setResumeError] = useState("");
+  const [resumeLoading, setResumeLoading] = useState(false);
+  const [resumeMode, setResumeMode] = useState<ResumeMode>("download");
+  const [isResumeProtected, setIsResumeProtected] = useState(true);
 
-  const [isResumeDownloading, setIsResumeDownloading] = useState(false);
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState("");
 
-  const [resumePreviewUrl, setResumePreviewUrl] = useState("");
+  const gmailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`;
 
-  const [isResumePreviewOpen, setIsResumePreviewOpen] = useState(false);
+  const whatsappLink = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
+    "Hello Divyanshu! I would like to connect with you."
+  )}`;
 
-  const [isResumePreviewLoading, setIsResumePreviewLoading] = useState(false);
-
-  const purposeRef = useRef<HTMLDivElement>(null);
-
-  const requestRef = useRef(false);
-
-  const selectedPurpose =
-
-    formData.purpose === "Others"
-
-      ? formData.customPurpose.trim()
-
-      : formData.purpose;
-
+  // Scroll reveal animation
   useEffect(() => {
-
-    const handleOutsideClick = (event: MouseEvent) => {
-
-      if (
-
-        purposeRef.current &&
-
-        !purposeRef.current.contains(event.target as Node)
-
-      ) {
-
-        setIsPurposeOpen(false);
-
-      }
-
-    };
-
-    const handleEscape = (event: KeyboardEvent) => {
-
-      if (event.key === "Escape") {
-
-        setIsPurposeOpen(false);
-
-        setIsResumeModalOpen(false);
-
-        closeResumePreview();
-
-      }
-
-    };
-
-    document.addEventListener("mousedown", handleOutsideClick);
-
-    document.addEventListener("keydown", handleEscape);
-
-    return () => {
-
-      document.removeEventListener("mousedown", handleOutsideClick);
-
-      document.removeEventListener("keydown", handleEscape);
-
-    };
-
-  }, []);
-
-  useEffect(() => {
-
-    return () => {
-
-      if (resumePreviewUrl) {
-
-        URL.revokeObjectURL(resumePreviewUrl);
-
-      }
-
-    };
-
-  }, [resumePreviewUrl]);
-
-  const closeResumePreview = () => {
-
-    setIsResumePreviewOpen(false);
-
-  };
-
-  const handleChange = (
-
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-
-  ) => {
-
-    const { name, value } = e.target;
-
-    setFormData((previous) => ({
-
-      ...previous,
-
-      [name]: value,
-
-    }));
-
-    setFieldErrors((previous) => ({
-
-      ...previous,
-
-      [name]: "",
-
-    }));
-
-    setStatus("");
-
-  };
-
-  const handlePurposeSelect = (purpose: string) => {
-
-    setFormData((previous) => ({
-
-      ...previous,
-
-      purpose,
-
-      customPurpose: purpose === "Others" ? previous.customPurpose : "",
-
-    }));
-
-    setFieldErrors((previous) => ({
-
-      ...previous,
-
-      purpose: "",
-
-      customPurpose: "",
-
-    }));
-
-    setIsPurposeOpen(false);
-
-    setStatus("");
-
-  };
-
-  // Feature 1 & 2: Copy email and phone
-
-  const copyToClipboard = async (value: string, type: string) => {
-
-    try {
-
-      await navigator.clipboard.writeText(value);
-
-      setCopiedItem(type);
-
-      window.setTimeout(() => {
-
-        setCopiedItem("");
-
-      }, 2000);
-
-    } catch {
-
-      setStatus("Unable to copy. Please copy manually.");
-
-    }
-
-  };
-
-  // Feature 5: Smart validation
-
-  const validateForm = () => {
-
-    const errors: Record<string, string> = {};
-
-    if (!formData.name.trim()) {
-
-      errors.name = "Please enter your name.";
-
-    } else if (formData.name.trim().length < 2) {
-
-      errors.name = "Name must contain at least 2 characters.";
-
-    }
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!formData.email.trim()) {
-
-      errors.email = "Please enter your email.";
-
-    } else if (!emailPattern.test(formData.email.trim())) {
-
-      errors.email = "Please enter a valid email address.";
-
-    }
-
-    if (formData.phone.trim()) {
-
-      const phoneDigits = formData.phone.replace(/\D/g, "");
-
-      if (phoneDigits.length < 10 || phoneDigits.length > 15) {
-
-        errors.phone = "Please enter a valid phone number.";
-
-      }
-
-    }
-
-    if (!formData.purpose) {
-
-      errors.purpose = "Please select a purpose.";
-
-    }
-
-    if (
-
-      formData.purpose === "Others" &&
-
-      !formData.customPurpose.trim()
-
-    ) {
-
-      errors.customPurpose = "Please specify your purpose.";
-
-    }
-
-    if (!formData.message.trim()) {
-
-      errors.message = "Please enter your message.";
-
-    } else if (formData.message.trim().length < 10) {
-
-      errors.message = "Message must contain at least 10 characters.";
-
-    }
-
-    setFieldErrors(errors);
-
-    return Object.keys(errors).length === 0;
-
-  };
-
-  // Feature 6: Reset with confirmation
-
-  const resetForm = () => {
-    const hasData = Object.values(formData).some(
-      (value) => value.trim() !== ""
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.12 }
     );
 
-    if (!hasData) return;
+    observer.observe(section);
 
-    setIsResetModalOpen(true);
-  };
+    return () => observer.disconnect();
+  }, []);
 
-  const confirmResetForm = () => {
-    setFormData(INITIAL_FORM);
-    setFieldErrors({});
-    setStatus("");
-    setIsPurposeOpen(false);
-    setIsResetModalOpen(false);
-  };
-
-  // Feature 7: Duplicate submission protection
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-
-    e.preventDefault();
-
-    if (requestRef.current || isSending) return;
-
-    if (!validateForm()) return;
-
-    requestRef.current = true;
-
-    setIsSending(true);
-
-    setStatus("");
-
-    try {
-
-      const payload = {
-
-        name: formData.name.trim(),
-
-        email: formData.email.trim(),
-
-        phone: formData.phone.trim(),
-
-        purpose: selectedPurpose,
-
-        message: formData.message.trim(),
-
-      };
-
-      const response = await fetch(`${API_BASE}/api/contact`, {
-
-        method: "POST",
-
-        headers: {
-
-          "Content-Type": "application/json",
-
-        },
-
-        body: JSON.stringify(payload),
-
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-
-        throw new Error(data.message || "Something went wrong.");
-
-      }
-
-      setStatus("success");
-
-      setFormData(INITIAL_FORM);
-
-      setFieldErrors({});
-
-    } catch (error) {
-
-      console.error(error);
-
-      setStatus(
-
-        error instanceof Error
-
-          ? error.message
-
-          : "Unable to connect to the server."
-
-      );
-
-    } finally {
-
-      requestRef.current = false;
-
-      setIsSending(false);
-
-    }
-
-  };
-
-  // Resume download / preview helper
-
-  const getResumeBlob = async (password = "") => {
-
-    const response = await fetch(`${API_BASE}/api/protected-pdf`, {
-
-      method: "POST",
-
-      headers: {
-
-        "Content-Type": "application/json",
-
-      },
-
-      body: JSON.stringify({
-
-        fileName: "resume.pdf",
-
-        password,
-
-      }),
-
-    });
-
-    const contentType = response.headers.get("content-type") || "";
-
-    if (!response.ok) {
-
-      let message = "Unable to access resume.";
-
+  // Resume protection status
+  useEffect(() => {
+    const checkResumeStatus = async () => {
       try {
+        const response = await fetch(
+          `${API_BASE}/api/protected-pdf/status/resume.pdf`
+        );
+
+        if (!response.ok) return;
 
         const data = await response.json();
 
-        message = data.message || message;
-
-      } catch {
-
-        // Keep default error.
-
+        setIsResumeProtected(
+          data.requiresPassword ??
+            data.protected ??
+            data.isProtected ??
+            true
+        );
+      } catch (error) {
+        console.error("Resume status check failed:", error);
       }
+    };
 
-      throw new Error(message);
+    checkResumeStatus();
+  }, []);
 
-    }
-
-    if (!contentType.includes("application/pdf")) {
-
-      throw new Error("Invalid PDF response received.");
-
-    }
-
-    return response.blob();
-
-  };
-
-  // Feature 9: Resume preview
-
-  const previewResume = async (password = "") => {
-
-    setIsResumePreviewLoading(true);
-
-    setResumeError("");
-
-    try {
-
-      const blob = await getResumeBlob(password);
-
-      if (resumePreviewUrl) {
-
-        URL.revokeObjectURL(resumePreviewUrl);
-
+  // Clean up PDF preview URL
+  useEffect(() => {
+    return () => {
+      if (previewUrlRef.current) {
+        URL.revokeObjectURL(previewUrlRef.current);
       }
+    };
+  }, []);
 
-      const url = URL.createObjectURL(blob);
+  const handleInputChange = (
+    event: ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) => {
+    const { name, value } = event.target;
 
-      setResumePreviewUrl(url);
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
 
-      setIsResumePreviewOpen(true);
-
-      setIsResumeModalOpen(false);
-
-      setResumePassword("");
-
-    } catch (error) {
-
-      setResumeError(
-
-        error instanceof Error
-
-          ? error.message
-
-          : "Unable to preview resume."
-
-      );
-
-    } finally {
-
-      setIsResumePreviewLoading(false);
-
-    }
-
+    setSubmitStatus(null);
+    setSubmitMessage("");
   };
 
-  const downloadResume = async (password = "") => {
-
-    setIsResumeDownloading(true);
-
-    setResumeError("");
-
+  const copyToClipboard = async (value: string, type: string) => {
     try {
+      await navigator.clipboard.writeText(value);
+      setCopied(type);
 
-      const blob = await getResumeBlob(password);
-
-      const url = URL.createObjectURL(blob);
-
-      const link = document.createElement("a");
-
-      link.href = url;
-
-      link.download = "resume.pdf";
-
-      document.body.appendChild(link);
-
-      link.click();
-
-      link.remove();
-
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-      setResumePassword("");
-
-      setIsResumeModalOpen(false);
-
-      setResumeError("");
-
-    } catch (error) {
-
-      console.error(error);
-
-      setResumeError(
-
-        error instanceof Error
-
-          ? error.message
-
-          : "Unable to download resume."
-
-      );
-
-    } finally {
-
-      setIsResumeDownloading(false);
-
+      window.setTimeout(() => {
+        setCopied("");
+      }, 2000);
+    } catch {
+      setSubmitStatus("error");
+      setSubmitMessage("Unable to copy. Please try again.");
     }
-
   };
 
-  const handleResumeClick = async () => {
+  const validateForm = () => {
+    if (!formData.name.trim()) {
+      return "Please enter your name.";
+    }
 
-    setResumeError("");
+    if (!formData.email.trim()) {
+      return "Please enter your email address.";
+    }
 
-    setResumePassword("");
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(formData.email)) {
+      return "Please enter a valid email address.";
+    }
+
+    if (!formData.purpose) {
+      return "Please select your inquiry purpose.";
+    }
+
+    if (
+      formData.purpose === "Other" &&
+      !formData.customPurpose.trim()
+    ) {
+      return "Please specify your purpose.";
+    }
+
+    if (!formData.message.trim()) {
+      return "Please enter your message.";
+    }
+
+    if (formData.message.length > MAX_MESSAGE_LENGTH) {
+      return `Message cannot exceed ${MAX_MESSAGE_LENGTH} characters.`;
+    }
+
+    return "";
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (isSubmitting) return;
+
+    const validationError = validateForm();
+
+    if (validationError) {
+      setSubmitStatus("error");
+      setSubmitMessage(validationError);
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+    setSubmitMessage("");
 
     try {
+      const payload = {
+        ...formData,
+        purpose:
+          formData.purpose === "Other"
+            ? formData.customPurpose.trim()
+            : formData.purpose,
+      };
 
-      const response = await fetch(
+      const response = await fetch(`${API_BASE}/api/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
 
-        `${API_BASE}/api/protected-pdf/status/resume.pdf`
-
-      );
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-
-        throw new Error("Unable to check resume protection status.");
-
+        throw new Error(
+          data.message || data.error || "Unable to send your message."
+        );
       }
 
-      const data = await response.json();
-
-      if (data.protected) {
-
-        setIsResumeModalOpen(true);
-
-        return;
-
-      }
-
-      await downloadResume("");
-
-    } catch (error) {
-
-      setResumeError(
-
-        error instanceof Error
-
-          ? error.message
-
-          : "Unable to access resume."
-
+      setSubmitStatus("success");
+      setSubmitMessage(
+        data.message || "Your message has been sent successfully!"
       );
 
+      setFormData(INITIAL_FORM);
+    } catch (error) {
+      setSubmitStatus("error");
+      setSubmitMessage(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
     }
-
   };
 
-  const handleResumeSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const confirmReset = () => {
+    setFormData(INITIAL_FORM);
+    setSubmitStatus(null);
+    setSubmitMessage("");
+    setShowResetModal(false);
+  };
 
-    e.preventDefault();
+  const openResumeModal = (mode: ResumeMode) => {
+    setResumeMode(mode);
+    setResumePassword("");
+    setResumeError("");
+    setIsResumeModalOpen(true);
+  };
 
-    if (!resumePassword.trim()) {
+  const closeResumeModal = () => {
+    if (resumeLoading) return;
 
-      setResumeError("Please enter the PDF password.");
+    setIsResumeModalOpen(false);
+    setResumePassword("");
+    setResumeError("");
+  };
 
+  const closeResumePreview = () => {
+    setIsPreviewOpen(false);
+
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current);
+      previewUrlRef.current = null;
+    }
+
+    setPreviewUrl("");
+  };
+
+  const processResume = async (password = "") => {
+    if (resumeLoading) return;
+
+    setResumeLoading(true);
+    setResumeError("");
+
+    try {
+      const response = await fetch(`${API_BASE}/api/protected-pdf`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          fileName: "resume.pdf",
+          password,
+        }),
+      });
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+
+        throw new Error(
+          data.message ||
+            data.error ||
+            (response.status === 401
+              ? "Incorrect password. Please try again."
+              : "Unable to access the resume.")
+        );
+      }
+
+      const blob = await response.blob();
+
+      if (blob.type && !blob.type.toLowerCase().includes("pdf")) {
+        throw new Error("The server did not return a valid PDF file.");
+      }
+
+      if (previewUrlRef.current) {
+        URL.revokeObjectURL(previewUrlRef.current);
+        previewUrlRef.current = null;
+      }
+
+      const objectUrl = URL.createObjectURL(blob);
+
+      if (resumeMode === "preview") {
+        previewUrlRef.current = objectUrl;
+        setPreviewUrl(objectUrl);
+        setIsPreviewOpen(true);
+      } else {
+        const link = document.createElement("a");
+        link.href = objectUrl;
+        link.download = "Divyanshu-Singh-Resume.pdf";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(objectUrl);
+      }
+
+      setIsResumeModalOpen(false);
+      setResumePassword("");
+      setResumeError("");
+    } catch (error) {
+      setResumeError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setResumeLoading(false);
+    }
+  };
+
+  const handleResumeSubmit = async (
+    event: FormEvent<HTMLFormElement>
+  ) => {
+    event.preventDefault();
+
+    if (isResumeProtected && !resumePassword.trim()) {
+      setResumeError("Please enter the resume password.");
       return;
-
     }
 
-    await downloadResume(resumePassword);
-
+    await processResume(resumePassword);
   };
 
-  // Feature 11: Dynamic email subject
-
-  const emailSubject = encodeURIComponent(
-
-    selectedPurpose
-
-      ? `Portfolio Inquiry - ${selectedPurpose}`
-
-      : "Portfolio Inquiry"
-
-  );
-
-  const emailBody = encodeURIComponent(
-
-    `Hello Divyanshu,\n\nI would like to contact you regarding ${
-
-      selectedPurpose || "an inquiry"
-
-    }.\n\n`
-
-  );
-
-  const composeEmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${emailSubject}&body=${emailBody}`;
-
-  const inputClass =
-
-    "w-full rounded-lg border border-slate-200 bg-white px-3.5 py-3 text-xs text-slate-900 outline-none transition placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-cyan-500/10 sm:text-sm";
-
-  const labelClass =
-
-    "mb-1.5 block text-xs font-medium text-slate-600";
-
-  const errorClass = "mt-1.5 text-[11px] text-red-400";
+  const handleResumeAction = (mode: ResumeMode) => {
+    if (isResumeProtected) {
+      openResumeModal(mode);
+    } else {
+      setResumeMode(mode);
+      setResumePassword("");
+      void processResume("");
+    }
+  };
 
   return (
-
     <section
-
+      ref={sectionRef}
       id="contact"
-
-      className="w-full overflow-hidden border-t border-slate-200 bg-transparent px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
-
+      className="relative isolate min-h-screen overflow-hidden bg-white px-5 py-24 selection:bg-green-100 selection:text-green-900 sm:px-6 lg:py-28"
     >
-
-      <div className="mx-auto max-w-6xl">
-
-        {/* Heading */}
-
-        <div className="mb-9 text-center">
-
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-blue-600">
-
-            Get In Touch
-
-          </p>
-
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
-
-            Let's Work Together
-
-          </h2>
-
-          <p className="mx-auto mt-3 max-w-xl text-xs leading-6 text-slate-500 sm:text-sm">
-
-            Have a project, internship opportunity, or collaboration in mind?
-
-            Feel free to reach out. I would be happy to connect with you.
-
-          </p>
-
-        </div>
-
-        <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
-
-          {/* LEFT SIDE */}
-
-          <div className="rounded-2xl border border-slate-200 bg-slate-100 p-5 shadow-xl backdrop-blur-sm sm:p-6">
-
-            <div className="mb-6">
-
-              <h3 className="text-xl font-bold text-slate-900">
-
-                Contact Information
-
-              </h3>
-
-              <p className="mt-1.5 text-xs leading-5 text-slate-500 sm:text-sm">
-
-                You can contact me directly through email, phone, or social
-
-                platforms.
-
-              </p>
-
-            </div>
-
-            <div className="space-y-3.5">
-
-              {/* Email */}
-
-              <div className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 transition hover:border-blue-200">
-
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-
-                  <Mail size={19} />
-
-                </div>
-
-                <div className="min-w-0 flex-1">
-
-                  <p className="text-[10px] font-medium uppercase tracking-wider text-slate-500">
-
-                    Email
-
-                  </p>
-
-                  <a
-
-                    href={`mailto:${EMAIL}`}
-
-                    className="mt-0.5 block break-all text-xs text-slate-700 transition hover:text-blue-600 sm:text-sm"
-
-                  >
-
-                    {EMAIL}
-
-                  </a>
-
-                </div>
-
-                <button
-
-                  type="button"
-
-                  onClick={() => copyToClipboard(EMAIL, "email")}
-
-                  aria-label="Copy email address"
-
-                  className="rounded-lg p-2 text-slate-500 transition hover:bg-blue-50 hover:text-blue-600"
-
-                >
-
-                  {copiedItem === "email" ? (
-
-                    <Check size={16} />
-
-                  ) : (
-
-                    <Copy size={16} />
-
-                  )}
-
-                </button>
-
-              </div>
-
-              {/* Phone */}
-
-              <div className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 transition hover:border-blue-200">
-
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-
-                  <Phone size={19} />
-
-                </div>
-
-                <div className="min-w-0 flex-1">
-
-                  <p className="text-[10px] font-medium uppercase tracking-wider text-slate-500">
-
-                    Phone
-
-                  </p>
-
-                  <a
-
-                    href={`tel:${PHONE}`}
-
-                    className="mt-0.5 block text-xs text-slate-700 transition hover:text-blue-600 sm:text-sm"
-
-                  >
-
-                    +91 94736 81245
-
-                  </a>
-
-                </div>
-
-                <button
-
-                  type="button"
-
-                  onClick={() => copyToClipboard(PHONE, "phone")}
-
-                  aria-label="Copy phone number"
-
-                  className="rounded-lg p-2 text-slate-500 transition hover:bg-blue-50 hover:text-blue-600"
-
-                >
-
-                  {copiedItem === "phone" ? (
-
-                    <Check size={16} />
-
-                  ) : (
-
-                    <Copy size={16} />
-
-                  )}
-
-                </button>
-
-              </div>
-
-              {/* Location */}
-
-              <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
-
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-
-                  <MapPin size={19} />
-
-                </div>
-
-                <div>
-
-                  <p className="text-[10px] font-medium uppercase tracking-wider text-slate-500">
-
-                    Location
-
-                  </p>
-
-                  <p className="mt-0.5 text-xs text-slate-700 sm:text-sm">
-
-                    Jaunpur, Uttar Pradesh, India
-
-                  </p>
-
-                </div>
-
-              </div>
-
-            </div>
-
-            {/* Feature 12: Availability status */}
-
-            <div className="mt-5 flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-3 py-3">
-
-              <span className="relative flex h-2.5 w-2.5">
-
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
-
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-
-              </span>
-
-              <div>
-
-                <p className="text-xs font-semibold text-emerald-400">
-
-                  Open to Opportunities
-
-                </p>
-
-                <p className="mt-0.5 text-[10px] text-slate-500">
-
-                  Available for suitable projects and collaborations
-
-                </p>
-
-              </div>
-
-            </div>
-
-            {/* Social links */}
-
-            <div className="mt-6 border-t border-slate-200 pt-5">
-
-              <p className="mb-3 text-xs font-semibold text-slate-900 sm:text-sm">
-
-                Connect With Me
-
-              </p>
-
-              <div className="flex flex-wrap gap-2.5">
-
-                <a
-
-                  href="https://linkedin.com/in/divyanshusingh077"
-
-                  target="_blank"
-
-                  rel="noopener noreferrer"
-
-                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 transition hover:border-blue-200 hover:text-blue-600"
-
-                >
-
-                  LinkedIn
-
-                </a>
-
-                <a
-
-                  href="https://github.com/divyanshusingh-dev"
-
-                  target="_blank"
-
-                  rel="noopener noreferrer"
-
-                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 transition hover:border-blue-200 hover:text-blue-600"
-
-                >
-
-                  GitHub
-
-                </a>
-
-                {/* Feature 3: WhatsApp */}
-
-                <a
-
-                  href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
-
-                    "Hello Divyanshu, I visited your portfolio and would like to connect with you."
-
-                  )}`}
-
-                  target="_blank"
-
-                  rel="noopener noreferrer"
-
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-3.5 py-2 text-xs font-medium text-emerald-400 transition hover:bg-emerald-500/10"
-
-                >
-
-                  <MessageCircle size={14} />
-
-                  WhatsApp
-
-                </a>
-
-                <button
-
-                  type="button"
-
-                  onClick={handleResumeClick}
-
-                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 transition hover:border-blue-200 hover:text-blue-600"
-
-                >
-
-                  Download Resume
-
-                </button>
-
-                {/* Feature 9: Resume Preview */}
-
-                <button
-
-                  type="button"
-
-                  onClick={() => previewResume("")}
-
-                  disabled={isResumePreviewLoading}
-
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 transition hover:border-blue-200 hover:text-blue-600 disabled:opacity-50"
-
-                >
-
-                  <Eye size={14} />
-
-                  {isResumePreviewLoading ? "Loading..." : "Preview Resume"}
-
-                </button>
-
-              </div>
-
-              {resumeError && !isResumeModalOpen && (
-
-                <p className="mt-2 text-[11px] text-red-400">
-
-                  {resumeError}
-
-                </p>
-
-              )}
-
-              {copiedItem && (
-
-                <p className="mt-2 text-[11px] text-emerald-400">
-
-                  {copiedItem === "email"
-
-                    ? "Email address copied!"
-
-                    : "Phone number copied!"}
-
-                </p>
-
-              )}
-
-            </div>
-
+      {/* Background Effects */}
+      <div className="pointer-events-none absolute -left-48 top-20 -z-10 h-96 w-96 rounded-full bg-green-50 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-48 bottom-0 -z-10 h-96 w-96 rounded-full bg-green-500/[0.06] blur-[130px]" />
+
+      <div className="mx-auto max-w-7xl">
+        {/* Page Header */}
+        <div
+          className={`mb-14 max-w-3xl transition-all duration-700 ${
+            isVisible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-8 opacity-0"
+          }`}
+        >
+          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-green-200 bg-green-50 px-4 py-2">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-600 opacity-50" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-green-600" />
+            </span>
+
+            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-green-700">
+              Let's Connect
+            </span>
           </div>
 
-          {/* RIGHT SIDE - CONTACT FORM */}
+          <h1 className="font-sans text-4xl font-semibold leading-[1.08] tracking-[-0.055em] text-slate-900 sm:text-5xl md:text-6xl">
+            Get in <span className="text-green-600">Touch.</span>
+          </h1>
 
-          <div className="relative overflow-visible rounded-2xl border border-slate-200 bg-slate-100 p-5 shadow-xl backdrop-blur-sm sm:p-6">
+          <p className="mt-6 max-w-2xl text-sm leading-8 text-slate-500 sm:text-base">
+            Have a project in mind, a professional opportunity, or simply
+            want to connect? Feel free to reach out. Let's create something
+            meaningful together.
+          </p>
 
-            <div className="pointer-events-none absolute -right-16 -top-16 h-32 w-32 rounded-full bg-blue-50 blur-3xl" />
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-4 py-2 text-xs font-semibold text-green-700">
+              <BriefcaseBusiness size={15} />
+              Professional Collaboration
+            </span>
 
-            <div className="relative">
+            <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-4 py-2 text-xs font-semibold text-green-700">
+              <CheckCircle2 size={15} />
+              Open to Opportunities
+            </span>
+          </div>
+        </div>
 
-              <div className="flex items-start justify-between gap-3">
+        {/* Main Content Layout */}
+        <div className="grid items-start gap-8 lg:grid-cols-[280px_1fr]">
+          {/* Sidebar */}
+          <aside
+            className={`transition-all duration-700 delay-150 ${
+              isVisible
+                ? "translate-y-0 opacity-100"
+                : "translate-y-8 opacity-0"
+            }`}
+          >
+            <div className="space-y-5 lg:sticky lg:top-28">
+              {/* Quick Navigation */}
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                <div className="mb-5 flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-green-200 bg-green-50 text-green-600">
+                    <MessageCircle size={20} />
+                  </div>
 
-                <div>
-
-                  <h3 className="text-xl font-bold text-slate-900">
-
-                    Send Me a Message
-
-                  </h3>
-
-                  <p className="mt-1.5 text-xs leading-5 text-slate-500 sm:text-sm">
-
-                    Fill out the form below and I will get back to you as soon
-
-                    as possible.
-
-                  </p>
-
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-800">
+                      Quick Navigation
+                    </h3>
+                    <p className="text-[10px] text-slate-500">
+                      Explore contact options
+                    </p>
+                  </div>
                 </div>
 
-                {/* Feature 6: Reset */}
+                <div className="mb-5 h-px bg-slate-200" />
 
-                <button
+                <nav className="space-y-1">
+                  {[
+                    ["01", "Contact Information", "#contact-information"],
+                    ["02", "Social Profiles", "#social-links"],
+                    ["03", "Resume & Profile", "#resume"],
+                    ["04", "Send a Message", "#contact-form"],
+                  ].map(([number, label, href]) => (
+                    <a
+                      key={number}
+                      href={href}
+                      className="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition-all duration-300 hover:bg-green-50"
+                    >
+                      <span className="text-[10px] font-bold text-green-600">
+                        {number}
+                      </span>
+                      <span className="text-xs font-medium text-slate-600 transition-colors group-hover:text-green-700">
+                        {label}
+                      </span>
+                    </a>
+                  ))}
+                </nav>
 
-                  type="button"
-
-                  onClick={resetForm}
-
-                  disabled={isSending}
-
-                  title="Reset form"
-
-                  className="shrink-0 rounded-lg border border-slate-200 p-2 text-slate-500 transition hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-400 disabled:opacity-40"
-
-                >
-
-                  <RotateCcw size={15} />
-
-                </button>
-
+                <div className="mt-6 rounded-xl border border-green-200 bg-green-50 p-4">
+                  <p className="text-xs font-semibold text-green-800">
+                    Available for Opportunities
+                  </p>
+                  <p className="mt-2 text-[11px] leading-6 text-green-700/80">
+                    Open to professional connections, collaborations,
+                    projects, and new opportunities.
+                  </p>
+                </div>
               </div>
 
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+              {/* Email Card */}
+              <article
+                id="contact-information"
+                className="group relative scroll-mt-28 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.03)] transition-all duration-700 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_15px_40px_rgba(34,197,94,0.07)] sm:p-6"
+              >
+                <div className="absolute left-0 top-0 h-full w-[2px] origin-top scale-y-0 bg-green-500 transition-transform duration-500 group-hover:scale-y-100" />
 
-                {/* Name + Email */}
-
-                <div className="grid gap-4 sm:grid-cols-2">
-
-                  <div>
-
-                    <label htmlFor="name" className={labelClass}>
-
-                      Your Name
-
-                    </label>
-
-                    <input
-
-                      id="name"
-
-                      name="name"
-
-                      type="text"
-
-                      value={formData.name}
-
-                      onChange={handleChange}
-
-                      placeholder="Enter your name"
-
-                      autoComplete="name"
-
-                      className={inputClass}
-
-                      required
-
-                    />
-
-                    {fieldErrors.name && (
-
-                      <p className={errorClass}>{fieldErrors.name}</p>
-
-                    )}
-
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-green-200 bg-green-50 text-green-700 transition-all duration-300 group-hover:border-green-400 group-hover:bg-green-600 group-hover:text-white">
+                    <Mail size={19} />
                   </div>
 
                   <div>
-
-                    <label htmlFor="email" className={labelClass}>
-
-                      Your Email
-
-                    </label>
-
-                    <input
-
-                      id="email"
-
-                      name="email"
-
-                      type="email"
-
-                      value={formData.email}
-
-                      onChange={handleChange}
-
-                      placeholder="you@example.com"
-
-                      autoComplete="email"
-
-                      className={inputClass}
-
-                      required
-
-                    />
-
-                    {fieldErrors.email && (
-
-                      <p className={errorClass}>{fieldErrors.email}</p>
-
-                    )}
-
+                    <h3 className="text-sm font-semibold text-slate-900">
+                      Email Address
+                    </h3>
+                    <p className="mt-1 break-all text-xs text-slate-500">
+                      {EMAIL}
+                    </p>
                   </div>
-
                 </div>
 
-                {/* Phone + Purpose */}
+                <button
+                  type="button"
+                  onClick={() => copyToClipboard(EMAIL, "email")}
+                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-semibold text-slate-600 transition-all duration-300 hover:border-green-200 hover:bg-green-50 hover:text-green-700"
+                >
+                  {copied === "email" ? <Check size={15} /> : <Copy size={15} />}
+                  {copied === "email" ? "Copied" : "Copy Email"}
+                </button>
+              </article>
 
-                <div className="grid gap-4 sm:grid-cols-2">
+              {/* Phone Card */}
+              <article className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.03)] transition-all duration-700 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_15px_40px_rgba(34,197,94,0.07)] sm:p-6">
+                <div className="absolute left-0 top-0 h-full w-[2px] origin-top scale-y-0 bg-green-500 transition-transform duration-500 group-hover:scale-y-100" />
 
-                  <div>
-
-                    <label htmlFor="phone" className={labelClass}>
-
-                      Phone Number
-
-                      <span className="ml-1 text-[10px] text-slate-500">
-
-                        (Optional)
-
-                      </span>
-
-                    </label>
-
-                    <input
-
-                      id="phone"
-
-                      name="phone"
-
-                      type="tel"
-
-                      value={formData.phone}
-
-                      onChange={handleChange}
-
-                      placeholder="+91 XXXXX XXXXX"
-
-                      autoComplete="tel"
-
-                      className={inputClass}
-
-                    />
-
-                    {fieldErrors.phone && (
-
-                      <p className={errorClass}>{fieldErrors.phone}</p>
-
-                    )}
-
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-green-200 bg-green-50 text-green-700 transition-all duration-300 group-hover:border-green-400 group-hover:bg-green-600 group-hover:text-white">
+                    <Phone size={19} />
                   </div>
 
-                  {/* Purpose dropdown */}
+                  <div>
+                    <h3 className="text-sm font-semibold text-slate-900">
+                      Phone Number
+                    </h3>
+                    <p className="mt-1 text-xs text-slate-500">{PHONE}</p>
+                  </div>
+                </div>
 
-                  <div ref={purposeRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => copyToClipboard(PHONE, "phone")}
+                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-semibold text-slate-600 transition-all duration-300 hover:border-green-200 hover:bg-green-50 hover:text-green-700"
+                >
+                  {copied === "phone" ? <Check size={15} /> : <Copy size={15} />}
+                  {copied === "phone" ? "Copied" : "Copy Number"}
+                </button>
+              </article>
 
-                    <label className={labelClass}>
+              {/* Location Card */}
+              <article className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.03)] transition-all duration-700 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_15px_40px_rgba(34,197,94,0.07)] sm:p-6">
+                <div className="absolute left-0 top-0 h-full w-[2px] origin-top scale-y-0 bg-green-500 transition-transform duration-500 group-hover:scale-y-100" />
 
-                      Purpose
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-green-200 bg-green-50 text-green-700 transition-all duration-300 group-hover:border-green-400 group-hover:bg-green-600 group-hover:text-white">
+                    <MapPin size={19} />
+                  </div>
 
-                    </label>
+                  <div>
+                    <h3 className="text-sm font-semibold text-slate-900">
+                      Location
+                    </h3>
+                    <p className="mt-1 text-xs leading-5 text-slate-500">
+                      Jaunpur, Uttar Pradesh, India
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </aside>
 
-                    <button
+          {/* Main Content */}
+          <div className="space-y-4">
+            {/* Social Profiles */}
+            <article
+              id="social-links"
+              style={{ transitionDelay: "100ms" }}
+              className={`group relative scroll-mt-28 overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_8px_30px_rgba(15,23,42,0.03)] transition-all duration-700 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_15px_40px_rgba(34,197,94,0.07)] sm:p-8 ${
+                isVisible
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-6 opacity-0"
+              }`}
+            >
+              <div className="absolute left-0 top-0 h-full w-[2px] origin-top scale-y-0 bg-green-500 transition-transform duration-500 group-hover:scale-y-100" />
 
-                      type="button"
+              <div className="flex items-start gap-4 sm:gap-5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-green-200 bg-green-50 text-[11px] font-bold text-green-700 transition-all duration-300 group-hover:border-green-400 group-hover:bg-green-600 group-hover:text-white">
+                  01
+                </div>
 
-                      onClick={() => setIsPurposeOpen((prev) => !prev)}
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-base font-semibold tracking-tight text-slate-900 transition-colors duration-300 group-hover:text-green-700 sm:text-lg">
+                    Connect With Me
+                  </h2>
 
-                      aria-expanded={isPurposeOpen}
+                  <p className="mt-2 text-xs leading-7 text-slate-500 sm:text-sm">
+                    Follow my professional journey, explore my projects,
+                    and connect with me through these platforms.
+                  </p>
 
-                      className={`flex w-full items-center justify-between rounded-lg border px-3.5 py-3 text-left transition ${
-
-                        isPurposeOpen
-
-                          ? "border-blue-500 bg-white"
-
-                          : "border-slate-200 bg-white hover:border-slate-200"
-
-                      }`}
-
+                  <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                    <a
+                      href="https://linkedin.com/in/divyanshusingh077"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-700 transition-all duration-300 hover:-translate-y-1 hover:border-green-300 hover:bg-green-50 hover:text-green-700"
                     >
-
-                      <div className="flex min-w-0 items-center gap-2.5">
-
-                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-blue-50 text-blue-600">
-
-                          <BriefcaseBusiness size={14} />
-
-                        </div>
-
-                        <span className="truncate text-xs text-slate-600">
-
-                          {formData.purpose || "Select a purpose"}
-
-                        </span>
-
-                      </div>
-
-                      <span className="ml-2 text-slate-500">
-
-                        {isPurposeOpen ? "⌃" : "⌄"}
-
+                      <span className="flex h-[17px] w-[17px] items-center justify-center rounded-[3px] bg-current text-[11px] font-black leading-none text-white">
+                        <span className="text-green-700 group-hover:text-green-600">in</span>
                       </span>
+                      LinkedIn
+                      <ExternalLink size={12} />
+                    </a>
 
+                    <a
+                      href="https://github.com/divyanshusingh-dev"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-700 transition-all duration-300 hover:-translate-y-1 hover:border-green-300 hover:bg-green-50 hover:text-green-700"
+                    >
+                      <span className="flex h-[18px] w-[18px] items-center justify-center rounded-full border-2 border-current text-[8px] font-black">
+                        GH
+                      </span>
+                      GitHub
+                      <ExternalLink size={12} />
+                    </a>
+
+                    <a
+                      href="https://x.com/divyanshuxsingh"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-700 transition-all duration-300 hover:-translate-y-1 hover:border-green-300 hover:bg-green-50 hover:text-green-700"
+                    >
+                      <Globe size={17} />
+                      Follow on X
+                      <ExternalLink size={12} />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            {/* Resume Card */}
+            <article
+              id="resume"
+              style={{ transitionDelay: "170ms" }}
+              className={`group relative scroll-mt-28 overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_8px_30px_rgba(15,23,42,0.03)] transition-all duration-700 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_15px_40px_rgba(34,197,94,0.07)] sm:p-8 ${
+                isVisible
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-6 opacity-0"
+              }`}
+            >
+              <div className="absolute left-0 top-0 h-full w-[2px] origin-top scale-y-0 bg-green-500 transition-transform duration-500 group-hover:scale-y-100" />
+
+              <div className="flex items-start gap-4 sm:gap-5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-green-200 bg-green-50 text-[11px] font-bold text-green-700 transition-all duration-300 group-hover:border-green-400 group-hover:bg-green-600 group-hover:text-white">
+                  02
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h2 className="text-base font-semibold tracking-tight text-slate-900 transition-colors duration-300 group-hover:text-green-700 sm:text-lg">
+                      My Resume
+                    </h2>
+
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-1 text-[10px] font-semibold text-green-700">
+                      <ShieldCheck size={12} />
+                      Protected Document
+                    </span>
+                  </div>
+
+                  <p className="mt-3 text-xs leading-7 text-slate-500 sm:text-sm">
+                    Explore my professional background, technical skills,
+                    projects, experience, and qualifications through my
+                    latest resume.
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={() => handleResumeAction("preview")}
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-green-200 bg-green-50 px-5 py-3 text-xs font-semibold text-green-700 transition-all duration-300 hover:-translate-y-1 hover:border-green-400 hover:bg-green-100"
+                    >
+                      <Eye size={16} />
+                      Preview Resume
                     </button>
 
-                    {isPurposeOpen && (
-
-                      <div className="absolute left-0 right-0 top-full z-[100] mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-2xl">
-
-                        <div className="border-b border-slate-200 px-2.5 pb-2 pt-1.5">
-
-                          <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-
-                            Choose Purpose
-
-                          </p>
-
-                        </div>
-
-                        <div className="mt-1 max-h-64 overflow-y-auto">
-
-                          {purposeOptions.map((option) => {
-
-                            const isSelected =
-
-                              formData.purpose === option.title;
-
-                            return (
-
-                              <button
-
-                                key={option.title}
-
-                                type="button"
-
-                                onClick={() =>
-
-                                  handlePurposeSelect(option.title)
-
-                                }
-
-                                className={`w-full rounded-lg px-2.5 py-2 text-left transition ${
-
-                                  isSelected
-
-                                    ? "bg-blue-50"
-
-                                    : "hover:bg-slate-50"
-
-                                }`}
-
-                              >
-
-                                <p
-
-                                  className={`text-xs font-medium ${
-
-                                    isSelected
-
-                                      ? "text-blue-600"
-
-                                      : "text-slate-700"
-
-                                  }`}
-
-                                >
-
-                                  {option.title}
-
-                                </p>
-
-                                <p className="mt-0.5 text-[10px] text-slate-500">
-
-                                  {option.description}
-
-                                </p>
-
-                              </button>
-
-                            );
-
-                          })}
-
-                        </div>
-
-                      </div>
-
-                    )}
-
-                    {fieldErrors.purpose && (
-
-                      <p className={errorClass}>
-
-                        {fieldErrors.purpose}
-
-                      </p>
-
-                    )}
-
-                  </div>
-
-                </div>
-
-                {/* Feature 10: Custom purpose */}
-
-                {formData.purpose === "Others" && (
-
-                  <div className="animate-in fade-in slide-in-from-top-2 duration-300">
-
-                    <label htmlFor="customPurpose" className={labelClass}>
-
-                      Specify Your Purpose
-
-                    </label>
-
-                    <input
-
-                      id="customPurpose"
-
-                      name="customPurpose"
-
-                      type="text"
-
-                      value={formData.customPurpose}
-
-                      onChange={handleChange}
-
-                      placeholder="Enter your purpose"
-
-                      className={inputClass}
-
-                      required
-
-                    />
-
-                    {fieldErrors.customPurpose && (
-
-                      <p className={errorClass}>
-
-                        {fieldErrors.customPurpose}
-
-                      </p>
-
-                    )}
-
-                  </div>
-
-                )}
-
-                {/* Message + Feature 4 */}
-
-                <div>
-
-                  <div className="mb-1.5 flex items-center justify-between">
-
-                    <label htmlFor="message" className={labelClass}>
-
-                      Message
-
-                    </label>
-
-                    <span
-
-                      className={`text-[10px] ${
-
-                        formData.message.length >= MESSAGE_MAX_LENGTH
-
-                          ? "text-red-400"
-
-                          : "text-slate-500"
-
-                      }`}
-
+                    <button
+                      type="button"
+                      onClick={() => handleResumeAction("download")}
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-green-600 px-5 py-3 text-xs font-semibold text-white shadow-lg shadow-green-600/15 transition-all duration-300 hover:-translate-y-1 hover:bg-green-700 hover:shadow-green-600/25"
                     >
-
-                      {formData.message.length}/{MESSAGE_MAX_LENGTH}
-
-                    </span>
-
+                      <Download size={16} />
+                      Download Resume
+                    </button>
                   </div>
+                </div>
+              </div>
+            </article>
 
-                  <textarea
+            {/* Contact Form */}
+            <article
+              id="contact-form"
+              style={{ transitionDelay: "240ms" }}
+              className={`group relative scroll-mt-28 overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_8px_30px_rgba(15,23,42,0.03)] transition-all duration-700 hover:border-green-200 hover:shadow-[0_15px_40px_rgba(34,197,94,0.07)] sm:p-8 ${
+                isVisible
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-6 opacity-0"
+              }`}
+            >
+              <div className="absolute left-0 top-0 h-full w-[2px] origin-top scale-y-0 bg-green-500 transition-transform duration-500 group-hover:scale-y-100" />
 
-                    id="message"
-
-                    name="message"
-
-                    rows={5}
-
-                    maxLength={MESSAGE_MAX_LENGTH}
-
-                    value={formData.message}
-
-                    onChange={handleChange}
-
-                    placeholder="Write your message here..."
-
-                    className={`${inputClass} resize-none`}
-
-                    required
-
-                  />
-
-                  {fieldErrors.message && (
-
-                    <p className={errorClass}>
-
-                      {fieldErrors.message}
-
-                    </p>
-
-                  )}
-
-                  <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-slate-200">
-
-                    <div
-
-                      className={`h-full rounded-full transition-all duration-300 ${
-
-                        formData.message.length >= MESSAGE_MAX_LENGTH
-
-                          ? "bg-red-400"
-
-                          : "bg-blue-600"
-
-                      }`}
-
-                      style={{
-
-                        width: `${
-
-                          (formData.message.length / MESSAGE_MAX_LENGTH) *
-
-                          100
-
-                        }%`,
-
-                      }}
-
-                    />
-
-                  </div>
-
+              <div className="flex items-start gap-4 sm:gap-5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-green-200 bg-green-50 text-[11px] font-bold text-green-700 transition-all duration-300 group-hover:border-green-400 group-hover:bg-green-600 group-hover:text-white">
+                  03
                 </div>
 
-                {/* Feature 8: Success animation */}
-
-                {status === "success" && (
-
-                  <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4">
-
+                <div className="min-w-0 flex-1">
+                  <div className="mb-7">
                     <div className="flex items-center gap-3">
+                      <BriefcaseBusiness size={20} className="text-green-600" />
+                      <h2 className="text-base font-semibold tracking-tight text-slate-900 transition-colors duration-300 group-hover:text-green-700 sm:text-lg">
+                        Send Me a Message
+                      </h2>
+                    </div>
 
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
+                    <p className="mt-3 text-xs leading-7 text-slate-500 sm:text-sm">
+                      Share your inquiry, project details, or professional
+                      opportunity. I'll get back to you as soon as possible.
+                    </p>
+                  </div>
 
-                        <Check size={19} />
+                  <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="contact-name"
+                          className="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+                        >
+                          Full Name <span className="text-green-600">*</span>
+                        </label>
 
+                        <input
+                          id="contact-name"
+                          type="text"
+                          name="name"
+                          value={formData.name}
+                          onChange={handleInputChange}
+                          placeholder="Enter your name"
+                          maxLength={100}
+                          required
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-800 outline-none transition-all duration-300 placeholder:text-slate-400 focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100"
+                        />
                       </div>
 
                       <div>
+                        <label
+                          htmlFor="contact-email"
+                          className="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+                        >
+                          Email Address <span className="text-green-600">*</span>
+                        </label>
 
-                        <p className="text-sm font-semibold text-emerald-400">
-
-                          Message sent successfully!
-
-                        </p>
-
-                        <p className="mt-0.5 text-[11px] text-slate-500">
-
-                          Thank you for reaching out. I'll get back to you.
-
-                        </p>
-
+                        <input
+                          id="contact-email"
+                          type="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleInputChange}
+                          placeholder="your@email.com"
+                          maxLength={150}
+                          required
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-800 outline-none transition-all duration-300 placeholder:text-slate-400 focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100"
+                        />
                       </div>
-
                     </div>
 
-                  </div>
+                    <div>
+                      <label
+                        htmlFor="contact-phone"
+                        className="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+                      >
+                        Phone Number
+                        <span className="ml-2 text-xs font-normal text-slate-400">
+                          (Optional)
+                        </span>
+                      </label>
 
-                )}
+                      <input
+                        id="contact-phone"
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleInputChange}
+                        placeholder="Enter your phone number"
+                        maxLength={20}
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-800 outline-none transition-all duration-300 placeholder:text-slate-400 focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100"
+                      />
+                    </div>
 
-                {status && status !== "success" && (
+                    <div>
+                      <label
+                        htmlFor="contact-purpose"
+                        className="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+                      >
+                        Inquiry Purpose <span className="text-green-600">*</span>
+                      </label>
 
-                  <div className="rounded-lg border border-red-500/20 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-400">
+                      <select
+                        id="contact-purpose"
+                        name="purpose"
+                        value={formData.purpose}
+                        onChange={handleInputChange}
+                        required
+                        className="w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-800 outline-none transition-all duration-300 focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100"
+                      >
+                        <option value="">Select your purpose</option>
+                        {purposeOptions.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
 
-                    {status}
+                    {formData.purpose === "Other" && (
+                      <div className="animate-in fade-in slide-in-from-top-2 duration-300">
+                        <label
+                          htmlFor="custom-purpose"
+                          className="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+                        >
+                          Specify Your Purpose{" "}
+                          <span className="text-green-600">*</span>
+                        </label>
 
-                  </div>
+                        <input
+                          id="custom-purpose"
+                          type="text"
+                          name="customPurpose"
+                          value={formData.customPurpose}
+                          onChange={handleInputChange}
+                          placeholder="Enter your purpose"
+                          maxLength={100}
+                          required
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-800 outline-none transition-all duration-300 placeholder:text-slate-400 focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100"
+                        />
+                      </div>
+                    )}
 
-                )}
+                    <div>
+                      <div className="mb-2 flex items-center justify-between">
+                        <label
+                          htmlFor="contact-message"
+                          className="block text-xs font-semibold text-slate-700 sm:text-sm"
+                        >
+                          Your Message <span className="text-green-600">*</span>
+                        </label>
 
-                {/* Submit */}
+                        <span
+                          className={`text-xs font-medium ${
+                            formData.message.length >= MAX_MESSAGE_LENGTH
+                              ? "text-red-500"
+                              : "text-slate-400"
+                          }`}
+                        >
+                          {formData.message.length}/{MAX_MESSAGE_LENGTH}
+                        </span>
+                      </div>
 
-                <button
+                      <textarea
+                        id="contact-message"
+                        name="message"
+                        value={formData.message}
+                        onChange={handleInputChange}
+                        placeholder="Tell me about your project, opportunity, or inquiry..."
+                        rows={6}
+                        maxLength={MAX_MESSAGE_LENGTH}
+                        required
+                        className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm leading-6 text-slate-800 outline-none transition-all duration-300 placeholder:text-slate-400 focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100"
+                      />
+                    </div>
 
-                  type="submit"
+                    {submitStatus && (
+                      <div
+                        role="status"
+                        className={`flex items-start gap-3 rounded-xl border p-4 text-sm ${
+                          submitStatus === "success"
+                            ? "border-green-200 bg-green-50 text-green-800"
+                            : "border-red-200 bg-red-50 text-red-700"
+                        }`}
+                      >
+                        {submitStatus === "success" ? (
+                          <CheckCircle2 size={19} className="mt-0.5 shrink-0" />
+                        ) : (
+                          <AlertCircle size={19} className="mt-0.5 shrink-0" />
+                        )}
+                        <p>{submitMessage}</p>
+                      </div>
+                    )}
 
-                  disabled={isSending}
+                    <div className="grid gap-3 pt-2 sm:grid-cols-[1fr_auto]">
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="group flex items-center justify-center gap-3 rounded-full bg-green-600 px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-green-600/15 transition-all duration-300 hover:-translate-y-1 hover:bg-green-700 hover:shadow-green-600/25 disabled:cursor-not-allowed disabled:opacity-60"
+                      >
+                        {isSubmitting ? (
+                          <>
+                            <Loader2 size={19} className="animate-spin" />
+                            Sending Message...
+                          </>
+                        ) : (
+                          <>
+                            <Send
+                              size={18}
+                              className="transition-transform duration-300 group-hover:translate-x-1"
+                            />
+                            Send Message
+                          </>
+                        )}
+                      </button>
 
-                  className="group flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-xs font-bold text-white transition-all duration-300 hover:bg-blue-600 hover:shadow-lg hover:shadow-cyan-500/20 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+                      <button
+                        type="button"
+                        onClick={() => setShowResetModal(true)}
+                        disabled={isSubmitting}
+                        className="flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-4 text-sm font-semibold text-slate-600 transition-all duration-300 hover:-translate-y-1 hover:border-green-200 hover:bg-green-50 hover:text-green-700 disabled:opacity-50"
+                      >
+                        <RotateCcw size={17} />
+                        Reset
+                      </button>
+                    </div>
 
-                >
-
-                  {isSending ? (
-
-                    <>
-
-                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-slate-200" />
-
-                      Sending Message...
-
-                    </>
-
-                  ) : (
-
-                    <>
-
-                      <Send size={15} />
-
-                      Send Message
-
-                    </>
-
-                  )}
-
-                </button>
-
-              </form>
-
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* Bottom Email CTA */}
-
-        <div className="mt-20 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-xl backdrop-blur-sm">
-
-          <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-
-            <div className="flex items-start gap-3">
-
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-600">
-
-                <Mail size={19} />
-
+                    <p className="text-center text-xs leading-5 text-slate-400">
+                      Your information will only be used to respond to your
+                      inquiry.
+                    </p>
+                  </form>
+                </div>
               </div>
+            </article>
 
-              <div>
-
-                <p className="text-xs font-semibold text-slate-900 sm:text-sm">
-
-                  Prefer direct email?
-
-                </p>
-
-                <p className="mt-0.5 break-all text-xs text-slate-500 sm:text-sm">
-
-                  {EMAIL}
-
-                </p>
-
-              </div>
-
-            </div>
-
-            <a
-
-              href={composeEmailUrl}
-
-              target="_blank"
-
-              rel="noopener noreferrer"
-
-              className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-semibold text-blue-600 transition-all duration-300 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 hover:shadow-lg hover:shadow-cyan-500/10 sm:text-sm"
-
-              aria-label="Compose an email to Divyanshu Singh"
-
+            {/* Direct Communication CTA */}
+            <div
+              style={{ transitionDelay: "350ms" }}
+              className={`relative mt-8 overflow-hidden rounded-3xl border border-green-200 bg-green-50 p-7 transition-all duration-700 sm:p-9 ${
+                isVisible
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-6 opacity-0"
+              }`}
             >
+              <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-green-200/40 blur-[70px]" />
 
-              <span>Compose Email</span>
+              <div className="relative z-10">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-green-200 bg-white text-green-600">
+                  <Mail size={24} />
+                </div>
 
-              <ExternalLink size={14} />
+                <h3 className="mt-5 text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
+                  Prefer Direct Communication?
+                </h3>
 
-            </a>
+                <p className="mt-3 max-w-xl text-xs leading-7 text-slate-600 sm:text-sm">
+                  You can also reach out directly through email or WhatsApp.
+                  I'm happy to discuss your ideas, projects, and
+                  professional opportunities.
+                </p>
 
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a
+                    href={gmailLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-green-600 px-6 py-3 text-xs font-semibold text-white shadow-lg shadow-green-600/15 transition-all duration-300 hover:-translate-y-1 hover:bg-green-700 hover:shadow-green-600/25"
+                  >
+                    <Mail size={16} />
+                    Email Me
+                    <ExternalLink size={13} />
+                  </a>
+
+                  <a
+                    href={whatsappLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-white px-6 py-3 text-xs font-semibold text-green-700 transition-all duration-300 hover:-translate-y-1 hover:border-green-400 hover:bg-green-100"
+                  >
+                    <MessageCircle size={16} />
+                    WhatsApp
+                    <ExternalLink size={13} />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Footer Note */}
+            <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 sm:flex-row">
+              <p className="text-[11px] text-slate-400">
+                © 2026 All rights reserved.
+              </p>
+
+              <div className="flex items-center gap-5">
+                <a
+                  href="/privacy-policy"
+                  className="text-[11px] font-medium text-slate-500 transition-colors hover:text-green-600"
+                >
+                  Privacy Policy
+                </a>
+
+                <a
+                  href="/terms-of-use"
+                  className="text-[11px] font-medium text-slate-500 transition-colors hover:text-green-600"
+                >
+                  Terms of Use
+                </a>
+
+                <a
+                  href="/copyright"
+                  className="text-[11px] font-medium text-slate-500 transition-colors hover:text-green-600"
+                >
+                  Copyright
+                </a>
+              </div>
+            </div>
           </div>
-
         </div>
-
       </div>
 
-      {/* Custom Reset Confirmation Modal */}
-      {isResetModalOpen && (
+      {/* Reset Confirmation Modal */}
+      {showResetModal && (
         <div
-          className="fixed inset-0 z-[300] flex items-center justify-center bg-white px-4 py-6 backdrop-blur-md animate-in fade-in duration-200"
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) {
-              setIsResetModalOpen(false);
-            }
-          }}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm"
+          onClick={() => setShowResetModal(false)}
         >
           <div
             role="dialog"
             aria-modal="true"
-            aria-labelledby="reset-modal-title"
-            aria-describedby="reset-modal-description"
-            className="relative w-full max-w-md overflow-hidden rounded-2xl border border-blue-200 bg-white p-5 shadow-[0_25px_80px_rgba(0,0,0,0.55)] animate-in zoom-in-95 slide-in-from-bottom-3 duration-200 sm:p-6"
+            aria-labelledby="reset-title"
+            className="w-full max-w-md animate-in zoom-in-95 duration-200 rounded-3xl border border-green-200 bg-white p-7 shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
           >
-            <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-blue-50 blur-3xl" />
+            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-50 text-green-700">
+              <RotateCcw size={25} />
+            </div>
 
-            <div className="relative">
-              <div className="mb-5 flex items-start justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-700">
-                  <RotateCcw size={21} />
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsResetModalOpen(false)}
-                  aria-label="Close confirmation"
-                  className="rounded-lg border border-slate-200 p-2 text-slate-500 transition hover:border-blue-300 hover:text-blue-700"
-                >
-                  <X size={17} />
-                </button>
-              </div>
+            <h3
+              id="reset-title"
+              className="text-xl font-semibold text-slate-900"
+            >
+              Reset Contact Form?
+            </h3>
 
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-blue-600">
-                Confirm Action
-              </p>
-              <h3
-                id="reset-modal-title"
-                className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl"
+            <p className="mt-3 text-sm leading-6 text-slate-500">
+              Are you sure you want to clear all the information entered
+              in this form?
+            </p>
+
+            <div className="mt-7 flex gap-3">
+              <button
+                type="button"
+                onClick={() => setShowResetModal(false)}
+                className="flex-1 rounded-full border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 transition-all duration-300 hover:border-green-200 hover:bg-green-50 hover:text-green-700"
               >
-                Clear all form fields?
-              </h3>
-              <p
-                id="reset-modal-description"
-                className="mt-2 text-sm leading-6 text-slate-500"
-              >
-                Are you sure you want to reset the contact form? All entered
-                information will be cleared.
-              </p>
+                Cancel
+              </button>
 
-              <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-                <button
-                  type="button"
-                  onClick={() => setIsResetModalOpen(false)}
-                  className="rounded-xl border border-slate-200 bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-600 transition hover:border-blue-300 hover:bg-slate-200 hover:text-blue-700 sm:min-w-28"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={confirmResetForm}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-cyan-500/10 transition hover:bg-blue-600 hover:shadow-cyan-500/20 sm:min-w-36"
-                >
-                  <RotateCcw size={15} />
-                  Yes, Clear Form
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={confirmReset}
+                className="flex-1 rounded-full bg-green-600 px-4 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-green-700"
+              >
+                Yes, Reset
+              </button>
             </div>
           </div>
         </div>
       )}
 
       {/* Resume Password Modal */}
-
       {isResumeModalOpen && (
-
         <div
-
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-white px-4 backdrop-blur-sm"
-
-          onMouseDown={(e) => {
-
-            if (e.target === e.currentTarget && !isResumeDownloading) {
-
-              setIsResumeModalOpen(false);
-
-              setResumePassword("");
-
-              setResumeError("");
-
-            }
-
-          }}
-
+          className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-md"
+          onClick={closeResumeModal}
         >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="resume-modal-title"
+            className="relative w-full max-w-md animate-in zoom-in-95 duration-200 rounded-3xl border border-green-200 bg-white p-7 shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={closeResumeModal}
+              disabled={resumeLoading}
+              aria-label="Close password dialog"
+              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition-all duration-300 hover:bg-green-50 hover:text-green-700"
+            >
+              <X size={20} />
+            </button>
 
-          <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-slate-100 p-5 shadow-2xl sm:p-6">
-
-            <div className="mb-5">
-
-              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-
-                <FileText size={20} />
-
-              </div>
-
-              <h3 className="text-xl font-bold text-slate-900">
-
-                Protected Resume
-
-              </h3>
-
-              <p className="mt-1.5 text-xs leading-5 text-slate-500 sm:text-sm">
-
-                Enter the password to access your resume.
-
-              </p>
-
+            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-green-200 bg-green-50 text-green-700">
+              <LockKeyhole size={26} />
             </div>
 
-            <form onSubmit={handleResumeSubmit} className="space-y-3.5">
+            <h3
+              id="resume-modal-title"
+              className="text-xl font-semibold text-slate-900"
+            >
+              Protected Resume
+            </h3>
 
-              <div>
+            <p className="mt-2 text-sm leading-6 text-slate-500">
+              Enter the authorized password to{" "}
+              {resumeMode === "preview" ? "preview" : "download"} the
+              resume.
+            </p>
 
-                <label
+            <form onSubmit={handleResumeSubmit} className="mt-6">
+              <label
+                htmlFor="resume-password"
+                className="mb-2 block text-sm font-semibold text-slate-700"
+              >
+                Resume Password
+              </label>
 
-                  htmlFor="resume-password"
-
-                  className={labelClass}
-
-                >
-
-                  PDF Password
-
-                </label>
-
-                <input
-
-                  id="resume-password"
-
-                  type="password"
-
-                  value={resumePassword}
-
-                  onChange={(e) => {
-
-                    setResumePassword(e.target.value);
-
-                    setResumeError("");
-
-                  }}
-
-                  placeholder="Enter password"
-
-                  autoFocus
-
-                  className={inputClass}
-
-                />
-
-              </div>
+              <input
+                id="resume-password"
+                type="password"
+                value={resumePassword}
+                onChange={(event) => {
+                  setResumePassword(event.target.value);
+                  setResumeError("");
+                }}
+                placeholder="Enter password"
+                autoComplete="current-password"
+                autoFocus
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-800 outline-none transition-all duration-300 focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100"
+              />
 
               {resumeError && (
-
-                <div className="rounded-lg border border-red-500/20 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-400">
-
-                  {resumeError}
-
+                <div className="mt-3 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                  <AlertCircle size={17} className="mt-0.5 shrink-0" />
+                  <p>{resumeError}</p>
                 </div>
-
               )}
 
-              <div className="flex flex-col gap-2.5 sm:flex-row sm:justify-end">
-
-                <button
-
-                  type="button"
-
-                  onClick={() => {
-
-                    if (!isResumeDownloading) {
-
-                      setIsResumeModalOpen(false);
-
-                      setResumePassword("");
-
-                      setResumeError("");
-
-                    }
-
-                  }}
-
-                  disabled={isResumeDownloading}
-
-                  className="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-slate-600 transition hover:border-blue-300 hover:text-blue-700 disabled:opacity-50 sm:text-sm"
-
-                >
-
-                  Cancel
-
-                </button>
-
-                <button
-
-                  type="submit"
-
-                  disabled={isResumeDownloading}
-
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-blue-600 disabled:opacity-60 sm:text-sm"
-
-                >
-
-                  {isResumeDownloading ? (
-
-                    "Downloading..."
-
-                  ) : (
-
-                    <>
-
-                      <Download size={14} />
-
-                      Download Resume
-
-                    </>
-
-                  )}
-
-                </button>
-
-              </div>
-
+              <button
+                type="submit"
+                disabled={resumeLoading}
+                className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-green-600 px-5 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {resumeLoading ? (
+                  <>
+                    <Loader2 size={18} className="animate-spin" />
+                    Processing...
+                  </>
+                ) : (
+                  <>
+                    {resumeMode === "preview" ? (
+                      <Eye size={18} />
+                    ) : (
+                      <Download size={18} />
+                    )}
+                    {resumeMode === "preview"
+                      ? "Unlock & Preview"
+                      : "Unlock & Download"}
+                  </>
+                )}
+              </button>
             </form>
 
+            <div className="mt-5 flex items-center justify-center gap-2 text-xs text-slate-400">
+              <ShieldCheck size={15} className="text-green-600" />
+              Secure document access
+            </div>
           </div>
-
         </div>
-
       )}
 
-      {/* Feature 9: Resume Preview Modal */}
-
-      {isResumePreviewOpen && resumePreviewUrl && (
-
-        <div className="fixed inset-0 z-[250] flex items-center justify-center bg-white p-3 backdrop-blur-md sm:p-6">
-
-          <div className="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-2xl">
-
-            <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
-
-              <div className="flex items-center gap-2">
-
-                <FileText size={18} className="text-blue-600" />
-
-                <div>
-
-                  <p className="text-sm font-semibold text-slate-900">
-
-                    Resume Preview
-
-                  </p>
-
-                  <p className="text-[10px] text-slate-500">
-
-                    Divyanshu Singh
-
-                  </p>
-
+      {/* Resume PDF Preview */}
+      {isPreviewOpen && previewUrl && (
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/80 p-3 backdrop-blur-sm sm:p-6">
+          <div className="flex h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-green-200 bg-white shadow-2xl">
+            <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-4 sm:px-6">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-green-200 bg-green-50 text-green-700">
+                  <FileText size={21} />
                 </div>
 
+                <div className="min-w-0">
+                  <h3 className="truncate text-sm font-semibold text-slate-900 sm:text-base">
+                    Resume Preview
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    Divyanshu Singh · PDF Document
+                  </p>
+                </div>
               </div>
 
-              <div className="flex items-center gap-2">
-
+              <div className="flex shrink-0 items-center gap-2">
                 <a
-
-                  href={resumePreviewUrl}
-
-                  download="resume.pdf"
-
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-blue-600"
-
+                  href={previewUrl}
+                  download="Divyanshu-Singh-Resume.pdf"
+                  className="flex h-10 items-center gap-2 rounded-full bg-green-600 px-3 text-xs font-semibold text-white transition-all duration-300 hover:bg-green-700 sm:px-4 sm:text-sm"
                 >
-
-                  <Download size={14} />
-
-                  Download
-
+                  <Download size={16} />
+                  <span className="hidden sm:inline">Download</span>
                 </a>
 
                 <button
-
                   type="button"
-
                   onClick={closeResumePreview}
-
-                  className="rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:border-red-500/50 hover:text-red-400"
-
-                  aria-label="Close resume preview"
-
+                  aria-label="Close preview"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-all duration-300 hover:border-green-200 hover:bg-green-50 hover:text-green-700"
                 >
-
-                  <X size={17} />
-
+                  <X size={20} />
                 </button>
-
               </div>
-
             </div>
 
-            <iframe
-
-              src={resumePreviewUrl}
-
-              title="Resume PDF Preview"
-
-              className="h-full w-full flex-1 bg-white"
-
-            />
-
+            <div className="min-h-0 flex-1 bg-slate-100">
+              <iframe
+                src={previewUrl}
+                title="Resume PDF Preview"
+                className="h-full w-full border-0"
+              />
+            </div>
           </div>
-
         </div>
-
       )}
-
     </section>
-
   );
-
 }
 
 export default Contact;

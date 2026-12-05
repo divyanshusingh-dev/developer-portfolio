@@ -1,271 +1,368 @@
 
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 
-const Footer = () => {
-  const year = new Date().getFullYear();
+function Copyright() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
-  const exploreLinks = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Skills", href: "#skills" },
-    { label: "Projects", href: "#projects" },
-    { label: "Experience", href: "#experience" },
-    { label: "Contact", href: "#contact" },
-  ];
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
 
-  const legalLinks = [
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(section);
+        }
+      },
+      { threshold: 0.08 }
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
+
+  const sections = [
     {
-      label: "Copyright",
-      description: "Ownership and permitted use",
-      to: "/copyright",
       number: "01",
+      title: "Copyright Ownership",
+      description:
+        "All original content published on this website, including text, graphics, visual elements, layouts, designs, code, and other creative materials, is protected by applicable copyright and intellectual property laws.",
+      points: [
+        "Original website design and visual elements.",
+        "Written content, descriptions, and documentation.",
+        "Custom graphics, illustrations, and creative assets.",
+        "Original source code and website components.",
+      ],
     },
     {
-      label: "Privacy Policy",
-      description: "Privacy and data practices",
-      to: "/privacy-policy",
       number: "02",
+      title: "Permitted Use",
+      description:
+        "You may access and view this website for personal, educational, and informational purposes. Responsible use of the publicly available content is permitted, provided that ownership rights are respected.",
+      points: [
+        "Browse the website for personal reference.",
+        "View publicly available portfolio projects.",
+        "Share website links with proper attribution.",
+        "Use publicly available information for learning purposes.",
+      ],
     },
     {
-      label: "Terms of Use",
-      description: "Website usage guidelines",
-      to: "/terms-of-use",
       number: "03",
+      title: "Restrictions on Use",
+      description:
+        "You must not reproduce, redistribute, modify, republish, or commercially exploit protected website materials without obtaining prior written permission from the copyright owner.",
+      points: [
+        "Copying or republishing original content without permission.",
+        "Using designs, graphics, or images as your own work.",
+        "Redistributing source code for unauthorized purposes.",
+        "Removing copyright notices or ownership information.",
+      ],
+    },
+    {
+      number: "04",
+      title: "Third-Party Content",
+      description:
+        "Certain logos, trademarks, libraries, technologies, and other materials displayed or referenced on this website may belong to their respective owners. Their appearance does not imply ownership or endorsement.",
+      points: [
+        "Third-party trademarks remain the property of their owners.",
+        "External resources are subject to their respective licenses.",
+        "Third-party brand names are used for identification purposes.",
+      ],
+    },
+    {
+      number: "05",
+      title: "Copyright Infringement",
+      description:
+        "If you believe that any material available on this website infringes your copyright or intellectual property rights, you may contact us with relevant details so the matter can be reviewed.",
+      points: [
+        "Identify the copyrighted material in question.",
+        "Provide the relevant website URL or location.",
+        "Explain your ownership or authorization.",
+        "Include your contact information for further communication.",
+      ],
+    },
+    {
+      number: "06",
+      title: "Policy Updates",
+      description:
+        "This Copyright Notice may be updated periodically to reflect changes in website content, legal requirements, or intellectual property practices. Any revisions will be published on this page.",
+      points: [
+        "Updates may be made without prior individual notification.",
+        "The latest version will be available on this page.",
+        "Continued use of the website indicates acceptance of the updated notice.",
+      ],
     },
   ];
+
+  const quickLinks = [
+    "Copyright Ownership",
+    "Permitted Use",
+    "Restrictions on Use",
+    "Third-Party Content",
+    "Copyright Infringement",
+    "Policy Updates",
+  ];
+
+  const scrollToSection = (index: number) => {
+    document
+      .getElementById(`copyright-section-${index}`)
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
 
   return (
-    <footer className="relative isolate overflow-hidden border-t border-slate-200 bg-slate-50 text-slate-600">
-      {/* Background glow */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -left-32 -top-20 h-64 w-64 rounded-full bg-blue-50 blur-[100px] sm:h-96 sm:w-96" />
-        <div className="absolute -right-32 top-1/3 h-64 w-64 rounded-full bg-blue-600/[0.06] blur-[110px] sm:h-96 sm:w-96" />
-      </div>
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
-        {/* Main footer */}
-        <div className="grid grid-cols-1 gap-9 py-10 sm:gap-12 sm:py-14 lg:grid-cols-[1.25fr_0.65fr_1fr] lg:gap-14 lg:py-20">
-          {/* Brand */}
-          <div className="min-w-0">
-            <Link
-              to="/"
-              className="group inline-flex max-w-full items-center gap-3"
-            >
-              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-gradient-to-br from-blue-100 to-blue-50 text-base font-black text-slate-900 transition duration-300 group-hover:border-blue-200 sm:h-14 sm:w-14 sm:rounded-2xl sm:text-lg">
-                D<span className="text-blue-700">S</span>
-                <span className="absolute -bottom-1 -right-1 h-3 w-3 rounded-full border-2 border-white bg-blue-600" />
-              </span>
-
-              <span className="min-w-0">
-                <span className="block break-words text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-                  Divyanshu Singh
-                </span>
-                <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.18em] text-blue-600 sm:text-[10px] sm:tracking-[0.25em]">
-                  Software Developer
-                </span>
-              </span>
-            </Link>
-
-            <p className="mt-5 max-w-sm text-sm leading-6 text-slate-500 sm:mt-7 sm:leading-7">
-              Building digital experiences with thoughtful design, clean code,
-              and a passion for learning new technologies.
-            </p>
-
-            {/* Email CTA */}
-            <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=divyanshusingh2006r@gmail.com&su=Portfolio%20Inquiry"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-5 inline-flex max-w-full items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 sm:mt-6 sm:gap-3 sm:px-4"
-            >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-base text-blue-700">
-                @
-              </span>
-              <span className="min-w-0">Let’s talk about your idea</span>
-              <span className="shrink-0 transition-transform group-hover:translate-x-1">
-                ↗
-              </span>
-            </a>
-          </div>
-
-          {/* Navigation */}
-          <div className="min-w-0">
-            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500 sm:mb-6 sm:text-[11px] sm:tracking-[0.25em]">
-              Navigation
-            </p>
-
-            <nav
-  aria-label="Footer navigation"
-  className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-1 sm:gap-y-3"
->
-  {exploreLinks.map((item, index) => (
-    <a
-      key={item.label}
-      href={item.href}
-      className="group flex min-w-0 items-center gap-2 text-xs text-slate-500 transition hover:text-blue-700 sm:gap-3 sm:text-sm"
+    <section
+      ref={sectionRef}
+      className="relative min-h-screen overflow-hidden bg-white px-4 py-20 text-slate-900 selection:bg-green-100 selection:text-green-900 sm:px-6 lg:px-8"
     >
-      <span className="w-4 shrink-0 font-mono text-[9px] text-slate-600 group-hover:text-blue-600">
-        0{index + 1}
-      </span>
-      <span>{item.label}</span>
-    </a>
-  ))}
-</nav>
-          </div>
+      {/* Background Effects */}
+      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-green-100/50 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-40 top-[35%] h-96 w-96 rounded-full bg-emerald-100/40 blur-[120px]" />
+      <div className="pointer-events-none absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-green-50 blur-[110px]" />
 
-          {/* Social links */}
-          <div className="min-w-0">
-            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500 sm:mb-6 sm:text-[11px] sm:tracking-[0.25em]">
-              Find me online
-            </p>
-
-            <p className="mb-4 max-w-xs text-sm leading-6 text-slate-500 sm:mb-5">
-              Connect with me, explore my work, and discover what I’m building.
-            </p>
-
-            <div className="grid grid-cols-2 gap-3">
-              <a
-                href="https://github.com/divyanshusingh-dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-3 transition hover:border-blue-200 hover:bg-blue-50 sm:p-4"
-              >
-                <span className="flex items-center justify-between gap-1 text-sm font-semibold text-slate-900">
-                  GitHub
-                  <span className="text-slate-500 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-700">
-                    ↗
-                  </span>
-                </span>
-                <span className="mt-1.5 block text-xs text-slate-500 sm:mt-2">
-                  My projects
-                </span>
-              </a>
-
-              <a
-                href="https://linkedin.com/in/divyanshusingh077"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-3 transition hover:border-blue-200 hover:bg-blue-50 sm:p-4"
-              >
-                <span className="flex items-center justify-between gap-1 text-sm font-semibold text-slate-900">
-                  LinkedIn
-                  <span className="text-slate-500 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-700">
-                    ↗
-                  </span>
-                </span>
-                <span className="mt-1.5 block text-xs text-slate-500 sm:mt-2">
-                  Let’s connect
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Copyright & Legal panel */}
-        <section
-          aria-labelledby="footer-legal-heading"
-          className="overflow-hidden rounded-2xl border border-blue-200 bg-white"
+      <div className="relative mx-auto max-w-7xl">
+        {/* Header */}
+        <div
+          className={`mx-auto mb-16 max-w-4xl text-center transition-all duration-1000 ${
+            isVisible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-10 opacity-0"
+          }`}
         >
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-blue-500/70 to-transparent" />
-
-          <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr]">
-            {/* Legal introduction */}
-            <div className="relative min-w-0 overflow-hidden border-b border-slate-200 p-5 sm:p-7 lg:border-b-0 lg:border-r">
-              <div className="pointer-events-none absolute -right-3 -top-5 select-none text-[100px] font-black leading-none text-blue-700/[0.035] sm:text-[150px]">
-                ©
-              </div>
-
-              <div className="relative">
-                <p className="mb-3 inline-flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.2em] text-blue-700 sm:mb-4 sm:text-[10px] sm:tracking-[0.25em]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
-                  Copyright & Legal Info
-                </p>
-
-                <h2
-                  id="footer-legal-heading"
-                  className="text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-3xl"
-                >
-                  Your rights.
-                  <br />
-                  <span className="text-slate-500">Our transparency.</span>
-                </h2>
-
-                <p className="mt-3 max-w-sm text-sm leading-6 text-slate-500 sm:mt-4 sm:leading-7">
-                  Find details about content ownership, privacy practices, and
-                  the terms that apply to this website.
-                </p>
-
-                <p className="mt-4 text-[10px] font-medium tracking-wide text-slate-500 sm:mt-6 sm:text-xs">
-                  LAST UPDATED · OCTOBER 10, 2026
-                </p>
-              </div>
-            </div>
-
-            {/* Legal links */}
-            <nav
-              aria-label="Copyright and legal information"
-              className="min-w-0 p-3 sm:p-5 lg:p-7"
-            >
-              <p className="mb-2 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.2em] text-slate-500 sm:mb-3 sm:text-[10px]">
-                Explore legal documents
-              </p>
-
-              <div className="space-y-1">
-                {legalLinks.map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    className="group flex min-w-0 items-center gap-3 rounded-xl border border-transparent px-3 py-3 transition hover:border-slate-200 hover:bg-slate-50 sm:gap-4 sm:py-4"
-                  >
-                    <span className="shrink-0 font-mono text-[10px] text-cyan-500/70 sm:text-xs">
-                      {item.number}
-                    </span>
-
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold text-slate-700 transition group-hover:text-blue-700">
-                        {item.label}
-                      </span>
-                      <span className="mt-1 block text-xs leading-5 text-slate-500">
-                        {item.description}
-                      </span>
-                    </span>
-
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 text-sm text-slate-500 transition group-hover:border-blue-200 group-hover:bg-blue-50 group-hover:text-blue-700 sm:h-8 sm:w-8">
-                      ↗
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </nav>
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-4 py-2">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-60" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-600" />
+            </span>
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-green-800">
+              Intellectual Property Protection
+            </span>
           </div>
-        </section>
 
-        {/* Bottom bar */}
-        <div className="mt-6 flex flex-col gap-3 border-t border-slate-200 py-5 sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:py-6">
-          <p className="text-xs leading-6 text-slate-500 sm:text-sm">
-            © {year}{" "}
-            <Link
-              to="/copyright"
-              className="font-semibold text-slate-600 transition hover:text-blue-700"
-            >
-              Divyanshu Singh
-            </Link>
-            . All rights reserved.
+          <h1 className="text-4xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-5xl md:text-6xl">
+            Copyright{" "}
+            <span className="text-green-600">Notice.</span>
+          </h1>
+
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+            Protecting original creativity, digital assets, intellectual
+            property, and the work behind this website. Please review the
+            following copyright guidelines before using any website content.
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500 sm:text-sm">
-            <span>Designed with purpose.</span>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <span className="rounded-full border border-green-200 bg-green-50 px-4 py-2 text-xs font-semibold text-green-800">
+              © {new Date().getFullYear()} All Rights Reserved
+            </span>
+            <span className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-600">
+              Last Updated: December 2026
+            </span>
+          </div>
+        </div>
+
+        {/* Main Content */}
+        <div className="grid items-start gap-8 lg:grid-cols-[280px_1fr]">
+          {/* Sidebar */}
+          <aside
+            className={`lg:sticky lg:top-28 transition-all duration-1000 delay-200 ${
+              isVisible
+                ? "translate-x-0 opacity-100"
+                : "-translate-x-8 opacity-0"
+            }`}
+          >
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_10px_40px_rgba(15,23,42,0.04)]">
+              <div className="mb-6 flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-green-50 text-green-700">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    className="h-5 w-5"
+                  >
+                    <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 className="font-bold text-slate-900">Quick Navigation</h2>
+                  <p className="text-xs text-slate-500">Explore this notice</p>
+                </div>
+              </div>
+
+              <nav className="space-y-1.5">
+                {quickLinks.map((link, index) => (
+                  <button
+                    key={link}
+                    onClick={() => scrollToSection(index)}
+                    className="group flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium text-slate-600 transition-all duration-300 hover:bg-green-50 hover:text-green-700"
+                  >
+                    <span className="text-xs font-bold text-slate-400 transition-colors group-hover:text-green-600">
+                      0{index + 1}
+                    </span>
+                    <span>{link}</span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      className="ml-auto h-4 w-4 opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100"
+                    >
+                      <path d="M5 12h14m-7-7 7 7-7 7" />
+                    </svg>
+                  </button>
+                ))}
+              </nav>
+
+              <div className="mt-6 rounded-2xl border border-green-100 bg-green-50/70 p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-green-800">
+                  Important
+                </p>
+                <p className="mt-2 text-xs leading-6 text-slate-600">
+                  Unauthorized reproduction or distribution of protected
+                  content is not permitted.
+                </p>
+              </div>
+            </div>
+          </aside>
+
+          {/* Content Cards */}
+          <div className="space-y-5">
+            {sections.map((item, index) => (
+              <article
+                id={`copyright-section-${index}`}
+                key={item.number}
+                style={{ transitionDelay: `${index * 100}ms` }}
+                className={`group relative scroll-mt-28 overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_8px_30px_rgba(15,23,42,0.035)] transition-all duration-700 hover:-translate-y-1 hover:border-green-200 hover:shadow-[0_15px_40px_rgba(22,163,74,0.08)] sm:p-8 ${
+                  isVisible
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-10 opacity-0"
+                }`}
+              >
+                <div className="absolute left-0 top-0 h-full w-1 origin-top scale-y-0 bg-green-500 transition-transform duration-500 group-hover:scale-y-100" />
+
+                <div className="flex items-start gap-4 sm:gap-5">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-green-50 text-sm font-bold text-green-700 transition-all duration-300 group-hover:bg-green-600 group-hover:text-white">
+                    {item.number}
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <h2 className="text-xl font-bold tracking-tight text-slate-900 transition-colors duration-300 group-hover:text-green-700 sm:text-2xl">
+                      {item.title}
+                    </h2>
+
+                    <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
+                      {item.description}
+                    </p>
+
+                    <ul className="mt-5 space-y-3">
+                      {item.points.map((point, pointIndex) => (
+                        <li
+                          key={pointIndex}
+                          className="flex items-start gap-3 text-sm leading-6 text-slate-600"
+                        >
+                          <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-50 text-green-600">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.5"
+                              className="h-3 w-3"
+                            >
+                              <path d="m5 12 4 4L19 6" />
+                            </svg>
+                          </span>
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        {/* Contact Card */}
+        <div
+          className={`mt-12 overflow-hidden rounded-3xl border border-green-200 bg-green-50/70 p-7 shadow-[0_10px_40px_rgba(22,163,74,0.06)] transition-all duration-1000 sm:p-10 ${
+            isVisible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-10 opacity-0"
+          }`}
+        >
+          <div className="flex flex-col items-start justify-between gap-7 md:flex-row md:items-center">
+            <div className="flex items-start gap-4">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-green-700 shadow-sm">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  className="h-7 w-7"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+              </div>
+
+              <div>
+                <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+                  Have a Copyright Concern?
+                </h2>
+                <p className="mt-2 max-w-xl text-sm leading-7 text-slate-600">
+                  For permissions, copyright questions, or intellectual
+                  property concerns, feel free to get in touch.
+                </p>
+              </div>
+            </div>
+
             <a
-              href="#home"
-              className="font-medium text-blue-600 transition hover:text-blue-700"
+              href="mailto:divyanshusingh2006r@gmail.com?subject=Copyright%20Inquiry"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-green-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-green-600/20 transition-all duration-300 hover:-translate-y-1 hover:bg-green-700 hover:shadow-green-600/30"
             >
-              Back to top ↑
+              Contact Us
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                className="h-4 w-4"
+              >
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        {/* Footer Note */}
+        <div className="mt-10 border-t border-slate-200 pt-7 text-center">
+          <p className="text-xs leading-6 text-slate-500 sm:text-sm">
+            © {new Date().getFullYear()} Divyanshu Singh. All rights reserved.
+            All original content and creative materials are protected by
+            applicable intellectual property laws.
+          </p>
+
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-5 text-xs font-semibold text-slate-500">
+            <a
+              href="/privacy-policy"
+              className="transition-colors hover:text-green-600"
+            >
+              Privacy Policy
+            </a>
+            <span className="h-1 w-1 rounded-full bg-green-500" />
+            <a
+              href="/terms-of-use"
+              className="transition-colors hover:text-green-600"
+            >
+              Terms of Use
             </a>
           </div>
         </div>
       </div>
-    </footer>
+    </section>
   );
-};
+}
 
-export default Footer;
+export default Copyright;

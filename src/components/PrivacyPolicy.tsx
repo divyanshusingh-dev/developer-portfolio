@@ -71,15 +71,15 @@ export default function PrivacyPolicy() {
   const email = "divyanshusingh2006r@gmail.com";
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-slate-50 text-slate-600 selection:bg-blue-50 selection:text-slate-900">
-      {/* Cinematic background */}
+    <main className="relative min-h-screen overflow-hidden bg-slate-50 text-slate-600 selection:bg-green-100 selection:text-slate-900">
+      {/* Premium green background */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(8,145,178,0.13),transparent_50%)]" />
-        <div className="absolute -left-40 top-[35%] h-96 w-96 rounded-full bg-blue-50 blur-[130px]" />
-        <div className="absolute -right-40 top-[65%] h-96 w-96 rounded-full bg-blue-600/[0.07] blur-[130px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(22,163,74,0.12),transparent_50%)]" />
+        <div className="absolute -left-40 top-[35%] h-96 w-96 rounded-full bg-green-100/70 blur-[130px]" />
+        <div className="absolute -right-40 top-[65%] h-96 w-96 rounded-full bg-green-500/[0.07] blur-[130px]" />
         <div className="absolute inset-0 opacity-[0.035] [background-image:linear-gradient(rgba(148,163,184,0.35)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.35)_1px,transparent_1px)] [background-size:64px_64px]" />
       </div>
 
@@ -88,17 +88,17 @@ export default function PrivacyPolicy() {
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
           <Link
             to="/"
-            className="group inline-flex items-center gap-3 text-sm text-slate-500 transition hover:text-blue-700"
+            className="group inline-flex items-center gap-3 text-sm text-slate-500 transition hover:text-green-700"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-lg transition group-hover:border-blue-200 group-hover:bg-blue-50">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-lg transition group-hover:border-green-200 group-hover:bg-green-50">
               ←
             </span>
             <span>Back to portfolio</span>
           </Link>
 
-          <div className="flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-2">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-600" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-700 sm:text-xs">
+          <div className="flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-3 py-2">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-600" />
+            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-green-700 sm:text-xs">
               Legal / Privacy
             </span>
           </div>
@@ -112,14 +112,14 @@ export default function PrivacyPolicy() {
 
           <div className="relative max-w-4xl">
             <div className="mb-6 flex items-center gap-3">
-              <span className="h-px w-8 bg-blue-600" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-blue-700 sm:text-xs">
+              <span className="h-px w-8 bg-green-600" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-green-700 sm:text-xs">
                 Your data. Your choice.
               </span>
             </div>
 
-            <h1 className="text-3xl font-black leading-tight tracking-[-0.04em] text-slate-900 sm:text-3xl lg:text-4xl font-family: 'Inter', sans-serif;">
-              Privacy Policy
+            <h1 className="text-4xl font-semibold leading-[1.08] tracking-[-0.055em] text-green-600 sm:text-5xl md:text-6xl">
+              <span className="text-black">Privacy</span> Policy.
             </h1>
 
             <div className="mt-8 grid gap-5 sm:grid-cols-[1fr_auto] sm:items-end">
@@ -129,7 +129,7 @@ export default function PrivacyPolicy() {
                 available to you.
               </p>
 
-              <div className="flex items-center gap-3 border-l-2 border-blue-200 pl-4 sm:min-w-40">
+              <div className="flex items-center gap-3 border-l-2 border-green-200 pl-4 sm:min-w-40">
                 <div>
                   <p className="font-mono text-2xl font-bold text-slate-900">
                     09
@@ -142,14 +142,14 @@ export default function PrivacyPolicy() {
             </div>
           </div>
 
-          <div className="mt-10 h-px w-full bg-gradient-to-r from-blue-600/50 via-white/10 to-transparent" />
+          <div className="mt-10 h-px w-full bg-gradient-to-r from-green-600/50 via-green-100/20 to-transparent" />
         </section>
 
         {/* Content with sidebar */}
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[235px_minmax(0,1fr)] lg:gap-12">
           {/* Sidebar */}
           <aside className="lg:sticky lg:top-8">
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 backdrop-blur-xl sm:p-5">
+            <div className="rounded-2xl border border-slate-200 bg-white/90 p-4 shadow-sm backdrop-blur-xl sm:p-5">
               <p className="px-2 text-[10px] font-bold uppercase tracking-[0.24em] text-slate-500">
                 On this page
               </p>
@@ -162,9 +162,9 @@ export default function PrivacyPolicy() {
                   <a
                     key={section.id}
                     href={`#section-${section.id}`}
-                    className="group flex min-w-0 items-center gap-2 rounded-lg px-2 py-2.5 text-xs text-slate-500 transition hover:bg-blue-50 hover:text-blue-700 sm:px-3 sm:text-sm"
+                    className="group flex min-w-0 items-center gap-2 rounded-lg px-2 py-2.5 text-xs text-slate-500 transition duration-300 hover:bg-green-50 hover:text-green-700 sm:px-3 sm:text-sm"
                   >
-                    <span className="font-mono text-[10px] text-slate-600 transition group-hover:text-blue-600">
+                    <span className="font-mono text-[10px] text-slate-400 transition group-hover:text-green-600">
                       {section.id}
                     </span>
                     <span className="truncate">{section.title}</span>
@@ -174,22 +174,22 @@ export default function PrivacyPolicy() {
 
               <div className="mt-5 border-t border-slate-200 pt-5">
                 <div className="flex items-center gap-2 text-xs text-slate-500">
-                  <span className="text-blue-600" aria-hidden="true">
+                  <span className="text-green-600" aria-hidden="true">
                     ◈
                   </span>
                   Policy information
                 </div>
                 <p className="mt-2 px-0.5 text-xs leading-6 text-slate-500">
                   Last updated
-                  <span className="mt-1 block font-medium text-slate-600">
+                  <span className="mt-1 block font-medium text-slate-700">
                     October 10, 2026
                   </span>
                 </p>
               </div>
             </div>
 
-            <div className="mt-4 hidden rounded-2xl border border-blue-200 bg-blue-50 p-5 lg:block">
-              <p className="text-xs font-semibold text-blue-700">
+            <div className="mt-4 hidden rounded-2xl border border-green-200 bg-green-50/80 p-5 lg:block">
+              <p className="text-xs font-semibold text-green-700">
                 Need clarification?
               </p>
               <p className="mt-2 text-xs leading-6 text-slate-500">
@@ -197,7 +197,7 @@ export default function PrivacyPolicy() {
               </p>
               <a
                 href={`mailto:${email}?subject=Privacy%20Policy%20Question`}
-                className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-slate-900 transition hover:text-blue-700"
+                className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-slate-900 transition hover:text-green-700"
               >
                 Send an email <span aria-hidden="true">↗</span>
               </a>
@@ -206,9 +206,9 @@ export default function PrivacyPolicy() {
 
           {/* Main policy content */}
           <div className="min-w-0">
-            <section className="mb-5 rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-600/[0.07] to-transparent p-5 sm:p-7">
+            <section className="mb-5 rounded-2xl border border-green-200 bg-gradient-to-br from-green-600/[0.07] to-transparent p-5 sm:p-7">
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-xl text-blue-700">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-green-200 bg-green-50 text-xl font-bold text-green-700">
                   i
                 </div>
                 <div>
@@ -230,15 +230,15 @@ export default function PrivacyPolicy() {
                 <section
                   id={`section-${section.id}`}
                   key={section.id}
-                  className="scroll-mt-8 rounded-2xl border border-slate-200 bg-gradient-to-br from-white/[0.035] to-transparent p-5 transition duration-300 hover:border-blue-200 sm:p-7"
+                  className="scroll-mt-8 rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-md sm:p-7"
                 >
                   <div className="flex items-start gap-4 sm:gap-5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 font-mono text-xs font-bold text-blue-700 sm:h-12 sm:w-12 sm:text-sm">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-green-200 bg-green-50 font-mono text-xs font-bold text-green-700 transition duration-300 group-hover:bg-green-600 sm:h-12 sm:w-12 sm:text-sm">
                       {section.id}
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <div className="mb-2 text-[9px] font-bold uppercase tracking-[0.2em] text-cyan-500/80 sm:text-[10px]">
+                      <div className="mb-2 text-[9px] font-bold uppercase tracking-[0.2em] text-green-600 sm:text-[10px]">
                         {section.label}
                       </div>
                       <h2 className="text-lg font-bold leading-snug text-slate-900 sm:text-xl">
@@ -254,14 +254,14 @@ export default function PrivacyPolicy() {
             </div>
 
             {/* Contact panel */}
-            <section className="relative mt-5 overflow-hidden rounded-2xl border border-blue-200 bg-white p-6 sm:p-8">
+            <section className="relative mt-5 overflow-hidden rounded-2xl border border-green-200 bg-white p-6 shadow-sm sm:p-8">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-blue-50 blur-[80px]"
+                className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-green-100/70 blur-[80px]"
               />
 
               <div className="relative">
-                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-blue-700">
+                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-green-700">
                   Open communication
                 </p>
                 <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
@@ -275,7 +275,7 @@ export default function PrivacyPolicy() {
                 <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <a
                     href={`mailto:${email}?subject=Privacy%20Policy%20Question`}
-                    className="max-w-full break-all text-sm font-medium text-blue-700 underline-offset-4 transition hover:text-blue-700 hover:underline"
+                    className="max-w-full break-all text-sm font-medium text-green-700 underline-offset-4 transition hover:underline"
                   >
                     {email}
                   </a>
@@ -286,7 +286,7 @@ export default function PrivacyPolicy() {
                     )}&su=${encodeURIComponent("Privacy Policy Question")}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-cyan-200 focus:ring-offset-2 focus:ring-offset-blue-50 sm:w-auto"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-xl bg-green-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-300 focus:ring-offset-2 focus:ring-offset-white sm:w-auto"
                   >
                     Contact me <span aria-hidden="true">↗</span>
                   </a>
@@ -302,10 +302,10 @@ export default function PrivacyPolicy() {
             <div>
               <Link
                 to="/"
-                className="text-sm font-bold tracking-wide text-slate-900 transition hover:text-blue-700"
+                className="text-sm font-bold tracking-wide text-slate-900 transition hover:text-green-700"
               >
                 Divyanshu Singh
-                <span className="text-blue-600">.</span>
+                <span className="text-green-600">.</span>
               </Link>
               <p className="mt-2 text-xs leading-5 text-slate-500">
                 © {new Date().getFullYear()} Divyanshu Singh. All rights
@@ -319,19 +319,19 @@ export default function PrivacyPolicy() {
             >
               <Link
                 to="/"
-                className="text-slate-500 transition hover:text-blue-700"
+                className="text-slate-500 transition hover:text-green-700"
               >
                 Home
               </Link>
               <Link
                 to="/copyright"
-                className="text-slate-500 transition hover:text-blue-700"
+                className="text-slate-500 transition hover:text-green-700"
               >
                 Copyright
               </Link>
               <Link
                 to="/terms-of-use"
-                className="text-slate-500 transition hover:text-blue-700"
+                className="text-slate-500 transition hover:text-green-700"
               >
                 Terms of Use
               </Link>
@@ -339,11 +339,11 @@ export default function PrivacyPolicy() {
           </div>
 
           <div className="mt-6 flex items-center gap-3">
-            <span className="h-px flex-1 bg-gradient-to-r from-blue-200 to-transparent" />
-            <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-slate-600">
+            <span className="h-px flex-1 bg-gradient-to-r from-green-200 to-transparent" />
+            <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-slate-400">
               End of document
             </span>
-            <span className="h-px flex-1 bg-gradient-to-l from-blue-200 to-transparent" />
+            <span className="h-px flex-1 bg-gradient-to-l from-green-200 to-transparent" />
           </div>
         </footer>
       </div>

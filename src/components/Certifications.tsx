@@ -1,7 +1,7 @@
 
-import { useEffect, useRef } from "react"
-import type { CSSProperties } from "react"
-import { Award, ExternalLink, Sparkles } from "lucide-react"
+import { useEffect, useRef } from "react";
+import type { CSSProperties } from "react";
+import { Award, ExternalLink, Sparkles } from "lucide-react";
 
 const credentials = [
   {
@@ -40,100 +40,62 @@ const credentials = [
     type: "Quiz / Participation · 20 Feb 2026",
     note: "Add the official credential URL or certificate image to verify this credential.",
   },
-]
+];
 
 function Certifications() {
-  const sectionRef = useRef<HTMLElement>(null)
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const section = sectionRef.current
-    if (!section) return
+    const section = sectionRef.current;
+    if (!section) return;
 
-    const elements = section.querySelectorAll(".cert-reveal")
+    const elements = section.querySelectorAll(".cert-reveal");
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      elements.forEach((element) => element.classList.add("cert-show"))
-      return
+      elements.forEach((element) => element.classList.add("cert-show"));
+      return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("cert-show")
-            observer.unobserve(entry.target)
+            entry.target.classList.add("cert-show");
+            observer.unobserve(entry.target);
           }
-        })
+        });
       },
-      { threshold: 0.12 }
-    )
+      { threshold: 0.08 }
+    );
 
-    elements.forEach((element) => observer.observe(element))
+    elements.forEach((element) => observer.observe(element));
 
-    return () => observer.disconnect()
-  }, [])
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
       ref={sectionRef}
       id="certifications"
-      className="cert-premium relative isolate overflow-hidden border-t border-slate-200 bg-white px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
+      className="cert-section relative overflow-hidden border-t border-slate-200 bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
       <style>{`
-        .cert-premium {
-          background-color: #FFFFFF;
-          background-image:
-            radial-gradient(ellipse at 12% 20%, rgba(8,145,178,.08), transparent 38%),
-            radial-gradient(ellipse at 90% 75%, rgba(37,99,235,.06), transparent 35%);
-        }
-
-        .cert-grid-bg {
-          position: absolute;
-          inset: 0;
-          z-index: -1;
-          opacity: .15;
-          pointer-events: none;
-          background-image:
-            linear-gradient(rgba(148,163,184,.10) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(148,163,184,.10) 1px, transparent 1px);
-          background-size: 48px 48px;
-          mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
-        }
-
-        .cert-orb {
-          position: absolute;
-          z-index: -1;
-          width: 260px;
-          height: 260px;
-          border-radius: 50%;
-          background: rgba(6,182,212,.08);
-          filter: blur(90px);
-          pointer-events: none;
-          animation: certOrbFloat 9s ease-in-out infinite alternate;
-        }
-
-        .cert-orb-one {
-          top: 8%;
-          left: -140px;
-        }
-
-        .cert-orb-two {
-          right: -150px;
-          bottom: 5%;
-          animation-delay: -4s;
-        }
-
-        @keyframes certOrbFloat {
-          from { transform: translate3d(0, -15px, 0); }
-          to { transform: translate3d(35px, 35px, 0); }
+        .cert-section {
+          background:
+            radial-gradient(
+              ellipse at 5% 5%,
+              rgba(34,197,94,.035),
+              transparent 38%
+            ),
+            #ffffff;
         }
 
         .cert-reveal {
           opacity: 0;
-          transform: translateY(38px);
+          transform: translateY(24px);
           transition:
-            opacity .8s ease,
-            transform .8s cubic-bezier(.2,.75,.25,1);
+            opacity .7s ease,
+            transform .7s cubic-bezier(.2,.75,.25,1);
           transition-delay: var(--delay, 0ms);
         }
 
@@ -143,186 +105,165 @@ function Certifications() {
         }
 
         .cert-heading {
-          animation: certHeadingIn .9s cubic-bezier(.2,.75,.25,1) both;
+          animation: certHeadingIn .75s ease both;
         }
 
         @keyframes certHeadingIn {
-          from { opacity: 0; transform: translateY(25px); }
-          to { opacity: 1; transform: translateY(0); }
+          from {
+            opacity: 0;
+            transform: translateY(18px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
         }
 
-        .cert-title-line {
-          width: 68px;
-          height: 3px;
-          border-radius: 99px;
-          background: linear-gradient(90deg, #2563EB, #22D3EE, transparent);
-          animation: certLineGrow 1.2s ease both;
+        .cert-heading-line {
+          width: 52px;
+          height: 2px;
+          border-radius: 20px;
+          background: #16a34a;
+          animation: certLineIn .8s ease both;
           transform-origin: left;
         }
 
-        @keyframes certLineGrow {
+        @keyframes certLineIn {
           from { transform: scaleX(0); }
           to { transform: scaleX(1); }
         }
 
-        /* White Premium Certificate Cards */
         .cert-card {
           position: relative;
-          isolation: isolate;
-          border: 1px solid #E2E8F0;
-          background: #FFFFFF;
-          box-shadow: 0 8px 30px rgba(15,23,42,.07);
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
+          overflow: hidden;
+          border: 1px solid #e2e8f0;
+          border-radius: 12px;
+          background: #ffffff;
+          box-shadow: 0 2px 8px rgba(15,23,42,.025);
           transition:
-            transform .45s cubic-bezier(.2,.75,.25,1),
-            border-color .4s ease,
-            box-shadow .4s ease;
-        }
-
-        .cert-card::before {
-          content: "";
-          position: absolute;
-          z-index: -1;
-          inset: -1px;
-          border-radius: inherit;
-          padding: 1px;
-          background: linear-gradient(
-            135deg,
-            transparent,
-            rgba(37,99,235,.5),
-            rgba(34,211,238,.4),
-            transparent
-          );
-          opacity: 0;
-          transition: opacity .45s ease;
-          -webkit-mask:
-            linear-gradient(#fff 0 0) content-box,
-            linear-gradient(#fff 0 0);
-          -webkit-mask-composite: xor;
-          mask-composite: exclude;
-          pointer-events: none;
+            border-color .3s ease,
+            box-shadow .3s ease,
+            transform .3s ease;
         }
 
         .cert-card:hover {
-          transform: translateY(-10px) scale(1.015);
-          border-color: rgba(37,99,235,.4);
-          box-shadow:
-            0 22px 45px rgba(15,23,42,.10),
-            0 0 25px rgba(37,99,235,.08);
+          transform: translateY(-4px);
+          border-color: #bbf7d0;
+          box-shadow: 0 12px 28px rgba(15,23,42,.07);
         }
 
-        .cert-card:hover::before {
-          opacity: 1;
+        .cert-icon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 42px;
+          height: 42px;
+          flex-shrink: 0;
+          border: 1px solid #bbf7d0;
+          border-radius: 10px;
+          background: #f0fdf4;
+          color: #16a34a;
+          transition:
+            transform .3s ease,
+            background .3s ease;
         }
 
-        .cert-shine {
-          position: absolute;
-          inset: 0;
-          border-radius: inherit;
-          overflow: hidden;
-          pointer-events: none;
-        }
-
-        .cert-shine::after {
-          content: "";
-          position: absolute;
-          top: -80%;
-          left: -100%;
-          width: 65%;
-          height: 260%;
-          transform: rotate(25deg);
-          background: linear-gradient(
-            90deg,
-            transparent,
-            rgba(37,99,235,.06),
-            transparent
-          );
-          transition: left .8s ease;
-        }
-
-        .cert-card:hover .cert-shine::after {
-          left: 150%;
+        .cert-card:hover .cert-icon {
+          transform: scale(1.06);
+          background: #dcfce7;
         }
 
         .cert-number {
-          color: #CBD5E1;
-          transition: color .4s ease, transform .4s ease;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 28px;
+          height: 28px;
+          border: 1px solid #bbf7d0;
+          border-radius: 8px;
+          background: #f0fdf4;
+          color: #15803d;
+          font-size: 10px;
+          font-weight: 700;
         }
 
-        .cert-card:hover .cert-number {
-          color: #2563EB;
-          transform: translateY(-3px);
+        .cert-category {
+          display: inline-flex;
+          width: fit-content;
+          max-width: 100%;
+          align-items: center;
+          border: 1px solid #bbf7d0;
+          border-radius: 999px;
+          background: #f0fdf4;
+          padding: 5px 9px;
+          color: #15803d;
+          font-size: 9px;
+          font-weight: 700;
+          letter-spacing: .08em;
+          text-transform: uppercase;
         }
 
-        .cert-icon-wrap {
-          position: relative;
-          transition: transform .45s ease;
+        .cert-action {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          color: #16a34a;
+          font-size: 11px;
+          font-weight: 600;
+          transition:
+            color .25s ease,
+            gap .25s ease;
         }
 
-        .cert-icon-ring {
-          position: absolute;
-          inset: -5px;
-          border: 1px dashed rgba(37,99,235,.4);
-          border-radius: 16px;
-          opacity: 0;
-          transition: opacity .4s ease;
+        .cert-card:hover .cert-action {
+          gap: 9px;
+          color: #15803d;
         }
 
-        .cert-card:hover .cert-icon-wrap {
-          transform: scale(1.08) rotate(-5deg);
+        .cert-action svg {
+          transition: transform .25s ease;
         }
 
-        .cert-card:hover .cert-icon-ring {
-          opacity: 1;
-          animation: certRingSpin 9s linear infinite;
+        .cert-card:hover .cert-action svg {
+          transform: translate(2px, -2px);
         }
 
-        @keyframes certRingSpin {
-          to { transform: rotate(360deg); }
+        .cert-bottom {
+          border: 1px solid #bbf7d0;
+          border-radius: 12px;
+          background: linear-gradient(
+            110deg,
+            #f0fdf4,
+            #ffffff,
+            #ecfdf5
+          );
         }
 
-        .cert-award-icon {
-          animation: certAwardFloat 3.5s ease-in-out infinite;
-        }
+        @media (max-width: 640px) {
+          .cert-section {
+            padding-top: 52px;
+            padding-bottom: 52px;
+          }
 
-        @keyframes certAwardFloat {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-3px); }
-        }
+          .cert-card:hover {
+            transform: translateY(-2px);
+          }
 
-        .cert-link {
-          transition: color .3s ease, gap .3s ease;
-        }
-
-        .cert-link svg {
-          transition: transform .3s ease;
-        }
-
-        .cert-card:hover .cert-link svg {
-          transform: translate(3px, -3px);
-        }
-
-        .cert-bottom-glow {
-          position: absolute;
-          bottom: 0;
-          left: 15%;
-          width: 70%;
-          height: 1px;
-          background: linear-gradient(90deg, transparent, rgba(37,99,235,.6), transparent);
-          opacity: 0;
-          transition: opacity .4s ease;
-        }
-
-        .cert-card:hover .cert-bottom-glow {
-          opacity: 1;
+          .cert-reveal {
+            transform: translateY(16px);
+            transition-duration: .55s;
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .cert-premium *,
-          .cert-premium *::before,
-          .cert-premium *::after {
+          .cert-section *,
+          .cert-section *::before,
+          .cert-section *::after {
             animation: none !important;
             transition: none !important;
-            scroll-behavior: auto !important;
           }
 
           .cert-reveal {
@@ -332,97 +273,135 @@ function Certifications() {
         }
       `}</style>
 
-      <div className="cert-grid-bg" />
-      <div className="cert-orb cert-orb-one" />
-      <div className="cert-orb cert-orb-two" />
-
       <div className="relative mx-auto max-w-6xl">
+
         {/* Section Heading */}
-        <div className="cert-heading mb-12">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5">
-            <Sparkles size={13} className="text-blue-700" />
-            <span className="text-[10px] font-semibold uppercase tracking-[.22em] text-blue-700">
+        <div className="cert-heading mb-10 sm:mb-12">
+
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-3 py-1.5">
+            <Sparkles size={12} className="text-green-700" />
+
+            <span className="text-[9px] font-bold uppercase tracking-[.2em] text-green-700">
               Learning & Recognition
             </span>
           </div>
 
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Certifications & achievements
+            Certifications &{" "}
+            <span className="text-green-600">Achievements.</span>
           </h2>
 
-          <div className="cert-title-line mt-5" />
+          <div className="cert-heading-line mt-5" />
 
-          <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
+          <p className="mt-4 max-w-2xl text-xs leading-6 text-slate-500 sm:text-sm sm:leading-7">
             Every achievement represents a step forward in my learning journey,
             creativity, and professional growth.
           </p>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-1.5 text-[9px] font-semibold text-green-800">
+              <Award size={11} />
+              Professional Development
+            </span>
+
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-1.5 text-[9px] font-semibold text-green-800">
+              <Sparkles size={11} />
+              Skills & Achievements
+            </span>
+          </div>
         </div>
 
         {/* Certificate Cards */}
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
           {credentials.map((item, index) => (
             <article
               key={item.title}
-              style={{ "--delay": `${index * 110}ms` } as CSSProperties}
-              className="cert-reveal cert-card group rounded-2xl p-5 sm:p-6"
+              style={{ "--delay": `${index * 90}ms` } as CSSProperties}
+              className="cert-reveal cert-card group p-5 sm:p-6"
             >
-              <div className="cert-shine" />
+              <div className="flex items-center justify-between">
 
-              <div className="relative flex items-start justify-between">
-                <div className="cert-icon-wrap flex h-12 w-12 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-700">
-                  <div className="cert-icon-ring" />
-                  <Award className="cert-award-icon" size={23} />
+                <div className="cert-icon">
+                  <Award size={21} />
                 </div>
 
-                <span className="cert-number text-2xl font-bold tracking-tight">
+                <span className="cert-number">
                   {String(index + 1).padStart(2, "0")}
                 </span>
+
               </div>
 
-              <p className="mt-7 text-[10px] font-bold uppercase tracking-[.2em] text-blue-700">
-                {item.type}
-              </p>
+              <div className="mt-5">
 
-              <h3 className="mt-2 min-h-[48px] text-lg font-semibold leading-6 text-slate-900 transition-colors duration-300 group-hover:text-blue-700">
-                {item.title}
-              </h3>
+                <span className="cert-category">
+                  {item.type}
+                </span>
 
-              <p className="mt-2 text-sm font-medium text-slate-600">
-                {item.issuer}
-              </p>
+                <h3 className="mt-3 min-h-[48px] text-base font-semibold leading-6 text-slate-900 transition-colors duration-300 group-hover:text-green-700 sm:text-lg">
+                  {item.title}
+                </h3>
 
-              <div className="my-5 h-px bg-gradient-to-r from-slate-200 via-slate-200 to-transparent" />
+                <p className="mt-2 text-xs font-semibold text-slate-600">
+                  {item.issuer}
+                </p>
 
-              <p className="min-h-[40px] text-xs leading-5 text-slate-500">
+              </div>
+
+              <div className="my-5 h-px bg-slate-100" />
+
+              <p className="min-h-[40px] text-[11px] leading-5 text-slate-500">
                 {item.note}
               </p>
 
-              <div className="mt-5 flex items-center justify-between">
-                <span className="text-[10px] font-medium uppercase tracking-wider text-slate-500">
+              <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4">
+
+                <span className="text-[9px] font-semibold uppercase tracking-wider text-slate-400">
                   Credential
                 </span>
 
-                <span className="cert-link inline-flex items-center gap-2 text-xs font-semibold text-blue-600 group-hover:text-blue-800">
-                  Link pending
-                  <ExternalLink size={13} />
+                <span className="cert-action">
+                  Link Pending
+                  <ExternalLink size={12} />
                 </span>
-              </div>
 
-              <div className="cert-bottom-glow" />
+              </div>
             </article>
           ))}
+
         </div>
 
         {/* Bottom Note */}
-        <div className="cert-reveal mt-10 flex flex-col items-center justify-center gap-2 text-center sm:flex-row">
-          <Sparkles size={14} className="text-blue-600" />
-          <p className="text-xs text-slate-500">
-            Always learning. Always growing. Always building.
-          </p>
+        <div className="cert-reveal cert-bottom mt-8 flex flex-col items-center gap-3 p-5 text-center sm:mt-10 sm:flex-row sm:justify-between sm:px-7 sm:py-6">
+
+          <div className="flex items-center gap-3">
+
+            <div className="cert-icon">
+              <Award size={19} />
+            </div>
+
+            <div className="text-left">
+              <h3 className="text-sm font-semibold text-slate-900">
+                Continuous Learning. Consistent Growth.
+              </h3>
+
+              <p className="mt-1 text-[10px] leading-5 text-slate-500">
+                Every milestone is another step towards professional excellence.
+              </p>
+            </div>
+
+          </div>
+
+          <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-white px-3 py-2 text-[10px] font-semibold text-green-700">
+            <Sparkles size={12} />
+            Always Growing
+          </span>
+
         </div>
+
       </div>
     </section>
-  )
+  );
 }
 
-export default Certifications
+export default Certifications;

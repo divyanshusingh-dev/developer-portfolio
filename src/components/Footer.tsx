@@ -65,12 +65,13 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="premium-footer relative isolate overflow-hidden border-t border-slate-200 bg-slate-50 text-slate-600">
+    <footer className="premium-footer relative isolate overflow-hidden border-t border-slate-200 bg-white text-slate-600">
 
       <style>{`
         .premium-footer {
-          --footer-cyan: #22d3ee;
-          --footer-blue: #3b82f6;
+          --footer-green: #16a34a;
+          --footer-light: #22c55e;
+          --footer-bright: #4ade80;
         }
 
         .footer-orb {
@@ -87,7 +88,7 @@ export default function Footer() {
           height: 300px;
           top: -170px;
           left: 8%;
-          background: rgba(6, 182, 212, 0.12);
+          background: rgba(34, 197, 94, 0.12);
         }
 
         .footer-orb-two {
@@ -95,13 +96,17 @@ export default function Footer() {
           height: 260px;
           right: 5%;
           bottom: -170px;
-          background: rgba(37, 99, 235, 0.12);
+          background: rgba(22, 163, 74, 0.12);
           animation-delay: -5s;
         }
 
         @keyframes footerOrb {
-          from { transform: translate3d(0, 0, 0) scale(0.95); }
-          to { transform: translate3d(25px, -15px, 0) scale(1.08); }
+          from {
+            transform: translate3d(0, 0, 0) scale(0.95);
+          }
+          to {
+            transform: translate3d(25px, -15px, 0) scale(1.08);
+          }
         }
 
         .footer-light-line {
@@ -113,23 +118,33 @@ export default function Footer() {
           background: linear-gradient(
             90deg,
             transparent,
-            #22d3ee,
-            #60a5fa,
+            #22c55e,
+            #4ade80,
             transparent
           );
           animation: footerLightSweep 8s ease-in-out infinite;
         }
 
         @keyframes footerLightSweep {
-          0%, 15% { left: -35%; opacity: 0; }
-          30% { opacity: 1; }
-          75% { opacity: 1; }
-          100% { left: 110%; opacity: 0; }
+          0%, 15% {
+            left: -35%;
+            opacity: 0;
+          }
+          30% {
+            opacity: 1;
+          }
+          75% {
+            opacity: 1;
+          }
+          100% {
+            left: 110%;
+            opacity: 0;
+          }
         }
 
         .footer-glass {
-          background: rgba(255, 255, 255, 0.025);
-          border: 1px solid rgba(255, 255, 255, 0.075);
+          background: rgba(255, 255, 255, 0.65);
+          border: 1px solid rgba(148, 163, 184, 0.18);
           backdrop-filter: blur(14px);
           -webkit-backdrop-filter: blur(14px);
           transition:
@@ -141,9 +156,9 @@ export default function Footer() {
 
         .footer-glass:hover {
           transform: translateY(-4px);
-          border-color: rgba(37, 99, 235, 0.28);
-          background: rgba(37, 99, 235, 0.05);
-          box-shadow: 0 12px 30px rgba(8, 145, 178, 0.09);
+          border-color: rgba(34, 197, 94, 0.35);
+          background: rgba(34, 197, 94, 0.07);
+          box-shadow: 0 12px 30px rgba(22, 163, 74, 0.10);
         }
 
         .footer-social-icon {
@@ -152,7 +167,7 @@ export default function Footer() {
 
         .footer-glass:hover .footer-social-icon {
           transform: scale(1.12) rotate(-5deg);
-          color: #67e8f9;
+          color: #16a34a;
         }
 
         .footer-social-arrow {
@@ -171,14 +186,14 @@ export default function Footer() {
 
         .footer-brand-mark:hover {
           transform: translateY(-3px) rotate(-4deg);
-          box-shadow: 0 0 24px rgba(37, 99, 235, 0.12);
+          box-shadow: 0 0 24px rgba(34, 197, 94, 0.18);
         }
 
         .footer-heading-line {
           width: 35px;
           height: 2px;
           border-radius: 10px;
-          background: linear-gradient(90deg, #22d3ee, #3b82f6);
+          background: linear-gradient(90deg, #16a34a, #4ade80);
         }
 
         .footer-legal-link {
@@ -193,12 +208,12 @@ export default function Footer() {
           bottom: -4px;
           width: 0;
           height: 1px;
-          background: #22d3ee;
+          background: #16a34a;
           transition: width 250ms ease;
         }
 
         .footer-legal-link:hover {
-          color: #67e8f9;
+          color: #15803d;
         }
 
         .footer-legal-link:hover::after {
@@ -210,8 +225,14 @@ export default function Footer() {
         }
 
         @keyframes footerContentIn {
-          from { opacity: 0; transform: translateY(14px); }
-          to { opacity: 1; transform: translateY(0); }
+          from {
+            opacity: 0;
+            transform: translateY(14px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -231,30 +252,30 @@ export default function Footer() {
         }
       `}</style>
 
-      {/* Ambient background */}
+      {/* Ambient Background */}
       <div aria-hidden="true" className="footer-orb footer-orb-one" />
       <div aria-hidden="true" className="footer-orb footer-orb-two" />
       <div aria-hidden="true" className="footer-light-line" />
 
       <div className="footer-content relative z-10 mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14 lg:px-10">
 
-        {/* Main section */}
+        {/* Main Section */}
         <div className="grid grid-cols-1 gap-12 md:grid-cols-[1fr_1.1fr] md:gap-16">
 
-          {/* Brand section */}
+          {/* Brand Section */}
           <div className="max-w-md">
             <Link
               to="/"
               aria-label="Divyanshu Singh - Home"
               className="group inline-flex items-center gap-3"
             >
-              <span className="footer-brand-mark flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-600/[0.15] to-blue-500/[0.08] text-sm font-extrabold tracking-wide text-blue-700">
+              <span className="footer-brand-mark flex h-12 w-12 items-center justify-center rounded-2xl border border-green-200 bg-gradient-to-br from-green-600/[0.15] to-green-500/[0.08] text-sm font-extrabold tracking-wide text-green-700">
                 DS
               </span>
 
               <span className="text-xl font-bold tracking-tight text-slate-900">
                 Divyanshu
-                <span className="ml-1 text-blue-600">Singh</span>
+                <span className="ml-1 text-green-600">Singh</span>
               </span>
             </Link>
 
@@ -266,9 +287,9 @@ export default function Footer() {
 
             <a
               href="mailto:divyanshusingh2006r@gmail.com"
-              className="group mt-6 inline-flex items-center gap-2.5 text-sm font-medium text-slate-600 transition-colors duration-300 hover:text-blue-700"
+              className="group mt-6 inline-flex items-center gap-2.5 text-sm font-medium text-slate-600 transition-colors duration-300 hover:text-green-700"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 transition-all duration-300 group-hover:border-blue-200 group-hover:bg-blue-50">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white transition-all duration-300 group-hover:border-green-200 group-hover:bg-green-50">
                 <svg
                   className="h-4 w-4"
                   viewBox="0 0 24 24"
@@ -281,20 +302,24 @@ export default function Footer() {
                   <path d="m3 7 9 6 9-6" />
                 </svg>
               </span>
+
               Contact me
+
               <span className="transition-transform duration-300 group-hover:translate-x-1">
                 →
               </span>
             </a>
           </div>
 
-          {/* Social section */}
+          {/* Social Section */}
           <div>
             <div className="mb-6">
               <h2 className="text-base font-semibold tracking-wide text-slate-900">
                 Let's Connect
               </h2>
+
               <div className="footer-heading-line mt-3" />
+
               <p className="mt-3 text-sm leading-6 text-slate-500">
                 Feel free to connect or explore my work.
               </p>
@@ -306,7 +331,11 @@ export default function Footer() {
                   key={social.name}
                   href={social.href}
                   target={social.name === "Email" ? undefined : "_blank"}
-                  rel={social.name === "Email" ? undefined : "noopener noreferrer"}
+                  rel={
+                    social.name === "Email"
+                      ? undefined
+                      : "noopener noreferrer"
+                  }
                   aria-label={social.label}
                   className="footer-glass group flex min-h-[58px] items-center gap-2.5 rounded-xl px-3 py-3 text-sm text-slate-500"
                 >
@@ -323,13 +352,13 @@ export default function Footer() {
                     {social.icon}
                   </svg>
 
-                  <span className="min-w-0 truncate transition-colors duration-300 group-hover:text-blue-700">
+                  <span className="min-w-0 truncate transition-colors duration-300 group-hover:text-green-700">
                     {social.name}
                   </span>
 
                   <span
                     aria-hidden="true"
-                    className="footer-social-arrow ml-auto text-xs text-blue-600"
+                    className="footer-social-arrow ml-auto text-xs text-green-600"
                   >
                     ↗
                   </span>
@@ -340,16 +369,16 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <div className="my-10 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <div className="my-10 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent" />
 
-        {/* Bottom section */}
+        {/* Bottom Section */}
         <div className="flex flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
 
           <p className="text-xs leading-6 text-slate-500">
             © {currentYear}{" "}
             <Link
               to="/copyright"
-              className="font-medium text-slate-600 transition-colors duration-300 hover:text-blue-600"
+              className="font-medium text-slate-600 transition-colors duration-300 hover:text-green-600"
             >
               Divyanshu Singh
             </Link>
@@ -360,15 +389,24 @@ export default function Footer() {
             aria-label="Legal information"
             className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3"
           >
-            <Link to="/copyright" className="footer-legal-link text-xs text-slate-500">
+            <Link
+              to="/copyright"
+              className="footer-legal-link text-xs text-slate-500"
+            >
               Copyright
             </Link>
 
-            <Link to="/privacy-policy" className="footer-legal-link text-xs text-slate-500">
+            <Link
+              to="/privacy-policy"
+              className="footer-legal-link text-xs text-slate-500"
+            >
               Privacy Policy
             </Link>
 
-            <Link to="/terms-of-use" className="footer-legal-link text-xs text-slate-500">
+            <Link
+              to="/terms-of-use"
+              className="footer-legal-link text-xs text-slate-500"
+            >
               Terms of Use
             </Link>
           </nav>
