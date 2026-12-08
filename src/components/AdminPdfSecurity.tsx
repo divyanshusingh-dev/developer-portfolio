@@ -1,4 +1,4 @@
-﻿import {
+import {
   useEffect,
   useMemo,
   useRef,
@@ -9,208 +9,23 @@ import type {
   FormEvent,
 } from "react"
 import AdminLogin from "./AdminLogin"
+import { API_BASE, PDF_OPTIONS, SCHOOL_MARKSHEET_SLOTS, SEMESTER_SLOTS } from "./AdminPdfSecurity/config"
+import { formatDate, formatFileSize } from "./AdminPdfSecurity/utils"
+import type { Announcement, PdfSetting, SecurityResponse } from "./AdminPdfSecurity/types"
+import { getAnnouncementViewData } from "./AdminPdfSecurity/announcementFilters"
+import { getFilteredAdmins } from "./AdminPdfSecurity/adminFilters"
+import { buildAdminReportCsv } from "./AdminPdfSecurity/adminReport"
+import { createActivityLogEntry, loadActivityLog, loadSeenPendingCount, saveActivityLog, saveSeenPendingCount } from "./AdminPdfSecurity/activityLog"
+import { downloadAdminPdf, previewAdminPdf } from "./AdminPdfSecurity/pdfActions"
+import { deleteAdminPdf, changeAdminPdfPassword, changeAllAdminPdfPasswords } from "./AdminPdfSecurity/pdfManagementApi"
+import { uploadAdminPdf } from "./AdminPdfSecurity/pdfUpload"
+import { buildAnnouncementFormData } from "./AdminPdfSecurity/announcementUpload"
+import { fetchAnnouncements, publishAnnouncement, removeAnnouncement } from "./AdminPdfSecurity/announcementApi"
+import { requestAdminPasswordOtp, verifyAdminPasswordOtp, completeAdminPasswordReset } from "./AdminPdfSecurity/passwordResetApi"
+import { getAdminHeaders as buildAdminHeaders, fetchAdminManagement, submitAdminRegistrationApi, updateAdminRequestApi, updateRegisteredAdminApi } from "./AdminPdfSecurity/adminManagementApi"
 import AdminManagement from "./AdminPdfSecurity/AdminManagement"
+import AnnouncementsPanel from "./AdminPdfSecurity/AnnouncementsPanel"
 import type { AdminRequest, AdminUser, ActivityLogEntry, AdminConfirmation } from "./AdminPdfSecurity/AdminManagement"
-
-type PdfSetting = {
-  slot: string
-  fileName: string
-  displayName: string
-  isSemester: boolean
-  protected: boolean
-  enabled: boolean
-  effectiveProtected: boolean
-  sgpa: number | null
-  percentage: number | null
-  sizeBytes: number
-  uploadedAt: string | null
-  builtIn: boolean
-  hasFile: boolean
-  available: boolean
-}
-
-type SecurityResponse = {
-  masterProtected: boolean
-  files: PdfSetting[]
-  overallCgpa: number | null
-}
-
-const API_BASE =
-  window.location.hostname === "localhost" ||
-  window.location.hostname === "127.0.0.1"
-    ? "http://localhost:5000"
-    : "https://developer-portfolio-8.onrender.com"
-
-// Read API responses safely. If the server/proxy returns an HTML error page,
-// show a useful message instead of the confusing "Unexpected token '<'" error.
-async function readApiResponse(response: Response): Promise<any> {
-  const responseText = await response.text()
-  if (!responseText.trim()) return {}
-
-  try {
-    return JSON.parse(responseText)
-  } catch {
-    const endpointHint = response.url || "the API endpoint"
-    if (responseText.trimStart().startsWith("<")) {
-      throw new Error(
-        `The server returned an HTML page instead of JSON (${response.status}). Check that the latest backend is deployed and the API route exists: ${endpointHint}`,
-      )
-    }
-    throw new Error(`The server returned an invalid response (${response.status}).`)
-  }
-}
-
-function normalizeAnnouncement(raw: any): Announcement {
-  const rawAttachment = raw?.attachment
-  const attachmentUrl = typeof rawAttachment?.url === "string"
-    ? (rawAttachment.url.startsWith("http") ? rawAttachment.url : `${API_BASE}${rawAttachment.url}`)
-    : ""
-
-  return {
-    ...raw,
-    id: String(raw?.id ?? raw?._id ?? ""),
-    title: String(raw?.title ?? ""),
-    message: String(raw?.message ?? ""),
-    priority: raw?.priority === "urgent" || raw?.priority === "important" ? raw.priority : "normal",
-    createdAt: String(raw?.createdAt ?? new Date().toISOString()),
-    expiresAt: raw?.expiresAt ? String(raw.expiresAt) : null,
-    // Supports the common API shapes used for creator metadata. The backend
-    // must populate these fields from the authenticated admin, never the form.
-    createdById: String(
-      raw?.createdById ?? raw?.createdBy?._id ?? raw?.createdBy?.id ?? raw?.postedBy?._id ?? "",
-    ),
-    createdByName: String(
-      raw?.createdByName ||
-      raw?.postedByName ||
-      raw?.createdBy?.name ||
-      raw?.postedBy?.name ||
-      raw?.adminName ||
-      (typeof raw?.createdBy === "string" && !raw.createdBy.includes("@") ? raw.createdBy : "") ||
-      "Unknown admin",
-    ),
-    createdByEmail: String(
-      raw?.createdByEmail ?? raw?.postedByEmail ?? raw?.createdBy?.email ?? raw?.postedBy?.email ?? raw?.adminEmail ?? "",
-    ).toLowerCase(),
-    createdByRole: String(
-      raw?.createdByRole ?? raw?.postedByRole ?? raw?.createdBy?.role ?? raw?.postedBy?.role ?? "admin",
-    ),
-    attachment: rawAttachment && attachmentUrl ? {
-      fileName: String(rawAttachment.name || rawAttachment.originalName || "attachment"),
-      mimeType: String(rawAttachment.mimeType || "application/octet-stream"),
-      sizeBytes: Number(rawAttachment.sizeBytes || 0),
-      url: attachmentUrl,
-    } : null,
-  }
-}
-
-const PDF_OPTIONS = [
-  {
-    slot: "classX",
-    label: "10th Marksheet",
-    fileName: "10th-marksheet.pdf",
-  },
-  {
-    slot: "classXII",
-    label: "12th Marksheet",
-    fileName: "12th-marksheet.pdf",
-  },
-  {
-    slot: "classXMigration",
-    label: "10th Migration Certificate",
-    fileName: "10th-Migration Certificate.pdf",
-  },
-  {
-    slot: "classXIIMigration",
-    label: "12th Migration Certificate",
-    fileName: "12th-Migration Certificate.pdf",
-  },
-  {
-    slot: "firstSemester",
-    label: "1st Semester",
-    fileName: "1st-semester-dmc.pdf",
-  },
-  {
-    slot: "secondSemester",
-    label: "2nd Semester",
-    fileName: "2nd-semester-dmc.pdf",
-  },
-  {
-    slot: "thirdSemester",
-    label: "3rd Semester",
-    fileName: "3rd-semester-dmc.pdf",
-  },
-  {
-    slot: "fourthSemester",
-    label: "4th Semester",
-    fileName: "4th-semester-dmc.pdf",
-  },
-  {
-    slot: "fifthSemester",
-    label: "5th Semester",
-    fileName: "5th-semester-dmc.pdf",
-  },
-  {
-    slot: "sixthSemester",
-    label: "6th Semester",
-    fileName: "6th-semester-dmc.pdf",
-  },
-  {
-    slot: "degreeCertificate",
-    label: "Degree Certificate",
-    fileName: "degree-certificate.pdf",
-  },
-  {
-    slot: "resume",
-    label: "Resume",
-    fileName: "resume.pdf",
-  },
-]
-
-const SEMESTER_SLOTS = new Set([
-  "firstSemester",
-  "secondSemester",
-  "thirdSemester",
-  "fourthSemester",
-  "fifthSemester",
-  "sixthSemester",
-])
-
-const SCHOOL_MARKSHEET_SLOTS = new Set([
-  "classX",
-  "classXII",
-])
-
-function formatFileSize(bytes: number) {
-  if (!bytes) return "Not available"
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) {
-    return `${(bytes / 1024).toFixed(1)} KB`
-  }
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`
-}
-
-function formatDate(value: string | null) {
-  if (!value) return "Not updated"
-
-  return new Date(value).toLocaleString("en-IN", {
-    dateStyle: "medium",
-    timeStyle: "short",
-  })
-}
-
-type Announcement = {
-  id: string
-  title: string
-  message: string
-  priority: "normal" | "important" | "urgent"
-  createdAt: string
-  expiresAt: string | null
-  createdById?: string
-  createdByName: string
-  createdByEmail: string
-  createdByRole: string
-  attachment?: { fileName: string; mimeType: string; sizeBytes: number; url: string } | null
-}
 
 function AdminPdfSecurity() {
   const [password, setPassword] = useState("")
@@ -305,26 +120,14 @@ function AdminPdfSecurity() {
   const [announcementFormSuccess, setAnnouncementFormSuccess] = useState("")
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem("admin_panel_activity_log")
-      if (stored) setActivityLog(JSON.parse(stored).slice(0, 30))
-      setSeenPendingCount(Number(localStorage.getItem("admin_panel_seen_pending") || "0"))
-    } catch {
-      // Ignore unavailable or malformed local activity data.
-    }
+    setActivityLog(loadActivityLog())
+    setSeenPendingCount(loadSeenPendingCount())
   }, [])
 
   const loadAnnouncements = async (): Promise<boolean> => {
     try {
-      const response = await fetch(`${API_BASE}/api/announcements`, {
-        headers: { Accept: "application/json" },
-      })
-      const data = await readApiResponse(response)
-      if (!response.ok) throw new Error(data.message || `Unable to load announcements (HTTP ${response.status}).`)
-      const parsed = Array.isArray(data.announcements)
-        ? data.announcements.map(normalizeAnnouncement).filter((item: Announcement) => item.id)
-        : []
-      setAnnouncements(parsed.slice(0, 50))
+      const parsed = await fetchAnnouncements(API_BASE)
+      setAnnouncements(parsed)
       setAnnouncementFormError("")
       return true
     } catch (loadError) {
@@ -352,27 +155,15 @@ function AdminPdfSecurity() {
       return
     }
     try {
-      if (announcementFile) {
-        const allowedTypes = ["application/pdf", "image/png", "image/jpeg", "image/webp"]
-        if (!allowedTypes.includes(announcementFile.type)) throw new Error("Choose a PDF, PNG, JPG, or WebP file.")
-        if (announcementFile.size > 2 * 1024 * 1024) throw new Error("Attachment must be 2 MB or smaller.")
-      }
-
-      // Backend expects multipart/form-data with the uploaded file in req.file.
-      const formData = new FormData()
-      formData.append("title", title)
-      formData.append("message", message)
-      formData.append("priority", announcementPriority)
-      formData.append("expiresAt", announcementExpiry ? new Date(`${announcementExpiry}T23:59:59`).toISOString() : "")
-      if (announcementFile) formData.append("attachment", announcementFile)
-
-      const response = await fetch(`${API_BASE}/api/admin/announcements`, {
-        method: "POST",
-        headers: getAdminHeaders(password, adminEmail),
-        body: formData,
+      const formData = buildAnnouncementFormData({
+        title,
+        message,
+        priority: announcementPriority,
+        expiry: announcementExpiry,
+        file: announcementFile,
       })
-      const data = await readApiResponse(response)
-      if (!response.ok) throw new Error(data.message || `Unable to publish announcement (HTTP ${response.status}).`)
+
+      const data = await publishAnnouncement(API_BASE, formData, getAdminHeaders(password, adminEmail))
       const refreshSucceeded = await loadAnnouncements()
       if (!refreshSucceeded) {
         throw new Error("The server accepted the announcement, but the list could not refresh. Check the API status before publishing again.")
@@ -409,12 +200,7 @@ function AdminPdfSecurity() {
     setAnnouncementFormError("")
     setAnnouncementFormSuccess("")
     try {
-      const response = await fetch(`${API_BASE}/api/admin/announcements/${encodeURIComponent(id)}`, {
-        method: "DELETE",
-        headers: getAdminHeaders(password, adminEmail),
-      })
-      const data = await readApiResponse(response)
-      if (!response.ok) throw new Error(data.message || `Unable to delete announcement (HTTP ${response.status}).`)
+      const data = await removeAnnouncement(API_BASE, id, getAdminHeaders(password, adminEmail))
       setAnnouncements((current) => current.filter((announcement) => announcement.id !== id))
       setAnnouncementFormSuccess(data.message || "Announcement deleted.")
       recordActivity("Announcement deleted", item.title)
@@ -423,35 +209,15 @@ function AdminPdfSecurity() {
     }
   }
 
-  const visibleAnnouncements = announcements.filter((item) => !item.expiresAt || new Date(item.expiresAt).getTime() >= Date.now())
-  const filteredAnnouncements = announcements.filter((item) => {
-    const now = new Date()
-    const created = new Date(item.createdAt)
-    const expiry = item.expiresAt ? new Date(item.expiresAt) : null
-    const expired = Boolean(expiry && expiry.getTime() < now.getTime())
-    const query = announcementSearch.trim().toLowerCase()
-    const matchesSearch = !query || item.title.toLowerCase().includes(query) || item.message.toLowerCase().includes(query)
-    const matchesPriority = announcementPriorityFilter === "all" || item.priority === announcementPriorityFilter
-    const matchesStatus = announcementStatusFilter === "all" || (announcementStatusFilter === "active" ? !expired : expired)
-    let matchesDate = true
-    if (announcementDateFilter === "today") {
-      matchesDate = created.toDateString() === now.toDateString()
-    } else if (announcementDateFilter === "7" || announcementDateFilter === "30") {
-      const days = Number(announcementDateFilter)
-      const start = new Date(now)
-      start.setDate(start.getDate() - days)
-      start.setHours(0, 0, 0, 0)
-      matchesDate = created >= start && created <= now
-    } else if (announcementDateFilter === "custom") {
-      const from = announcementDateFrom ? new Date(`${announcementDateFrom}T00:00:00`) : null
-      const to = announcementDateTo ? new Date(`${announcementDateTo}T23:59:59.999`) : null
-      matchesDate = (!from || created >= from) && (!to || created <= to)
-    }
-    const adminKey = item.createdByEmail || item.createdById || item.createdByName
-    const matchesAdmin = announcementAdminFilter === "all" || adminKey === announcementAdminFilter
-    return matchesSearch && matchesPriority && matchesDate && matchesAdmin && matchesStatus
+  const { visibleAnnouncements, filteredAnnouncements, announcementAdminOptions } = getAnnouncementViewData(announcements, {
+    search: announcementSearch,
+    priority: announcementPriorityFilter,
+    date: announcementDateFilter,
+    dateFrom: announcementDateFrom,
+    dateTo: announcementDateTo,
+    admin: announcementAdminFilter,
+    status: announcementStatusFilter,
   })
-  const announcementAdminOptions = Array.from(new Map(announcements.map((item) => [item.createdByEmail || item.createdById || item.createdByName, item])).entries())
 
   useEffect(() => {
     if (pendingAdminRequests.length > seenPendingCount) {
@@ -460,32 +226,23 @@ function AdminPdfSecurity() {
   }, [pendingAdminRequests.length, seenPendingCount])
 
   const recordActivity = (action: string, detail: string) => {
-    const entry = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, action, detail, at: new Date().toISOString() }
+    const entry = createActivityLogEntry(action, detail)
     setActivityLog((current) => {
       const next = [entry, ...current].slice(0, 30)
-      try { localStorage.setItem("admin_panel_activity_log", JSON.stringify(next)) } catch { /* storage may be unavailable */ }
+      saveActivityLog(next)
       return next
     })
   }
 
   const markPendingNotificationsSeen = () => {
     setSeenPendingCount(pendingAdminRequests.length)
-    try { localStorage.setItem("admin_panel_seen_pending", String(pendingAdminRequests.length)) } catch { /* storage may be unavailable */ }
+    saveSeenPendingCount(pendingAdminRequests.length)
   }
 
-  const filteredAdmins = registeredAdmins.filter((user) => {
-    const query = adminSearch.trim().toLowerCase()
-    const matchesQuery = !query || user.name.toLowerCase().includes(query) || user.email.toLowerCase().includes(query)
-    const matchesStatus = adminStatusFilter === "all" || user.status === adminStatusFilter
-    return matchesQuery && matchesStatus
-  })
+  const filteredAdmins = getFilteredAdmins(registeredAdmins, adminSearch, adminStatusFilter)
 
   const exportAdminReport = () => {
-    const rows = [
-      ["Name", "Email", "Role", "Status", "Created At", "Updated At"],
-      ...filteredAdmins.map((user) => [user.name, user.email, user.role, user.status, user.createdAt, user.updatedAt]),
-    ]
-    const csv = rows.map((row) => row.map((value) => `"${String(value ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n")
+    const csv = buildAdminReportCsv(filteredAdmins)
     const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8;" })
     const url = URL.createObjectURL(blob)
     const link = document.createElement("a")
@@ -574,16 +331,7 @@ function AdminPdfSecurity() {
 
     try {
       setResetLoading(true)
-      const response = await fetch(`${API_BASE}/api/admin/password-reset/request`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      })
-
-      const data = await response.json()
-      if (!response.ok) {
-        throw new Error(data.message || "Unable to send OTP.")
-      }
+      const data = await requestAdminPasswordOtp(email)
 
       setResetStep("otp")
       setOtpCooldown(60)
@@ -608,16 +356,7 @@ function AdminPdfSecurity() {
 
     try {
       setResetLoading(true)
-      const response = await fetch(`${API_BASE}/api/admin/password-reset/verify`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: resetEmail.trim().toLowerCase(), otp }),
-      })
-
-      const data = await response.json()
-      if (!response.ok) {
-        throw new Error(data.message || "Invalid OTP.")
-      }
+      const data = await verifyAdminPasswordOtp(resetEmail.trim().toLowerCase(), otp)
 
       setResetToken(data.resetToken)
       setResetStep("password")
@@ -677,21 +416,12 @@ function AdminPdfSecurity() {
 
     try {
       setResetLoading(true)
-      const response = await fetch(`${API_BASE}/api/admin/password-reset/complete`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: resetEmail.trim().toLowerCase(),
-          resetToken,
-          newPassword: formNewAdminPassword,
-          confirmPassword: formConfirmAdminPassword,
-        }),
+      const data = await completeAdminPasswordReset({
+        email: resetEmail.trim().toLowerCase(),
+        resetToken,
+        newPassword: formNewAdminPassword,
+        confirmPassword: formConfirmAdminPassword,
       })
-
-      const data = await response.json().catch(() => ({}))
-      if (!response.ok) {
-        throw new Error(data.message || "Unable to change admin password.")
-      }
 
       setResetSuccess(data.message || "Admin password changed successfully.")
       setPassword("")
@@ -765,15 +495,8 @@ function AdminPdfSecurity() {
   }, [selectedExistingFile])
 
 
-  const getAdminHeaders = (
-    passwordValue = password,
-    emailValue = adminEmail,
-    includeJson = false
-  ) => ({
-    ...(includeJson ? { "Content-Type": "application/json" } : {}),
-    "X-Admin-Password": passwordValue,
-    ...(emailValue ? { "X-Admin-Email": emailValue } : {}),
-  })
+  const getAdminHeaders = (passwordValue = password, emailValue = adminEmail, includeJson = false) =>
+    buildAdminHeaders(passwordValue, emailValue, includeJson)
 
   const loadAdminManagement = async (
     adminPassword = password,
@@ -782,24 +505,9 @@ function AdminPdfSecurity() {
     try {
       setAdminManagementLoading(true)
       const headers = getAdminHeaders(adminPassword, emailValue)
-
-      const [requestsResponse, usersResponse] = await Promise.all([
-        fetch(`${API_BASE}/api/admin/requests`, { headers }),
-        fetch(`${API_BASE}/api/admin/users`, { headers }),
-      ])
-
-      const requestsData = await requestsResponse.json()
-      const usersData = await usersResponse.json()
-
-      if (!requestsResponse.ok) {
-        throw new Error(requestsData.message || "Unable to load admin requests.")
-      }
-      if (!usersResponse.ok) {
-        throw new Error(usersData.message || "Unable to load registered admins.")
-      }
-
-      setPendingAdminRequests(requestsData.requests || [])
-      setRegisteredAdmins(usersData.users || [])
+      const data = await fetchAdminManagement(API_BASE, headers)
+      setPendingAdminRequests(data.requests)
+      setRegisteredAdmins(data.users)
       setAdminDataLastRefreshed(new Date().toISOString())
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to load admin management.")
@@ -835,21 +543,12 @@ function AdminPdfSecurity() {
 
     try {
       setRegistrationLoading(true)
-      const response = await fetch(`${API_BASE}/api/admin/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          password: registrationPassword,
-          confirmPassword: registrationConfirmPassword,
-        }),
+      const data = await submitAdminRegistrationApi(API_BASE, {
+        name,
+        email,
+        password: registrationPassword,
+        confirmPassword: registrationConfirmPassword,
       })
-
-      const data = await response.json()
-      if (!response.ok) {
-        throw new Error(data.message || "Unable to submit registration.")
-      }
 
       setRegistrationSuccess(data.message || "Registration submitted successfully.")
       setRegistrationName("")
@@ -871,12 +570,7 @@ function AdminPdfSecurity() {
     try {
       setAdminManagementLoading(true)
       setError("")
-      const response = await fetch(`${API_BASE}/api/admin/requests/${id}/${action}`, {
-        method: "POST",
-        headers: getAdminHeaders(),
-      })
-      const data = await response.json()
-      if (!response.ok) throw new Error(data.message || `Unable to ${action} admin request.`)
+      const data = await updateAdminRequestApi(API_BASE, id, action, getAdminHeaders())
       setSuccess(data.message || `Admin request ${action}d successfully.`)
       recordActivity(`Request ${action}d`, `Registration request ${id}`)
       await loadAdminManagement()
@@ -891,13 +585,7 @@ function AdminPdfSecurity() {
     try {
       setAdminManagementLoading(true)
       setError("")
-      const method = action === "delete" ? "DELETE" : "POST"
-      const response = await fetch(`${API_BASE}/api/admin/users/${id}${action === "delete" ? "" : `/${action}`}`, {
-        method,
-        headers: getAdminHeaders(),
-      })
-      const data = await response.json()
-      if (!response.ok) throw new Error(data.message || `Unable to ${action} admin.`)
+      const data = await updateRegisteredAdminApi(API_BASE, id, action, getAdminHeaders())
       setSuccess(data.message || `Admin ${action}d successfully.`)
       recordActivity(`Admin ${action}d`, `Administrator ${id}`)
       await loadAdminManagement()
@@ -1173,42 +861,19 @@ function AdminPdfSecurity() {
     try {
       setIsUploading(true)
 
-      const formData = new FormData()
-      formData.append("pdf", selectedFile)
-      formData.append("slot", selectedSlot)
-      formData.append("password", uploadPassword)
-      formData.append(
-        "protected",
-        uploadProtected ? "true" : "false"
-      )
-
-      if (SEMESTER_SLOTS.has(selectedSlot)) {
-        formData.append("sgpa", uploadSgpa)
-      }
-
-      if (SCHOOL_MARKSHEET_SLOTS.has(selectedSlot)) {
-        formData.append("percentage", uploadPercentage)
-      }
-
-      const response = await fetch(
-        `${API_BASE}/api/admin/pdf/upload`,
-        {
-          method: "POST",
-          headers: {
-            "X-Admin-Password": password,
-            "X-Admin-Email": adminEmail,
-          },
-          body: formData,
-        }
-      )
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(
-          data.message || "Unable to upload PDF."
-        )
-      }
+      const data = await uploadAdminPdf({
+        apiBase: API_BASE,
+        file: selectedFile,
+        slot: selectedSlot,
+        password: uploadPassword,
+        protected: uploadProtected,
+        sgpa: SEMESTER_SLOTS.has(selectedSlot) ? uploadSgpa : undefined,
+        percentage: SCHOOL_MARKSHEET_SLOTS.has(selectedSlot)
+          ? uploadPercentage
+          : undefined,
+        adminPassword: password,
+        adminEmail,
+      })
 
       setSuccess(
         data.message || `${selectedOption.label} uploaded successfully.`
@@ -1527,95 +1192,23 @@ function AdminPdfSecurity() {
     setAcademicEditValue("")
   }
   const handleAdminDownload = async (file: PdfSetting) => {
-    if (!file.hasFile) {
-      setError(`${file.displayName} has not been uploaded yet.`)
-      return
-    }
-
     try {
       setError("")
       setSuccess("")
-
-      const response = await fetch(
-        `${API_BASE}/api/admin/pdf/${encodeURIComponent(
-          file.fileName
-        )}`,
-        {
-          headers: {
-            "X-Admin-Password": password,
-            "X-Admin-Email": adminEmail,
-          },
-        }
-      )
-
-      if (!response.ok) {
-        const data = await response.json()
-        throw new Error(
-          data.message || "Unable to download PDF."
-        )
-      }
-
-      const blob = await response.blob()
-      const url = URL.createObjectURL(blob)
-      const link = document.createElement("a")
-
-      link.href = url
-      link.download = file.fileName
-      document.body.appendChild(link)
-      link.click()
-      link.remove()
-      URL.revokeObjectURL(url)
-
+      await downloadAdminPdf(API_BASE, file, password, adminEmail)
       setSuccess(`${file.displayName} downloaded successfully.`)
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to download PDF."
-      )
+      setError(err instanceof Error ? err.message : "Unable to download PDF.")
     }
   }
 
   const handlePreview = async (file: PdfSetting) => {
-    if (!file.hasFile) {
-      setError(`${file.displayName} has not been uploaded yet.`)
-      return
-    }
-
     try {
       setError("")
       setSuccess("")
-
-      const response = await fetch(
-        `${API_BASE}/api/admin/pdf/preview/${encodeURIComponent(
-          file.fileName
-        )}`,
-        {
-          headers: {
-            "X-Admin-Password": password,
-            "X-Admin-Email": adminEmail,
-          },
-        }
-      )
-
-      if (!response.ok) {
-        const data = await response.json()
-        throw new Error(
-          data.message || "Unable to preview PDF."
-        )
-      }
-
-      const blob = await response.blob()
-      const url = URL.createObjectURL(blob)
-      window.open(url, "_blank", "noopener,noreferrer")
-
-      setTimeout(() => URL.revokeObjectURL(url), 60_000)
+      await previewAdminPdf(API_BASE, file, password, adminEmail)
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to preview PDF."
-      )
+      setError(err instanceof Error ? err.message : "Unable to preview PDF.")
     }
   }
 
@@ -1644,24 +1237,10 @@ function AdminPdfSecurity() {
       setError("")
       setSuccess("")
 
-      const response = await fetch(
-        `${API_BASE}/api/admin/pdf/${encodeURIComponent(
-          file.fileName
-        )}`,
-        {
-          method: "DELETE",
-          headers: {
-            "X-Admin-Password": password,
-            "X-Admin-Email": adminEmail,
-          },
-        }
-      )
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(data.message || "Unable to delete PDF.")
-      }
+      const data = await deleteAdminPdf(file.fileName, {
+        password,
+        email: adminEmail,
+      })
 
       setSuccess(data.message || "PDF deleted successfully.")
       await loadSecuritySettings(password)
@@ -1691,28 +1270,11 @@ function AdminPdfSecurity() {
       setError("")
       setSuccess("")
 
-      const response = await fetch(
-        `${API_BASE}/api/admin/security/password/${encodeURIComponent(
-          passwordModalFile.fileName
-        )}`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Admin-Password": password,
-            "X-Admin-Email": adminEmail,
-          },
-          body: JSON.stringify({ password: newPdfPassword }),
-        }
+      const data = await changeAdminPdfPassword(
+        passwordModalFile.fileName,
+        newPdfPassword,
+        { password, email: adminEmail }
       )
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(
-          data.message || "Unable to change PDF password."
-        )
-      }
 
       setSuccess(data.message || "PDF password changed successfully.")
       setNewPdfPassword("")
@@ -1748,26 +1310,10 @@ function AdminPdfSecurity() {
       setError("")
       setSuccess("")
 
-      const response = await fetch(
-        `${API_BASE}/api/admin/security/password/all`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Admin-Password": password,
-            "X-Admin-Email": adminEmail,
-          },
-          body: JSON.stringify({ password: allPdfPassword }),
-        }
+      const data = await changeAllAdminPdfPasswords(
+        allPdfPassword,
+        { password, email: adminEmail }
       )
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(
-          data.message || "Unable to change all PDF passwords."
-        )
-      }
 
       setSuccess(
         data.message || "Passwords changed successfully."
@@ -2004,7 +1550,7 @@ function AdminPdfSecurity() {
             activityLog={activityLog}
             showActivityLog={showActivityLog}
             setShowActivityLog={setShowActivityLog}
-            setConfirmationModal={(value) => setConfirmationModal(value)}
+            setConfirmationModal={(value: React.SetStateAction<AdminConfirmation | null>) => setConfirmationModal(value)}
             onClearActivityLog={() => {
               setActivityLog([])
               try { localStorage.removeItem("admin_panel_activity_log") } catch { /* storage may be unavailable */ }
@@ -2013,8 +1559,8 @@ function AdminPdfSecurity() {
             onLoadAdminManagement={() => void loadAdminManagement()}
             seenPendingCount={seenPendingCount}
             onMarkPendingNotificationsSeen={markPendingNotificationsSeen}
-            onUpdateAdminRequest={(id, action) => void updateAdminRequest(id, action)}
-            onUpdateRegisteredAdmin={(id, action) => void updateRegisteredAdmin(id, action)}
+            onUpdateAdminRequest={(id: string, action: "approve" | "reject") => void updateAdminRequest(id, action)}
+            onUpdateRegisteredAdmin={(id: string, action: "disable" | "enable" | "delete") => void updateRegisteredAdmin(id, action)}
             onExportAdminReport={exportAdminReport}
             formatDate={formatDate}
           />
@@ -2722,73 +2268,7 @@ function AdminPdfSecurity() {
         </section>
       </div>
 
-      <div hidden={activeTab !== "announcements"} className="mx-auto w-full max-w-7xl space-y-6">
-        <section aria-labelledby="announcements-page-heading" className="overflow-hidden rounded-3xl border border-violet-400/20 bg-gradient-to-br from-violet-500/10 via-white to-blue-100/5 p-6 shadow-2xl shadow-violet-950/10 sm:p-8">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-            <div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[0.22em] text-violet-300">Communications centre</p><h2 id="announcements-page-heading" className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Announcements</h2><p className="mt-3 text-sm leading-6 text-slate-500">Create priority-based notices for the portfolio. Published notices are stored on the server and shared with all visitors.</p></div>
-            <div className="flex w-fit items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/5 px-3 py-2 text-xs font-semibold text-emerald-200"><span className="h-2 w-2 rounded-full bg-emerald-300" /> Live Announcements</div>
-          </div>
-          <div className="mt-6 rounded-2xl border border-emerald-400/20 bg-emerald-400/5 p-4 text-sm leading-6 text-emerald-100"><strong className="block">Server publishing</strong>Announcements are published through the protected backend API and stored in MongoDB. Active notices appear on the public portfolio. Super Admins can delete any announcement. Normal admins can delete only their own announcements.</div>
-        </section>
-
-        <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-          <form onSubmit={saveAnnouncement} className="rounded-3xl border border-slate-200 bg-slate-100 p-5 shadow-xl sm:p-6">
-            <div className="mb-5"><p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">Compose notice</p><h3 className="mt-2 text-xl font-bold text-slate-900">Create an announcement</h3><p className="mt-1 text-sm text-slate-500">Audience : All Portfolio Visitors</p></div>
-            <label className="mb-2 block text-sm font-semibold text-slate-700" htmlFor="announcement-title">Title</label>
-            <input id="announcement-title" value={announcementTitle} onChange={(event) => setAnnouncementTitle(event.target.value)} maxLength={100} placeholder="e.g. Scheduled maintenance" className="mb-4 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-600 focus:border-blue-500" />
-            <div className="mb-1 flex justify-between gap-3"><label className="text-sm font-semibold text-slate-700" htmlFor="announcement-message">Message</label><span className="text-xs text-slate-600">{announcementMessage.length}/1000</span></div>
-            <textarea id="announcement-message" value={announcementMessage} onChange={(event) => setAnnouncementMessage(event.target.value)} maxLength={1000} rows={5} placeholder="Write a concise message for the admin teamâ€¦" className="mb-4 w-full resize-y rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm leading-6 text-slate-900 outline-none placeholder:text-slate-600 focus:border-blue-500" />
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="relative"><label className="mb-2 block text-sm font-semibold text-slate-700" id="announcement-priority-label">Priority</label><button type="button" aria-labelledby="announcement-priority-label" aria-haspopup="listbox" aria-expanded={priorityMenuOpen} onClick={() => setPriorityMenuOpen((open) => !open)} className="flex w-full items-center justify-between rounded-xl border border-blue-200 bg-white px-3 py-3 text-left text-sm text-slate-900 shadow-[0_0_0_1px_rgba(34,211,238,0.08)] transition hover:border-blue-300 focus:outline-none focus:ring-2 focus:ring-cyan-400/30"><span className="flex items-center gap-2"><span className={`h-2.5 w-2.5 rounded-full ${announcementPriority === "urgent" ? "bg-rose-400" : announcementPriority === "important" ? "bg-amber-400" : "bg-slate-400"}`} />{announcementPriority === "urgent" ? "Urgent" : announcementPriority === "important" ? "Important" : "Normal"}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={`h-4 w-4 text-slate-500 transition-transform ${priorityMenuOpen ? "rotate-180" : ""}`} aria-hidden="true"><path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round"/></svg></button>{priorityMenuOpen && <><button type="button" aria-label="Close priority menu" className="fixed inset-0 z-10 cursor-default" onClick={() => setPriorityMenuOpen(false)} /><div role="listbox" aria-labelledby="announcement-priority-label" className="absolute z-20 mt-2 w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 p-1.5 shadow-2xl shadow-black/40 animate-in fade-in slide-in-from-top-1 duration-150">{([{value:"normal",label:"Normal",dot:"bg-slate-400"},{value:"important",label:"Important",dot:"bg-amber-400"},{value:"urgent",label:"Urgent",dot:"bg-rose-400"}] as const).map((option) => <button key={option.value} type="button" role="option" aria-selected={announcementPriority === option.value} onClick={() => { setAnnouncementPriority(option.value); setPriorityMenuOpen(false) }} className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm transition ${announcementPriority === option.value ? "bg-blue-50 text-blue-800" : "text-slate-700 hover:bg-slate-200 hover:text-blue-700"}`}><span className={`h-2.5 w-2.5 rounded-full ${option.dot}`} />{option.label}{announcementPriority === option.value && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="ml-auto h-4 w-4 text-blue-700" aria-hidden="true"><path d="m5 12 4 4L19 6" strokeLinecap="round" strokeLinejoin="round"/></svg>}</button>)}</div></>}</div>
-              <div><label className="mb-2 block text-sm font-semibold text-slate-700" htmlFor="announcement-expiry">Expiry date <span className="font-normal text-slate-500">(optional)</span></label><input id="announcement-expiry" type="date" value={announcementExpiry} onChange={(event) => setAnnouncementExpiry(event.target.value)} min={new Date().toISOString().slice(0, 10)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-slate-900 outline-none focus:border-blue-500" /></div>
-            </div>
-            <div className="mt-4"><label className="mb-2 block text-sm font-semibold text-slate-700" htmlFor="announcement-attachment">Attachment <span className="font-normal text-slate-500">(optional)</span></label><label htmlFor="announcement-attachment" className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-blue-200 bg-white px-4 py-5 text-center transition hover:border-blue-300 hover:bg-blue-50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="mb-2 h-7 w-7 text-blue-700" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" strokeLinecap="round" strokeLinejoin="round"/></svg><span className="text-sm font-semibold text-slate-800">{announcementFile ? announcementFile.name : "Choose a file or click to browse"}</span><span className="mt-1 text-xs text-slate-500">PDF, PNG, JPG or WebP Â· Maximum 2 MB</span><input id="announcement-attachment" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp" className="sr-only" onChange={(event) => setAnnouncementFile(event.target.files?.[0] ?? null)} /></label>{announcementFile && <button type="button" onClick={() => setAnnouncementFile(null)} className="mt-2 text-xs font-semibold text-rose-300 transition hover:text-rose-200">Remove attachment</button>}</div>
-            {announcementFormError && <p role="alert" className="mt-4 rounded-xl border border-red-400/20 bg-red-400/5 p-3 text-sm text-red-300">{announcementFormError}</p>}
-            {announcementFormSuccess && <p role="status" className="mt-4 rounded-xl border border-emerald-400/20 bg-emerald-400/5 p-3 text-sm leading-6 text-emerald-200">{announcementFormSuccess}</p>}
-            <button type="submit" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3.5 text-sm font-bold text-white transition hover:bg-blue-600"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4" aria-hidden="true"><path d="M12 5v14M5 12h14" strokeLinecap="round"/></svg>Publish announcement</button>
-            <p className="mt-3 text-center text-xs leading-5 text-slate-500">Super Admin: delete any notice Â· Admin: delete your own notices only.</p>
-          </form>
-
-          <div className="rounded-3xl border border-slate-200 bg-slate-100 p-5 shadow-xl sm:p-6">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-violet-300">Notice archive</p><h3 className="mt-2 text-xl font-bold text-slate-900">Saved announcements</h3><p className="mt-1 text-sm text-slate-500">{visibleAnnouncements.length} active on the server</p></div><span className="w-fit rounded-full border border-emerald-400/20 px-3 py-1 text-xs text-emerald-300">Published announcement</span></div>
-            <div className="mt-5 grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              <input aria-label="Search announcements" value={announcementSearch} onChange={(event) => setAnnouncementSearch(event.target.value)} placeholder="Search title or messageâ€¦" className="min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:border-blue-500 sm:col-span-2 xl:col-span-1" />
-              <select aria-label="Filter by priority" value={announcementPriorityFilter} onChange={(event) => setAnnouncementPriorityFilter(event.target.value)} className="min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900"><option value="all">All priorities</option><option value="normal">Normal</option><option value="important">Important</option><option value="urgent">Urgent</option></select>
-              <select aria-label="Filter by date" value={announcementDateFilter} onChange={(event) => setAnnouncementDateFilter(event.target.value)} className="min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900"><option value="all">All dates</option><option value="today">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="custom">Custom range</option></select>
-              {announcementDateFilter === "custom" && <><input aria-label="Date from" type="date" value={announcementDateFrom} onChange={(event) => setAnnouncementDateFrom(event.target.value)} className="min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900"/><input aria-label="Date to" type="date" value={announcementDateTo} onChange={(event) => setAnnouncementDateTo(event.target.value)} className="min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900"/></>}
-              <select aria-label="Filter by admin" value={announcementAdminFilter} onChange={(event) => setAnnouncementAdminFilter(event.target.value)} className="min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900"><option value="all">All admins</option>{announcementAdminOptions.map(([key, item]) => <option key={key} value={key}>{item.createdByName}{item.createdByEmail ? ` (${item.createdByEmail})` : ""}</option>)}</select>
-              <select aria-label="Filter by status" value={announcementStatusFilter} onChange={(event) => setAnnouncementStatusFilter(event.target.value)} className="min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900"><option value="active">Active</option><option value="expired">Expired</option><option value="all">All statuses</option></select>
-              <div className="flex flex-wrap items-center justify-between gap-2 sm:col-span-2 xl:col-span-3"><p className="text-xs text-slate-500">Showing {filteredAnnouncements.length} of {announcements.length} announcements</p><button type="button" onClick={() => { setAnnouncementSearch(""); setAnnouncementPriorityFilter("all"); setAnnouncementDateFilter("all"); setAnnouncementDateFrom(""); setAnnouncementDateTo(""); setAnnouncementAdminFilter("all"); setAnnouncementStatusFilter("active") }} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200">Clear filters</button></div>
-            </div>
-            <div className="mt-3 space-y-3">
-              {filteredAnnouncements.length === 0 ? <div className="rounded-2xl border border-dashed border-slate-200 px-4 py-10 text-center"><div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-200 text-slate-500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-6 w-6" aria-hidden="true"><path d="m3 11 18-5-5 17-4-7-9-5Z" strokeLinejoin="round"/></svg></div><p className="mt-3 font-semibold text-slate-700">No announcements yet</p><p className="mt-1 text-sm text-slate-500">Create a notice using the form.</p></div> : filteredAnnouncements.map((item) => <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div className="flex flex-wrap items-center gap-2"><span className={`rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${item.priority === "urgent" ? "border-red-400/30 bg-red-400/10 text-red-300" : item.priority === "important" ? "border-amber-400/30 bg-amber-400/10 text-amber-200" : "border-blue-200 bg-blue-50 text-blue-700"}`}>{item.priority}</span><span className="text-xs text-slate-500">Created {formatDate(item.createdAt)}</span></div>{canDeleteAnnouncement(item) && <button type="button" onClick={() => void deleteAnnouncement(item.id)} className="rounded-lg border border-red-400/20 px-3 py-1.5 text-xs font-semibold text-red-300 transition hover:bg-red-400/10">Delete</button>}</div><div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-slate-200 bg-slate-100 px-3 py-2"><span className="text-xs text-slate-500">Posted by</span><span className="text-xs font-semibold text-slate-700">{item.createdByName}</span><span className="rounded-full border border-violet-400/20 bg-violet-400/5 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-violet-200">{item.createdByRole === "superadmin" ? "Super Admin" : "Admin"}</span>{item.createdByEmail && <span className="text-xs text-slate-500">{item.createdByEmail}</span>}</div><h4 className="mt-3 break-words text-base font-bold text-slate-900">{item.title}</h4><p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-slate-500">{item.message}</p>{item.attachment && (
-                <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50 p-3">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="break-all text-sm font-semibold text-slate-900">{item.attachment.fileName}</p>
-                      <p className="mt-1 text-xs text-slate-500">{formatFileSize(item.attachment.sizeBytes)}</p>
-                    </div>
-                    <a
-                      href={item.attachment.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      download={item.attachment.fileName}
-                      className="inline-flex shrink-0 items-center rounded-lg border border-blue-200 px-3 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-50"
-                    >
-                      {item.attachment.mimeType === "application/pdf" ? "View / Download PDF" : "View / Download"}
-                    </a>
-                  </div>
-                  {item.attachment.mimeType.startsWith("image/") && (
-                    <a href={item.attachment.url} target="_blank" rel="noopener noreferrer" className="mt-3 block">
-                      <img src={item.attachment.url} alt={item.attachment.fileName} className="max-h-64 max-w-full rounded-lg border border-slate-200 object-contain" />
-                    </a>
-                  )}
-                </div>
-              )}{item.expiresAt && <p className="mt-3 text-xs text-slate-500">Expires {formatDate(item.expiresAt)}</p>}</article>)}
-            </div>
-          </div>
-        </div>
-      </div>
+      <AnnouncementsPanel {...{activeTab, saveAnnouncement, announcementTitle, setAnnouncementTitle, announcementMessage, setAnnouncementMessage, announcementPriority, setAnnouncementPriority, priorityMenuOpen, setPriorityMenuOpen, announcementExpiry, setAnnouncementExpiry, announcementFile, setAnnouncementFile, announcementFormError, announcementFormSuccess, visibleAnnouncements, filteredAnnouncements, announcementAdminOptions, announcements, setAnnouncementSearch, setAnnouncementPriorityFilter, setAnnouncementDateFilter, setAnnouncementDateFrom, setAnnouncementDateTo, setAnnouncementAdminFilter, setAnnouncementStatusFilter, announcementSearch, announcementPriorityFilter, announcementDateFilter, announcementDateFrom, announcementDateTo, announcementAdminFilter, announcementStatusFilter, formatDate, formatFileSize, canDeleteAnnouncement, deleteAnnouncement}} />
 
       {academicEdit && (
         <div

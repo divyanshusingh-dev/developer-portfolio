@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useMemo, useRef, useState } from "react"
 
 type Semester = {
@@ -442,7 +442,7 @@ function Education() {
     (semester) => semester.sgpa !== null
   ).length
 
-  const revealClass = (delay = 0) =>
+  const revealClass = () =>
     `transition-all duration-700 ease-out ${
       isVisible
         ? "translate-y-0 opacity-100"
@@ -512,7 +512,7 @@ function Education() {
 
               <div className="w-fit rounded-full border border-green-200 bg-green-50 px-4 py-2">
                 <span className="text-xs font-semibold text-green-700">
-                  2024 – 27
+                  2024 â€“ 27
                 </span>
               </div>
             </div>
@@ -582,7 +582,7 @@ function Education() {
                       >
                         {hasSgpa
                           ? `SGPA: ${semester.sgpa!.toFixed(2)}`
-                          : "SGPA: —"}
+                          : "SGPA: â€”"}
                       </p>
 
                       <p className="mt-2 text-xs text-slate-500 sm:text-sm">
@@ -603,7 +603,7 @@ function Education() {
                           className={`${buttonClass} mt-5`}
                         >
                           Download DMC
-                          <span>↓</span>
+                          <span>â†“</span>
                         </button>
                       ) : (
                         <button
@@ -631,7 +631,7 @@ function Education() {
                   <p className="mt-1 text-2xl font-bold text-green-700">
                     {overallCgpa !== null
                       ? overallCgpa.toFixed(2)
-                      : "—"}
+                      : "â€”"}
                   </p>
                 </div>
 
@@ -643,7 +643,7 @@ function Education() {
 
             {isLoading && (
               <p className="mt-4 text-center text-xs text-slate-500">
-                Updating semester information…
+                Updating semester informationâ€¦
               </p>
             )}
           </div>
@@ -744,7 +744,7 @@ function Education() {
                     className={`${buttonClass} px-5 py-3 sm:w-auto`}
                   >
                     Download Degree Certificate
-                    <span>↓</span>
+                    <span>â†“</span>
                   </button>
                 ) : (
                   <button
@@ -791,7 +791,7 @@ function Education() {
                 <span className="text-sm font-semibold text-green-700">
                   Percentage: {class12Percentage !== null
                     ? `${class12Percentage.toFixed(2)}%`
-                    : "—"}
+                    : "â€”"}
                 </span>
 
                 <button
@@ -805,7 +805,7 @@ function Education() {
                   className={buttonClass}
                 >
                   Download Marksheet
-                  <span>↓</span>
+                  <span>â†“</span>
                 </button>
 
                 <button
@@ -819,7 +819,7 @@ function Education() {
                   className={buttonClass}
                 >
                   Download Migration Certificate
-                  <span>↓</span>
+                  <span>â†“</span>
                 </button>
               </div>
             </div>
@@ -857,7 +857,7 @@ function Education() {
                 <span className="text-sm font-semibold text-green-700">
                   Percentage: {class10Percentage !== null
                     ? `${class10Percentage.toFixed(2)}%`
-                    : "—"}
+                    : "â€”"}
                 </span>
 
                 <button
@@ -871,7 +871,7 @@ function Education() {
                   className={buttonClass}
                 >
                   Download Marksheet
-                  <span>↓</span>
+                  <span>â†“</span>
                 </button>
 
                 <button
@@ -885,7 +885,7 @@ function Education() {
                   className={buttonClass}
                 >
                   Download Migration Certificate
-                  <span>↓</span>
+                  <span>â†“</span>
                 </button>
               </div>
             </div>
@@ -900,7 +900,7 @@ function Education() {
               value:
                 overallCgpa !== null
                   ? overallCgpa.toFixed(2)
-                  : "—",
+                  : "â€”",
             },
             {
               label: "Completed Semesters",
@@ -975,7 +975,7 @@ function Education() {
                 className="text-xl text-slate-400 transition hover:text-green-700 disabled:opacity-40"
                 aria-label="Close"
               >
-                ×
+                Ã—
               </button>
             </div>
 
@@ -1096,3 +1096,4 @@ function Education() {
 }
 
 export default Education
+
