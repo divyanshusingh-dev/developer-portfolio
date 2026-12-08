@@ -59,6 +59,10 @@ const [isLoggedIn, setIsLoggedIn] = useState(() => Boolean(sessionStorage.getIte
 
   const [error, setError] = useState("")
   const [success, setSuccess] = useState("")
+  const [successPopup, setSuccessPopup] = useState<{
+  title: string
+  message: string
+} | null>(null)
 
   const [passwordModalFile, setPasswordModalFile] =
     useState<PdfSetting | null>(null)
@@ -436,6 +440,11 @@ const [seenPendingCount, setSeenPendingCount] = useState(() => loadSeenPendingCo
       })
 
       setResetSuccess(data.message || "Admin password changed successfully.")
+    
+      setSuccessPopup({
+  title: "Password Changed!",
+  message: data.message || "Your admin password has been changed successfully.",
+})
       setPassword("")
       sessionStorage.removeItem("admin_panel_password")
       setTimeout(() => {
@@ -538,15 +547,17 @@ const loadAdminManagement = useCallback(
         confirmPassword: registrationConfirmPassword,
       })
 
-      setRegistrationSuccess(data.message || "Registration submitted successfully.")
-      setRegistrationName("")
-      setRegistrationEmail("")
-      setRegistrationPassword("")
-      setRegistrationConfirmPassword("")
-      setTimeout(() => {
-        setShowAdminRegistration(false)
-        setRegistrationSuccess("")
-      }, 1800)
+      setSuccessPopup({
+  title: "Request Submitted!",
+  message: data.message || "Your admin access request has been submitted successfully.",
+})
+
+setRegistrationSuccess(data.message || "Registration submitted successfully.")
+setRegistrationName("")
+setRegistrationEmail("")
+setRegistrationPassword("")
+setRegistrationConfirmPassword("")
+setShowAdminRegistration(false)
     } catch (err) {
       setRegistrationError(err instanceof Error ? err.message : "Unable to submit registration.")
     } finally {
@@ -692,6 +703,10 @@ const loadAdminManagement = useCallback(
       sessionStorage.setItem("admin_panel_role", role)
       setAdminEmail(email)
       setAdminRole(role)
+      setSuccessPopup({
+  title: "Login Successful!",
+  message: "Welcome back! You have successfully logged in to the admin panel.",
+})
       setIsLoggedIn(true)
       await loadSecuritySettings(password, email)
       if (role === "superadmin") {
@@ -1339,73 +1354,130 @@ const loadAdminManagement = useCallback(
     }
   }
 
-  if (!isLoggedIn) {
-    return (
+const renderSuccessPopup = () => {
+  if (!successPopup) return null
+
+  return (
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 px-4 backdrop-blur-sm">
+      <div
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="success-popup-title"
+        className="w-full max-w-md rounded-3xl bg-white px-8 py-10 text-center shadow-2xl"
+      >
+        
+<div className="success-check mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full border-4 border-green-500">
+  <svg
+    viewBox="0 0 24 24"
+    className="h-11 w-11 text-green-500"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path className="success-checkmark" d="m5 12 4 4L19 6" />
+  </svg>
+</div>
+
+
+        <h2
+          id="success-popup-title"
+          className="mb-3 text-2xl font-bold text-slate-900"
+        >
+          {successPopup.title}
+        </h2>
+
+        <p className="mb-8 text-sm leading-6 text-slate-600">
+          {successPopup.message}
+        </p>
+
+        <button
+          type="button"
+          onClick={() => setSuccessPopup(null)}
+          className="w-full rounded-xl bg-green-600 px-6 py-3 font-semibold text-white transition hover:bg-green-700"
+        >
+          Continue
+        </button>
+      </div>
+    </div>
+  )
+}
+
+  
+
+if (!isLoggedIn) {
+  return (
+    <>
       <AdminLogin
         {...{
-                  password,
-        setPassword,
-        adminEmail,
-        setAdminEmail,
-        showLoginPassword,
-        setShowLoginPassword,
-        isLoading,
-        error,
-        setError,
-        handleLogin,
-        resetAdminPasswordFlow,
-        setShowAdminRegistration,
-        registrationError,
-        setRegistrationError,
-        registrationSuccess,
-        setRegistrationSuccess,
-        registrationLoading,
-        registrationName,
-        setRegistrationName,
-        registrationEmail,
-        setRegistrationEmail,
-        registrationPassword,
-        setRegistrationPassword,
-        registrationConfirmPassword,
-        setRegistrationConfirmPassword,
-        showRegistrationPassword,
-        setShowRegistrationPassword,
-        showRegistrationConfirmPassword,
-        setShowRegistrationConfirmPassword,
-        submitAdminRegistration,
-        showAdminRegistration,
-        showAdminPasswordReset,
-        resetLoading,
-        closeAdminPasswordReset,
-        resetStep,
-        setResetStep,
-        resetError,
-        setResetError,
-        resetSuccess,
-        requestAdminOtp,
-        resetEmail,
-        setResetEmail,
-        resetOtp,
-        setResetOtp,
-        verifyAdminOtp,
-        otpCooldown,
-        newAdminPassword,
-        setNewAdminPassword,
-        showNewAdminPassword,
-        setShowNewAdminPassword,
-        confirmAdminPassword,
-        setConfirmAdminPassword,
-        showConfirmAdminPassword,
-        setShowConfirmAdminPassword,
-        submitAdminPasswordReset
+          password,
+          setPassword,
+          adminEmail,
+          setAdminEmail,
+          showLoginPassword,
+          setShowLoginPassword,
+          isLoading,
+          error,
+          setError,
+          handleLogin,
+          resetAdminPasswordFlow,
+          setShowAdminRegistration,
+          registrationError,
+          setRegistrationError,
+          registrationSuccess,
+          setRegistrationSuccess,
+          registrationLoading,
+          registrationName,
+          setRegistrationName,
+          registrationEmail,
+          setRegistrationEmail,
+          registrationPassword,
+          setRegistrationPassword,
+          registrationConfirmPassword,
+          setRegistrationConfirmPassword,
+          showRegistrationPassword,
+          setShowRegistrationPassword,
+          showRegistrationConfirmPassword,
+          setShowRegistrationConfirmPassword,
+          submitAdminRegistration,
+          showAdminRegistration,
+          showAdminPasswordReset,
+          resetLoading,
+          closeAdminPasswordReset,
+          resetStep,
+          setResetStep,
+          resetError,
+          setResetError,
+          resetSuccess,
+          requestAdminOtp,
+          resetEmail,
+          setResetEmail,
+          resetOtp,
+          setResetOtp,
+          verifyAdminOtp,
+          otpCooldown,
+          newAdminPassword,
+          setNewAdminPassword,
+          showNewAdminPassword,
+          setShowNewAdminPassword,
+          confirmAdminPassword,
+          setConfirmAdminPassword,
+          showConfirmAdminPassword,
+          setShowConfirmAdminPassword,
+          submitAdminPasswordReset
         }}
       />
-    )
-  }
+      {renderSuccessPopup()}
+    </>
+  )
+}
+
+
 
   return (
     <main className="admin-shell relative min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:px-6 lg:px-8 lg:py-12">
-
+{renderSuccessPopup()}
         <style>{`
           .admin-shell {
             isolation: isolate;

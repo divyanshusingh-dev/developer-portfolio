@@ -533,3 +533,34 @@ button:disabled,
     will-change: transform;
   }
 }
+
+.success-check {
+  animation: success-pop 0.45s ease-out both;
+}
+
+.success-checkmark {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: draw-success-tick 0.55s ease-out 0.25s forwards;
+}
+
+@keyframes success-pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes draw-success-tick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
