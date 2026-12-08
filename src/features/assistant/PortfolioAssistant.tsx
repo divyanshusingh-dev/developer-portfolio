@@ -39,6 +39,37 @@ const suggestions = [
   "Tell me about his experience",
 ];
 
+type SpeechRecognitionAlternativeLike = { transcript: string };
+type SpeechRecognitionResultLike = ArrayLike<SpeechRecognitionAlternativeLike>;
+type SpeechRecognitionEventLike = {
+  resultIndex: number;
+  results: ArrayLike<SpeechRecognitionResultLike>;
+};
+type SpeechRecognitionErrorLike = { error: string };
+type SpeechRecognitionLike = {
+  lang: string;
+  interimResults: boolean;
+  continuous: boolean;
+  onstart: (() => void) | null;
+  onresult: ((event: SpeechRecognitionEventLike) => void) | null;
+  onerror: ((event: SpeechRecognitionErrorLike) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+};
+type SpeechRecognitionConstructor = new () => SpeechRecognitionLike;
+type SpeechWindow = Window & {
+  SpeechRecognition?: SpeechRecognitionConstructor;
+  webkitSpeechRecognition?: SpeechRecognitionConstructor;
+};
+type ChatApiResponse = {
+  error?: string;
+  message?: string;
+  reply?: string;
+  content?: string;
+  choices?: Array<{ message?: { content?: string } }>;
+};
+
 type Message = {
   role: "user" | "assistant";
   content: string;
@@ -124,7 +155,17 @@ export default function PortfolioAssistant() {
   const [isListening, setIsListening] = useState(false);
   const [voiceEnabled, setVoiceEnabled] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
-  const [chatHistory, setChatHistory] = useState<ChatSession[]>([]);
+  const [chatHistory, setChatHistory] = useState<ChatSession[]>(() => {
+    try {
+      const saved = localStorage.getItem(CHAT_STORAGE_KEY);
+      if (!saved) return [];
+      const parsed: unknown = JSON.parse(saved);
+      return Array.isArray(parsed) ? parsed as ChatSession[] : [];
+    } catch (err) {
+      console.error("Unable to load ASTRA chat history:", err);
+      return [];
+    }
+  });
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const [lastFailedMessage, setLastFailedMessage] = useState("");
   const [lastUserPrompt, setLastUserPrompt] = useState("");
@@ -144,19 +185,7 @@ export default function PortfolioAssistant() {
   const requestIdRef = useRef(0);
   const abortControllerRef = useRef<AbortController | null>(null);
   const loadingRef = useRef(false);
-  const recognitionRef = useRef<any>(null);
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(CHAT_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) setChatHistory(parsed);
-      }
-    } catch (err) {
-      console.error("Unable to load ASTRA chat history:", err);
-    }
-  }, []);
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
 
   useEffect(() => {
     try {
@@ -230,9 +259,9 @@ export default function PortfolioAssistant() {
   }
 
   function startVoiceInput() {
+    const speechWindow = window as SpeechWindow;
     const SpeechRecognition =
-      (window as any).SpeechRecognition ||
-      (window as any).webkitSpeechRecognition;
+      speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
       setError("Voice input is not supported in this browser. Try Chrome or Edge.");
@@ -254,7 +283,7 @@ export default function PortfolioAssistant() {
       setError("");
     };
 
-    recognition.onresult = (event: any) => {
+    recognition.onresult = (event: SpeechRecognitionEventLike) => {
       let transcript = "";
       for (let i = event.resultIndex; i < event.results.length; i += 1) {
         transcript += event.results[i][0].transcript;
@@ -262,7 +291,7 @@ export default function PortfolioAssistant() {
       setInput(transcript.trim());
     };
 
-    recognition.onerror = (event: any) => {
+    recognition.onerror = (event: SpeechRecognitionErrorLike) => {
       setError(
         event.error === "not-allowed"
           ? "Microphone permission was denied."
@@ -289,7 +318,7 @@ export default function PortfolioAssistant() {
     window.speechSynthesis.cancel();
     const plainText = content
       .replace(/```[\s\S]*?```/g, " Code block omitted. ")
-      .replace(/[#*_>\[\]()]/g, " ")
+      .replace(/[#*_>[]()]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
 
@@ -351,10 +380,10 @@ export default function PortfolioAssistant() {
       });
 
       const responseText = await response.text();
-      let data: any = {};
+      let data: ChatApiResponse = {};
 
       try {
-        data = responseText ? JSON.parse(responseText) : {};
+        data = responseText ? JSON.parse(responseText) as ChatApiResponse : {};
       } catch {
         throw new Error(`Invalid server response (${response.status}).`);
       }

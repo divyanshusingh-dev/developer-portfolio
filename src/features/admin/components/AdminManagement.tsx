@@ -1,4 +1,4 @@
-import type { Dispatch, SetStateAction } from "react"
+﻿import type { Dispatch, SetStateAction } from "react"
 
 export type AdminUser = {
   id: string
@@ -93,7 +93,7 @@ export default function AdminManagement({
           <p className="mt-1 text-xs text-slate-400">Last refreshed: {adminDataLastRefreshed ? formatDate(adminDataLastRefreshed) : "Not yet refreshed"}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={onLoadAdminManagement} disabled={adminManagementLoading} className="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold disabled:opacity-50">{adminManagementLoading ? "Refreshing…" : "Refresh"}</button>
+          <button type="button" onClick={onLoadAdminManagement} disabled={adminManagementLoading} className="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold disabled:opacity-50">{adminManagementLoading ? "Refreshingâ€¦" : "Refresh"}</button>
           <button type="button" onClick={onExportAdminReport} className="rounded-xl border border-blue-200 px-3 py-2 text-xs font-semibold text-blue-700">Export CSV</button>
         </div>
       </div>
@@ -149,3 +149,4 @@ export default function AdminManagement({
     </section>
   )
 }
+

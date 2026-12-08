@@ -1,4 +1,4 @@
-import type { AdminUser } from "./AdminManagement"
+﻿import type { AdminUser } from "../components/AdminManagement"
 
 /** Filters administrator records by name, email, and status. */
 export function getFilteredAdmins(
@@ -16,3 +16,4 @@ export function getFilteredAdmins(
     return matchesQuery && matchesStatus
   })
 }
+

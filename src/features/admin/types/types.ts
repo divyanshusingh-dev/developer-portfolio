@@ -1,4 +1,4 @@
-export type PdfSetting = {
+﻿export type PdfSetting = {
   slot: string
   fileName: string
   displayName: string
@@ -34,4 +34,5 @@ export type Announcement = {
   createdByRole: string
   attachment?: { fileName: string; mimeType: string; sizeBytes: number; url: string } | null
 }
+
 

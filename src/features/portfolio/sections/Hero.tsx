@@ -7,14 +7,15 @@ const API_BASE =
     ? "http://localhost:5000"
     : "https://developer-portfolio-8.onrender.com";
 
+const roles = [
+  "Jr. Software Developer",
+  "Graphic Designer",
+  "Frontend Developer",
+  "React Developer",
+  "Web Developer",
+];
+
 function Hero() {
-  const roles = [
-    "Jr. Software Developer",
-    "Graphic Designer",
-    "Frontend Developer",
-    "React Developer",
-    "Web Developer",
-  ];
 
   const [roleIndex, setRoleIndex] = useState(0);
   const [typedRole, setTypedRole] = useState("");

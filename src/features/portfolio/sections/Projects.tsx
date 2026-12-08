@@ -1,6 +1,6 @@
-
+﻿
 import { useEffect, useRef } from "react";
-import { projects } from "../data/projects";
+import { projects } from "../../../data/projects";
 
 function Projects() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -106,7 +106,7 @@ function Projects() {
             className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-semibold text-slate-900 transition-all duration-300 hover:-translate-y-0.5 hover:border-green-300 hover:bg-green-50 hover:text-green-700"
           >
             Explore GitHub
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true">â†—</span>
           </a>
         </div>
 
@@ -219,7 +219,7 @@ function Projects() {
                         </svg>
 
                         View Source
-                        <span aria-hidden="true">↗</span>
+                        <span aria-hidden="true">â†—</span>
                       </a>
 
                       {project.live && (
@@ -231,7 +231,7 @@ function Projects() {
                           className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-green-600 to-green-500 px-5 py-3 text-xs font-bold text-white shadow-lg shadow-green-600/10 transition-all duration-300 hover:-translate-y-0.5 hover:from-green-500 hover:to-green-400"
                         >
                           Live Demo
-                          <span aria-hidden="true">↗</span>
+                          <span aria-hidden="true">â†—</span>
                         </a>
                       )}
                     </div>
@@ -404,7 +404,7 @@ function Projects() {
             className="inline-flex w-fit items-center gap-2 text-xs font-semibold text-green-700 transition hover:text-green-800"
           >
             More on GitHub
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true">â†—</span>
           </a>
         </div>
       </div>
@@ -525,3 +525,4 @@ function Projects() {
 }
 
 export default Projects;
+

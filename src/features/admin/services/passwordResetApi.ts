@@ -1,4 +1,4 @@
-import { API_BASE } from "./config"
+﻿import { API_BASE } from "../config/config"
 
 type ApiMessage = { message?: string }
 type VerifyOtpResponse = ApiMessage & { resetToken: string }
@@ -48,3 +48,4 @@ export function completeAdminPasswordReset(
 ): Promise<ApiMessage> {
   return postPasswordReset("complete", input, "Unable to change admin password.", true)
 }
+

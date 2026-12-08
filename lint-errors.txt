@@ -1,0 +1,104 @@
+﻿
+> developer-portfolionpm@0.0.0 lint
+> eslint .
+
+
+F:\documents\developer-portfolionpm\src\components\AdminPdfSecurity.tsx
+  485:7   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+F:\documents\developer-portfolionpm\src\components\AdminPdfSecurity.tsx:485:7
+  483 |   useEffect(() => {
+  484 |     if (selectedExistingFile?.isSemester) {
+> 485 |       setUploadSgpa(
+      |       ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  486 |         selectedExistingFile.sgpa != null
+  487 |           ? String(selectedExistingFile.sgpa)
+  488 |           : ""           react-hooks/set-state-in-effect
+  531:4   error  Compilation Skipped: Existing memoization could not be preserved
+
+React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This dependency may be mutated later, which could cause the value to change unexpectedly.
+
+F:\documents\developer-portfolionpm\src\components\AdminPdfSecurity.tsx:531:4
+  529 |     }
+  530 |   },
+> 531 |   [getAdminHeaders, password, adminEmail]
+      |    ^^^^^^^^^^^^^^^ This dependency may be modified later
+  532 | )
+  533 |
+  534 |   const submitAdminRegistration = async (event: FormEvent<HTMLFormElement>) => {                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              react-hooks/preserve-manual-memoization
+  652:16  error  Compilation Skipped: Existing memoization could not be preserved
+
+React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This dependency may be mutated later, which could cause the value to change unexpectedly.
+
+F:\documents\developer-portfolionpm\src\components\AdminPdfSecurity.tsx:652:16
+  650 |     }
+  651 |   },
+> 652 |   [adminEmail, getAdminHeaders]
+      |                ^^^^^^^^^^^^^^^ This dependency may be modified later
+  653 | )
+  654 |   useEffect(() => {
+  655 |     const savedPassword = sessionStorage.getItem("admin_panel_password")                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               react-hooks/preserve-manual-memoization
+  661:12  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+F:\documents\developer-portfolionpm\src\components\AdminPdfSecurity.tsx:661:12
+  659 |
+  660 |     if (savedPassword) {
+> 661 |       void loadSecuritySettings(savedPassword, savedEmail)
+      |            ^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  662 |
+  663 |       if (savedRole === "superadmin") {
+  664 |         void loadAdminManagement(savedPassword, savedEmail)  react-hooks/set-state-in-effect
+
+F:\documents\developer-portfolionpm\src\components\AdminPdfSecurity\AnnouncementsPanel.tsx
+  3:29  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\documents\developer-portfolionpm\src\components\AdminPdfSecurity\adminReport.ts
+  10:77  error  Unnecessary escape character: \"  no-useless-escape
+  10:79  error  Unnecessary escape character: \"  no-useless-escape
+
+F:\documents\developer-portfolionpm\src\components\AdminPdfSecurity\utils.ts
+   4:68  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  21:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\documents\developer-portfolionpm\src\components\Hero.tsx
+  55:6  warning  React Hook useEffect has a missing dependency: 'roles'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+F:\documents\developer-portfolionpm\src\components\PortfolioAssistant.tsx
+  147:33  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  154:36  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+F:\documents\developer-portfolionpm\src\components\PortfolioAssistant.tsx:154:36
+  152 |       if (saved) {
+  153 |         const parsed = JSON.parse(saved);
+> 154 |         if (Array.isArray(parsed)) setChatHistory(parsed);
+      |                                    ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  155 |       }
+  156 |     } catch (err) {
+  157 |       console.error("Unable to load ASTRA chat history:", err);  react-hooks/set-state-in-effect
+  234:18  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  235:18  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  257:36  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  265:35  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  292:22  error  Unnecessary escape character: \[                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      no-useless-escape
+  354:17  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+
+Γ£û 18 problems (17 errors, 1 warning)
+

@@ -1,4 +1,4 @@
-import type { PdfSetting } from "./types"
+﻿import type { PdfSetting } from "../types/types"
 
 async function fetchAdminPdf(
   apiBase: string,
@@ -63,3 +63,4 @@ export async function previewAdminPdf(
   window.open(url, "_blank", "noopener,noreferrer")
   setTimeout(() => URL.revokeObjectURL(url), 60_000)
 }
+

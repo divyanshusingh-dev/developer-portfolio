@@ -1,4 +1,4 @@
-type UploadAdminPdfOptions = {
+﻿type UploadAdminPdfOptions = {
   apiBase: string
   file: File
   slot: string
@@ -48,3 +48,4 @@ export async function uploadAdminPdf(
 
   return data
 }
+

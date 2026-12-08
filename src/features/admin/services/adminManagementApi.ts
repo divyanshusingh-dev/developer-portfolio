@@ -1,4 +1,4 @@
-import type { AdminRequest, AdminUser } from "./AdminManagement"
+﻿import type { AdminRequest, AdminUser } from "../components/AdminManagement"
 
 type ApiMessage = { message?: string }
 
@@ -67,3 +67,4 @@ export async function updateRegisteredAdminApi(
   const response = await fetch(`${apiBase}/api/admin/users/${id}${action === "delete" ? "" : `/${action}`}`, { method, headers })
   return readJson<ApiMessage>(response, `Unable to ${action} admin.`)
 }
+

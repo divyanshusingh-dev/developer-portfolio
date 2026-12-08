@@ -1,4 +1,4 @@
-export type AnnouncementUploadOptions = {
+﻿export type AnnouncementUploadOptions = {
   title: string
   message: string
   priority: string
@@ -29,3 +29,4 @@ export function buildAnnouncementFormData(options: AnnouncementUploadOptions): F
   if (options.file) formData.append("attachment", options.file)
   return formData
 }
+

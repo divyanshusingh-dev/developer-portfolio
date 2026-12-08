@@ -1,4 +1,4 @@
-import type { Announcement } from "./types"
+﻿import type { Announcement } from "../types/types"
 
 type AnnouncementFilters = {
   search: string
@@ -65,3 +65,4 @@ export function getAnnouncementViewData(
 
   return { visibleAnnouncements, filteredAnnouncements, announcementAdminOptions }
 }
+

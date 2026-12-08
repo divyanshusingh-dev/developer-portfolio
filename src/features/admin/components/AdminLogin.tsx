@@ -1,4 +1,4 @@
-import type { Dispatch, FormEvent, SetStateAction } from "react"
+﻿import type { Dispatch, FormEvent, SetStateAction } from "react"
 
 type AdminLoginProps = {
   password: string;
@@ -226,7 +226,7 @@ export default function AdminLogin(props: AdminLoginProps) {
 
               <div className="relative z-10 flex items-center justify-between border-t border-slate-200 pt-5 text-[10px] font-medium tracking-wide text-slate-600">
                 <span>PRIVATE ADMINISTRATOR AREA</span>
-                <span>© {new Date().getFullYear()} PORTFOLIO</span>
+                <span>Â© {new Date().getFullYear()} PORTFOLIO</span>
               </div>
             </section>
 
@@ -695,3 +695,4 @@ export default function AdminLogin(props: AdminLoginProps) {
       </main>
   )
 }
+

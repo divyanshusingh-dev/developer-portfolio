@@ -1,4 +1,4 @@
-import type { ActivityLogEntry } from "./AdminManagement"
+﻿import type { ActivityLogEntry } from "../components/AdminManagement"
 
 const ACTIVITY_LOG_STORAGE_KEY = "admin_panel_activity_log"
 const SEEN_PENDING_STORAGE_KEY = "admin_panel_seen_pending"
@@ -48,3 +48,4 @@ export function saveSeenPendingCount(count: number): void {
     // Storage may be unavailable; the in-memory notification state still works.
   }
 }
+

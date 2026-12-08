@@ -1,4 +1,5 @@
-import {
+﻿import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -8,31 +9,39 @@ import type {
   ChangeEvent,
   FormEvent,
 } from "react"
-import AdminLogin from "./AdminLogin"
-import { API_BASE, PDF_OPTIONS, SCHOOL_MARKSHEET_SLOTS, SEMESTER_SLOTS } from "./AdminPdfSecurity/config"
-import { formatDate, formatFileSize } from "./AdminPdfSecurity/utils"
-import type { Announcement, PdfSetting, SecurityResponse } from "./AdminPdfSecurity/types"
-import { getAnnouncementViewData } from "./AdminPdfSecurity/announcementFilters"
-import { getFilteredAdmins } from "./AdminPdfSecurity/adminFilters"
-import { buildAdminReportCsv } from "./AdminPdfSecurity/adminReport"
-import { createActivityLogEntry, loadActivityLog, loadSeenPendingCount, saveActivityLog, saveSeenPendingCount } from "./AdminPdfSecurity/activityLog"
-import { downloadAdminPdf, previewAdminPdf } from "./AdminPdfSecurity/pdfActions"
-import { deleteAdminPdf, changeAdminPdfPassword, changeAllAdminPdfPasswords } from "./AdminPdfSecurity/pdfManagementApi"
-import { uploadAdminPdf } from "./AdminPdfSecurity/pdfUpload"
-import { buildAnnouncementFormData } from "./AdminPdfSecurity/announcementUpload"
-import { fetchAnnouncements, publishAnnouncement, removeAnnouncement } from "./AdminPdfSecurity/announcementApi"
-import { requestAdminPasswordOtp, verifyAdminPasswordOtp, completeAdminPasswordReset } from "./AdminPdfSecurity/passwordResetApi"
-import { getAdminHeaders as buildAdminHeaders, fetchAdminManagement, submitAdminRegistrationApi, updateAdminRequestApi, updateRegisteredAdminApi } from "./AdminPdfSecurity/adminManagementApi"
-import AdminManagement from "./AdminPdfSecurity/AdminManagement"
-import AnnouncementsPanel from "./AdminPdfSecurity/AnnouncementsPanel"
-import type { AdminRequest, AdminUser, ActivityLogEntry, AdminConfirmation } from "./AdminPdfSecurity/AdminManagement"
+import AdminLogin from "./components/AdminLogin"
+import { API_BASE, PDF_OPTIONS, SCHOOL_MARKSHEET_SLOTS, SEMESTER_SLOTS } from "./config/config"
+import { formatDate, formatFileSize } from "./utils/utils"
+import type { Announcement, PdfSetting, SecurityResponse } from "./types/types"
+import { getAnnouncementViewData } from "./utils/announcementFilters"
+import { getFilteredAdmins } from "./utils/adminFilters"
+import { buildAdminReportCsv } from "./utils/adminReport"
+import { createActivityLogEntry, loadActivityLog, loadSeenPendingCount, saveActivityLog, saveSeenPendingCount } from "./services/activityLog"
+import { downloadAdminPdf, previewAdminPdf } from "./services/pdfActions"
+import { deleteAdminPdf, changeAdminPdfPassword, changeAllAdminPdfPasswords } from "./services/pdfManagementApi"
+import { uploadAdminPdf } from "./services/pdfUpload"
+import { buildAnnouncementFormData } from "./services/announcementUpload"
+import { fetchAnnouncements, publishAnnouncement, removeAnnouncement } from "./services/announcementApi"
+import { requestAdminPasswordOtp, verifyAdminPasswordOtp, completeAdminPasswordReset } from "./services/passwordResetApi"
+import { getAdminHeaders as buildAdminHeaders, fetchAdminManagement, submitAdminRegistrationApi, updateAdminRequestApi, updateRegisteredAdminApi } from "./services/adminManagementApi"
+import AdminManagement from "./components/AdminManagement"
+import AnnouncementsPanel from "./components/AnnouncementsPanel"
+import type { AdminRequest, AdminUser, ActivityLogEntry, AdminConfirmation } from "./components/AdminManagement"
 
 function AdminPdfSecurity() {
-  const [password, setPassword] = useState("")
-  const [adminEmail, setAdminEmail] = useState("")
-  const [adminRole, setAdminRole] = useState<"superadmin" | "admin" | "">("")
+  const [password, setPassword] = useState(() => sessionStorage.getItem("admin_panel_password") || "")
+const [adminEmail, setAdminEmail] = useState(() => sessionStorage.getItem("admin_panel_email") || "")
+const [adminRole, setAdminRole] = useState<"superadmin" | "admin" | "">(() => {
+  const savedPassword = sessionStorage.getItem("admin_panel_password")
+  if (!savedPassword) return ""
+  return (sessionStorage.getItem("admin_panel_role") ||
+    (sessionStorage.getItem("admin_panel_email") ? "admin" : "superadmin")) as "superadmin" | "admin"
+})
+const [isLoggedIn, setIsLoggedIn] = useState(() => Boolean(sessionStorage.getItem("admin_panel_password")))
+  
+  
   const [showLoginPassword, setShowLoginPassword] = useState(false)
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
+  
   const [masterProtected, setMasterProtected] = useState(true)
   const [files, setFiles] = useState<PdfSetting[]>([])
   const [overallCgpa, setOverallCgpa] = useState<number | null>(null)
@@ -97,9 +106,10 @@ function AdminPdfSecurity() {
   const [adminDataLastRefreshed, setAdminDataLastRefreshed] = useState<string | null>(null)
   const [adminSearch, setAdminSearch] = useState("")
   const [adminStatusFilter, setAdminStatusFilter] = useState("all")
-  const [activityLog, setActivityLog] = useState<ActivityLogEntry[]>([])
+  
   const [showActivityLog, setShowActivityLog] = useState(false)
-  const [seenPendingCount, setSeenPendingCount] = useState(0)
+  const [activityLog, setActivityLog] = useState<ActivityLogEntry[]>(() => loadActivityLog())
+const [seenPendingCount, setSeenPendingCount] = useState(() => loadSeenPendingCount())
   const [confirmationModal, setConfirmationModal] = useState<AdminConfirmation | null>(null)
   const [activeTab, setActiveTab] = useState<"dashboard" | "announcements">("dashboard")
   const [announcements, setAnnouncements] = useState<Announcement[]>([])
@@ -119,11 +129,6 @@ function AdminPdfSecurity() {
   const [announcementFormError, setAnnouncementFormError] = useState("")
   const [announcementFormSuccess, setAnnouncementFormSuccess] = useState("")
 
-  useEffect(() => {
-    setActivityLog(loadActivityLog())
-    setSeenPendingCount(loadSeenPendingCount())
-  }, [])
-
   const loadAnnouncements = async (): Promise<boolean> => {
     try {
       const parsed = await fetchAnnouncements(API_BASE)
@@ -137,8 +142,33 @@ function AdminPdfSecurity() {
   }
 
   useEffect(() => {
-    void loadAnnouncements()
-  }, [])
+  let isMounted = true
+
+  const load = async () => {
+    try {
+      const parsed = await fetchAnnouncements(API_BASE)
+
+      if (!isMounted) return
+
+      setAnnouncements(parsed)
+      setAnnouncementFormError("")
+    } catch (loadError) {
+      if (!isMounted) return
+
+      setAnnouncementFormError(
+        loadError instanceof Error
+          ? loadError.message
+          : "Unable to load announcements from the server."
+      )
+    }
+  }
+
+  void load()
+
+  return () => {
+    isMounted = false
+  }
+}, [])
 
   const saveAnnouncement = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -268,25 +298,7 @@ function AdminPdfSecurity() {
   const [isPdfDropdownOpen, setIsPdfDropdownOpen] = useState(false)
   const pdfDropdownRef = useRef<HTMLDivElement | null>(null)
 
-  useEffect(() => {
-    const savedPassword = sessionStorage.getItem(
-      "admin_panel_password"
-    )
-    const savedEmail = sessionStorage.getItem("admin_panel_email") || ""
-    const savedRole = (sessionStorage.getItem("admin_panel_role") ||
-      (savedEmail ? "admin" : "superadmin")) as "superadmin" | "admin"
-
-    if (savedPassword) {
-      setPassword(savedPassword)
-      setAdminEmail(savedEmail)
-      setAdminRole(savedRole)
-      setIsLoggedIn(true)
-      void loadSecuritySettings(savedPassword, savedEmail)
-      if (savedRole === "superadmin") {
-        void loadAdminManagement(savedPassword, savedEmail)
-      }
-    }
-  }, [])
+    
 
   useEffect(() => {
     if (otpCooldown <= 0) return
@@ -468,43 +480,17 @@ function AdminPdfSecurity() {
     }
   }, [])
 
-  useEffect(() => {
-    if (selectedExistingFile?.isSemester) {
-      setUploadSgpa(
-        selectedExistingFile.sgpa != null
-          ? String(selectedExistingFile.sgpa)
-          : ""
-      )
-    } else {
-      setUploadSgpa("")
-    }
+  const getAdminHeaders = useCallback(
+  (passwordValue = password, emailValue = adminEmail, includeJson = false) =>
+    buildAdminHeaders(passwordValue, emailValue, includeJson),
+  [password, adminEmail]
+)
 
-    if (
-      selectedExistingFile?.slot &&
-      SCHOOL_MARKSHEET_SLOTS.has(selectedExistingFile.slot)
-    ) {
-      setUploadPercentage(
-        selectedExistingFile.percentage != null &&
-          selectedExistingFile.percentage !== undefined
-          ? String(selectedExistingFile.percentage)
-          : ""
-      )
-    } else {
-      setUploadPercentage("")
-    }
-  }, [selectedExistingFile])
-
-
-  const getAdminHeaders = (passwordValue = password, emailValue = adminEmail, includeJson = false) =>
-    buildAdminHeaders(passwordValue, emailValue, includeJson)
-
-  const loadAdminManagement = async (
-    adminPassword = password,
-    emailValue = adminEmail
-  ) => {
+const loadAdminManagement = useCallback(
+  async (adminPassword = password, emailValue = adminEmail) => {
     try {
       setAdminManagementLoading(true)
-      const headers = getAdminHeaders(adminPassword, emailValue)
+      const headers = buildAdminHeaders(adminPassword, emailValue)
       const data = await fetchAdminManagement(API_BASE, headers)
       setPendingAdminRequests(data.requests)
       setRegisteredAdmins(data.users)
@@ -514,7 +500,9 @@ function AdminPdfSecurity() {
     } finally {
       setAdminManagementLoading(false)
     }
-  }
+  },
+  [password, adminEmail]
+)
 
   const submitAdminRegistration = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -596,30 +584,39 @@ function AdminPdfSecurity() {
     }
   }
 
-  const loadSecuritySettings = async (adminPassword: string, emailValue = adminEmail) => {
+  const loadSecuritySettings = useCallback(
+  async (adminPassword: string, emailValue = adminEmail) => {
     try {
       setIsLoading(true)
       setError("")
 
-      const response = await fetch(
-        `${API_BASE}/api/admin/security`,
-        {
-          headers: getAdminHeaders(adminPassword, emailValue),
-        }
-      )
+      const response = await fetch(`${API_BASE}/api/admin/security`, {
+        headers: buildAdminHeaders(adminPassword, emailValue),
+      })
 
       const data = (await response.json()) as SecurityResponse & {
         message?: string
       }
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Unable to load PDF security settings."
-        )
+        throw new Error(data.message || "Unable to load PDF security settings.")
       }
 
       setMasterProtected(Boolean(data.masterProtected))
-      setFiles(data.files || [])
+      const loadedFiles = data.files || []
+      setFiles(loadedFiles)
+      const selectedFileData = loadedFiles.find((file) => file.slot === selectedSlot)
+      setUploadSgpa(
+        selectedFileData?.isSemester && selectedFileData.sgpa != null
+          ? String(selectedFileData.sgpa)
+          : ""
+      )
+      setUploadPercentage(
+        selectedFileData?.slot && SCHOOL_MARKSHEET_SLOTS.has(selectedFileData.slot) &&
+          selectedFileData.percentage != null
+          ? String(selectedFileData.percentage)
+          : ""
+      )
       setOverallCgpa(data.overallCgpa ?? null)
     } catch (err) {
       sessionStorage.removeItem("admin_panel_password")
@@ -637,8 +634,27 @@ function AdminPdfSecurity() {
     } finally {
       setIsLoading(false)
     }
-  }
+  },
+  [adminEmail, selectedSlot]
+)
+  useEffect(() => {
+    const savedPassword = sessionStorage.getItem("admin_panel_password")
+    const savedEmail = sessionStorage.getItem("admin_panel_email") || ""
+    const savedRole = (sessionStorage.getItem("admin_panel_role") ||
+      (savedEmail ? "admin" : "superadmin")) as "admin" | "superadmin"
 
+    if (!savedPassword) return
+
+    const timer = window.setTimeout(() => {
+      void loadSecuritySettings(savedPassword, savedEmail)
+
+      if (savedRole === "superadmin") {
+        void loadAdminManagement(savedPassword, savedEmail)
+      }
+    }, 0)
+
+    return () => window.clearTimeout(timer)
+  }, [loadSecuritySettings, loadAdminManagement])
   const handleLogin = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setError("")
@@ -765,15 +781,6 @@ function AdminPdfSecurity() {
 
     if (input) input.value = ""
 
-    if (selectedExistingFile?.isSemester) {
-      setUploadSgpa(
-        selectedExistingFile.sgpa != null
-          ? String(selectedExistingFile.sgpa)
-          : ""
-      )
-    } else {
-      setUploadSgpa("")
-    }
   }
 
   const handleSlotChange = (slot: string) => {
@@ -1482,7 +1489,7 @@ function AdminPdfSecurity() {
             <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-500">
               Upload or replace a PDF, control portfolio visibility, manage passwords and maintain semester SGPA data without editing source code.
             </p>
-            <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-slate-600">Signed in as {adminRole === "superadmin" ? "Super Admin" : "Administrator"} Â· {adminEmail}</p>
+            <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-slate-600">Signed in as {adminRole === "superadmin" ? "Super Admin" : "Administrator"} Ã‚Â· {adminEmail}</p>
           </div>
 
           <button
@@ -1523,7 +1530,7 @@ function AdminPdfSecurity() {
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-violet-300/20 bg-violet-400/10 text-violet-200"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5" aria-hidden="true"><path d="m3 11 18-5-5 17-4-7-9-5Z" strokeLinejoin="round"/><path d="m12 16 5-7" strokeLinecap="round"/></svg></div>
               <div><p className="text-[11px] font-bold uppercase tracking-[0.2em] text-violet-300">Admin communications</p><h2 id="announcement-preview-heading" className="mt-1 text-xl font-bold text-slate-900">Announcements</h2><p className="mt-1 text-sm text-slate-500">A quick preview of notices saved in this browser.</p></div>
             </div>
-            <button type="button" onClick={() => setActiveTab("announcements")} className="inline-flex w-fit items-center gap-2 rounded-xl border border-violet-300/25 bg-violet-400/10 px-4 py-2.5 text-sm font-bold text-violet-100 transition hover:bg-violet-400/15">Open Announcements <span aria-hidden="true">â†’</span></button>
+            <button type="button" onClick={() => setActiveTab("announcements")} className="inline-flex w-fit items-center gap-2 rounded-xl border border-violet-300/25 bg-violet-400/10 px-4 py-2.5 text-sm font-bold text-violet-100 transition hover:bg-violet-400/15">Open Announcements <span aria-hidden="true">Ã¢â€ â€™</span></button>
           </div>
           <div className="mt-5 grid gap-3 lg:grid-cols-3">
             {visibleAnnouncements.slice(0, 3).length === 0 ? (
@@ -1531,7 +1538,7 @@ function AdminPdfSecurity() {
             ) : visibleAnnouncements.slice(0, 3).map((item) => (
               <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-4">
                 <div className="flex flex-wrap items-center gap-2"><span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${item.priority === "urgent" ? "border-red-400/30 bg-red-400/10 text-red-300" : item.priority === "important" ? "border-amber-400/30 bg-amber-400/10 text-amber-200" : "border-blue-200 bg-blue-50 text-blue-700"}`}>{item.priority}</span><time className="text-[10px] text-slate-500">{formatDate(item.createdAt)}</time></div>
-                <h3 className="mt-3 break-words font-bold text-slate-900">{item.title}</h3><p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-slate-500">{item.message.length > 150 ? `${item.message.slice(0, 150)}â€¦` : item.message}</p>
+                <h3 className="mt-3 break-words font-bold text-slate-900">{item.title}</h3><p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-slate-500">{item.message.length > 150 ? `${item.message.slice(0, 150)}Ã¢â‚¬Â¦` : item.message}</p>
               </article>
             ))}
           </div>
@@ -2575,6 +2582,10 @@ function AdminPdfSecurity() {
 }
 
 export default AdminPdfSecurity
+
+
+
+
 
 
 

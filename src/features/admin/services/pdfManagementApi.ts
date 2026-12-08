@@ -1,4 +1,4 @@
-import { API_BASE } from "./config"
+﻿import { API_BASE } from "../config/config"
 
 type AdminCredentials = { password: string; email: string }
 type ApiResponse = { message?: string; [key: string]: unknown }
@@ -61,3 +61,4 @@ export function changeAllAdminPdfPasswords(
     { password: nextPassword }
   )
 }
+
