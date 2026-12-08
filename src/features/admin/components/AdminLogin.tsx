@@ -12,7 +12,7 @@ type AdminLoginProps = {
   isLoading: boolean
   error: string
   setError: Dispatch<SetStateAction<string>>
-  handleLogin: (event: FormEvent<HTMLFormElement>) => void | Promise<void>
+  handleLogin: (event: FormEvent<HTMLFormElement>) => Promise<boolean>
   resetAdminPasswordFlow: () => void
   setShowAdminRegistration: Dispatch<SetStateAction<boolean>>
   registrationError: string
@@ -193,6 +193,55 @@ function SuccessPopup({
   )
 }
 
+
+function ErrorPopup({
+  message,
+  onClose,
+}: {
+  message: string
+  onClose: () => void
+}) {
+  return (
+    <div
+      className="fixed inset-0 z-[250] flex items-center justify-center bg-slate-950/30 px-4 backdrop-blur-[4px]"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="login-error-title"
+    >
+      <div className="w-full max-w-sm animate-[success-pop_0.35s_ease-out] rounded-3xl border border-rose-100 bg-white/95 px-7 py-8 text-center shadow-[0_20px_70px_rgba(127,29,29,.20)] backdrop-blur-xl">
+        <div className="mx-auto grid h-[68px] w-[68px] place-items-center rounded-full border-[3px] border-rose-100 bg-rose-50 text-rose-600">
+          <svg viewBox="0 0 24 24" fill="none" className="h-10 w-10" aria-hidden="true">
+            <path
+              d="M8 8l8 8M16 8l-8 8"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+          </svg>
+        </div>
+
+        <h3 id="login-error-title" className="mt-6 text-[22px] font-semibold tracking-tight text-slate-800">
+          Login Failed!
+        </h3>
+        <p className="mt-2 text-sm leading-6 text-slate-600">
+          {message}
+        </p>
+        <p className="mt-1 text-xs text-slate-400">
+          Please check your credentials and try again.
+        </p>
+
+        <button
+          type="button"
+          onClick={onClose}
+          className="mt-6 rounded-xl bg-rose-600 px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-rose-700"
+        >
+          Try Again
+        </button>
+      </div>
+    </div>
+  )
+}
+
 export default function AdminLogin(props: AdminLoginProps) {
   const {
     password,
@@ -253,6 +302,7 @@ export default function AdminLogin(props: AdminLoginProps) {
   } = props
 
   const [loginSuccess, setLoginSuccess] = useState(false)
+  const [loginErrorPopup, setLoginErrorPopup] = useState(false)
   const [popupDismissed, setPopupDismissed] = useState(false)
 
   useEffect(() => {
@@ -271,8 +321,16 @@ export default function AdminLogin(props: AdminLoginProps) {
   const handleLoginWithSuccess = async (
     event: FormEvent<HTMLFormElement>
   ) => {
-    await handleLogin(event)
-    if (!error) setLoginSuccess(true)
+    setLoginSuccess(false)
+    setLoginErrorPopup(false)
+
+    const loginSucceeded = await handleLogin(event)
+
+    if (loginSucceeded) {
+      setLoginSuccess(true)
+    } else {
+      setLoginErrorPopup(true)
+    }
   }
 
   const pageMode = showAdminRegistration
@@ -679,6 +737,18 @@ export default function AdminLogin(props: AdminLoginProps) {
           </div>
         </section>
       </div>
+
+      {loginErrorPopup && pageMode === "login" && error && (
+        <ErrorPopup
+          message={
+            error.toLowerCase().includes("incorrect") ||
+            error.toLowerCase().includes("invalid")
+              ? "Incorrect admin email or password."
+              : error
+          }
+          onClose={() => setLoginErrorPopup(false)}
+        />
+      )}
 
       {(loginSuccess || ((registrationSuccess || resetSuccess) && !popupDismissed)) && (
         <SuccessPopup

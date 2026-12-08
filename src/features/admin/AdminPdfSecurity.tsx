@@ -596,7 +596,7 @@ setShowAdminRegistration(false)
   }
 
   const loadSecuritySettings = useCallback(
-  async (adminPassword: string, emailValue = adminEmail) => {
+  async (adminPassword: string, emailValue = adminEmail): Promise<boolean> => {
     try {
       setIsLoading(true)
       setError("")
@@ -629,6 +629,7 @@ setShowAdminRegistration(false)
           : ""
       )
       setOverallCgpa(data.overallCgpa ?? null)
+      return true
     } catch (err) {
       sessionStorage.removeItem("admin_panel_password")
       sessionStorage.removeItem("admin_panel_email")
@@ -642,6 +643,7 @@ setShowAdminRegistration(false)
           ? err.message
           : "Unable to load PDF security settings."
       )
+      return false
     } finally {
       setIsLoading(false)
     }
@@ -666,21 +668,22 @@ setShowAdminRegistration(false)
 
     return () => window.clearTimeout(timer)
   }, [loadSecuritySettings, loadAdminManagement])
-  const handleLogin = async (event: FormEvent<HTMLFormElement>) => {
+  const handleLogin = async (event: FormEvent<HTMLFormElement>): Promise<boolean> => {
     event.preventDefault()
     setError("")
     setSuccess("")
+    setSuccessPopup(null)
 
     const email = adminEmail.trim().toLowerCase()
 
     if (!email || !email.includes("@")) {
       setError("Please enter your registered admin email address.")
-      return
+      return false
     }
 
     if (!password.trim()) {
       setError("Please enter the admin password.")
-      return
+      return false
     }
 
     try {
@@ -698,22 +701,32 @@ setShowAdminRegistration(false)
       }
 
       const role = data.role === "superadmin" ? "superadmin" : "admin"
+
+      // Do not establish a session or show success until protected data loads.
+      const securityLoaded = await loadSecuritySettings(password, email)
+      if (!securityLoaded) {
+        return false
+      }
+
       sessionStorage.setItem("admin_panel_password", password)
       sessionStorage.setItem("admin_panel_email", email)
       sessionStorage.setItem("admin_panel_role", role)
       setAdminEmail(email)
       setAdminRole(role)
-      setSuccessPopup({
-  title: "Login Successful!",
-  message: "Welcome back! You have successfully logged in to the admin panel.",
-})
       setIsLoggedIn(true)
-      await loadSecuritySettings(password, email)
+
       if (role === "superadmin") {
         await loadAdminManagement(password, email)
       }
+
+      setSuccessPopup({
+        title: "Login Successful!",
+        message: "Welcome back! You have successfully logged in to the admin panel.",
+      })
+      return true
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed.")
+      return false
     } finally {
       setIsLoading(false)
     }
