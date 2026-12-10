@@ -64,6 +64,13 @@ const [isLoggedIn, setIsLoggedIn] = useState(() => Boolean(sessionStorage.getIte
   message: string
 } | null>(null)
 
+  // Automatically dismiss success messages without requiring another click.
+  useEffect(() => {
+    if (!successPopup) return
+    const timer = window.setTimeout(() => setSuccessPopup(null), 2500)
+    return () => window.clearTimeout(timer)
+  }, [successPopup])
+
   const [passwordModalFile, setPasswordModalFile] =
     useState<PdfSetting | null>(null)
   const [newPdfPassword, setNewPdfPassword] = useState("")
@@ -585,7 +592,12 @@ setShowAdminRegistration(false)
       setAdminManagementLoading(true)
       setError("")
       const data = await updateRegisteredAdminApi(API_BASE, id, action, getAdminHeaders())
-      setSuccess(data.message || `Admin ${action}d successfully.`)
+      const successMessage = data.message || `Admin ${action}d successfully.`
+      setSuccess(successMessage)
+      setSuccessPopup({
+        title: action === "enable" ? "Administrator Enabled!" : action === "disable" ? "Administrator Disabled!" : "Administrator Deleted!",
+        message: successMessage,
+      })
       recordActivity(`Admin ${action}d`, `Administrator ${id}`)
       await loadAdminManagement()
     } catch (err) {
@@ -596,7 +608,7 @@ setShowAdminRegistration(false)
   }
 
   const loadSecuritySettings = useCallback(
-  async (adminPassword: string, emailValue = adminEmail): Promise<boolean> => {
+  async (adminPassword: string, emailValue = adminEmail) => {
     try {
       setIsLoading(true)
       setError("")
@@ -629,7 +641,6 @@ setShowAdminRegistration(false)
           : ""
       )
       setOverallCgpa(data.overallCgpa ?? null)
-      return true
     } catch (err) {
       sessionStorage.removeItem("admin_panel_password")
       sessionStorage.removeItem("admin_panel_email")
@@ -643,7 +654,6 @@ setShowAdminRegistration(false)
           ? err.message
           : "Unable to load PDF security settings."
       )
-      return false
     } finally {
       setIsLoading(false)
     }
@@ -672,7 +682,6 @@ setShowAdminRegistration(false)
     event.preventDefault()
     setError("")
     setSuccess("")
-    setSuccessPopup(null)
 
     const email = adminEmail.trim().toLowerCase()
 
@@ -701,28 +710,20 @@ setShowAdminRegistration(false)
       }
 
       const role = data.role === "superadmin" ? "superadmin" : "admin"
-
-      // Do not establish a session or show success until protected data loads.
-      const securityLoaded = await loadSecuritySettings(password, email)
-      if (!securityLoaded) {
-        return false
-      }
-
       sessionStorage.setItem("admin_panel_password", password)
       sessionStorage.setItem("admin_panel_email", email)
       sessionStorage.setItem("admin_panel_role", role)
       setAdminEmail(email)
       setAdminRole(role)
+      setSuccessPopup({
+  title: "Login Successful!",
+  message: "Welcome back! You have successfully logged in to the admin panel.",
+})
       setIsLoggedIn(true)
-
+      await loadSecuritySettings(password, email)
       if (role === "superadmin") {
         await loadAdminManagement(password, email)
       }
-
-      setSuccessPopup({
-        title: "Login Successful!",
-        message: "Welcome back! You have successfully logged in to the admin panel.",
-      })
       return true
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed.")
@@ -1371,12 +1372,12 @@ const renderSuccessPopup = () => {
   if (!successPopup) return null
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 px-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-900/25 px-4 backdrop-blur-[2px]">
       <div
-        role="alertdialog"
-        aria-modal="true"
+        role="alert"
+        aria-live="polite"
         aria-labelledby="success-popup-title"
-        className="w-full max-w-md rounded-3xl bg-white px-8 py-10 text-center shadow-2xl"
+        className="w-full max-w-md rounded-2xl bg-white px-8 py-8 text-center shadow-2xl ring-1 ring-slate-200/70"
       >
         
 <div className="success-check mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full border-4 border-green-500">
@@ -1401,17 +1402,9 @@ const renderSuccessPopup = () => {
           {successPopup.title}
         </h2>
 
-        <p className="mb-8 text-sm leading-6 text-slate-600">
+        <p className="mb-0 text-sm leading-6 text-slate-600">
           {successPopup.message}
         </p>
-
-        <button
-          type="button"
-          onClick={() => setSuccessPopup(null)}
-          className="w-full rounded-xl bg-green-600 px-6 py-3 font-semibold text-white transition hover:bg-green-700"
-        >
-          Continue
-        </button>
       </div>
     </div>
   )
@@ -2620,48 +2613,55 @@ if (!isLoggedIn) {
         </div>
       )}
 
-      {confirmationModal && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-white px-4 py-6 backdrop-blur-sm"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setConfirmationModal(null)
-          }}
-          onKeyDown={(event) => {
-            if (event.key === "Escape") setConfirmationModal(null)
-          }}
-          role="presentation"
-        >
-          <div
-            role="alertdialog"
-            aria-modal="true"
-            aria-labelledby="admin-confirmation-title"
-            aria-describedby="admin-confirmation-message"
-            className="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-2xl shadow-black/40"
-            onMouseDown={(event) => event.stopPropagation()}
-          >
-            <div className="border-b border-slate-200 bg-gradient-to-r from-amber-400/10 via-red-400/5 to-transparent px-6 py-5">
-              <div className="flex items-start gap-4">
-                <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${confirmationModal.danger ? "border-amber-400/25 bg-amber-400/10 text-amber-300" : "border-blue-200 bg-blue-50 text-blue-700"}`} aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5">
-                    <path d="M12 9v4" strokeLinecap="round" />
-                    <path d="M12 17h.01" strokeLinecap="round" />
-                    <path d="M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" strokeLinejoin="round" />
-                  </svg>
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h2 id="admin-confirmation-title" className="text-lg font-bold text-slate-900">{confirmationModal.title}</h2>
-                  <p id="admin-confirmation-message" className="mt-2 break-words text-sm leading-6 text-slate-500">{confirmationModal.message}</p>
-                </div>
-                <button type="button" onClick={() => setConfirmationModal(null)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xl text-slate-500 transition hover:bg-slate-200 hover:text-blue-700" aria-label="Close confirmation">&times;</button>
-              </div>
-            </div>
-            <div className="flex flex-col-reverse gap-3 px-6 py-5 sm:flex-row sm:justify-end">
-              <button type="button" onClick={() => setConfirmationModal(null)} className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-blue-300 hover:bg-slate-200 hover:text-blue-700">Cancel</button>
-              <button type="button" onClick={confirmationModal.onConfirm} className={`rounded-xl px-4 py-2.5 text-sm font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-50 ${confirmationModal.danger ? "bg-red-500 hover:bg-red-400" : "bg-blue-600 hover:bg-blue-600"}`}>{confirmationModal.confirmLabel}</button>
-            </div>
-          </div>
+      
+{confirmationModal && (
+  <div className="confirmation-backdrop">
+    <div className="confirmation-card">
+      <div className="confirmation-content">
+        <div className={`confirmation-icon ${confirmationModal.danger ? "danger" : "safe"}`}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            strokeWidth="1.8" className="h-7 w-7">
+            <path d="M12 9v4m0 4h.01M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13.1a2 2 0 0 0-3.4 0Z"
+              strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </div>
-      )}
+
+        <div className="confirmation-text">
+          <h2>{confirmationModal.title}</h2>
+          <p>{confirmationModal.message}</p>
+        </div>
+
+        <button
+          type="button"
+          className="confirmation-close"
+          onClick={() => setConfirmationModal(null)}
+          aria-label="Close"
+        >
+          ×
+        </button>
+      </div>
+
+      <div className="confirmation-actions">
+        <button
+          type="button"
+          className="confirmation-cancel"
+          onClick={() => setConfirmationModal(null)}
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          className={`confirmation-submit ${confirmationModal.danger ? "danger" : "safe"}`}
+          onClick={confirmationModal.onConfirm}
+        >
+          {confirmationModal.confirmLabel}
+        </button>
+      </div>
+    </div>
+  </div>
+)}
+
     </main>
   )
 }

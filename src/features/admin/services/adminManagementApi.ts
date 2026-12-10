@@ -30,9 +30,19 @@ export async function fetchAdminManagement(
   ])
   const [requestsData, usersData] = await Promise.all([
     readJson<{ requests?: AdminRequest[] } & ApiMessage>(requestsResponse, "Unable to load admin requests."),
-    readJson<{ users?: AdminUser[] } & ApiMessage>(usersResponse, "Unable to load registered admins."),
+    readJson<{ users?: Array<AdminUser & { _id?: string }> } & ApiMessage>(
+      usersResponse,
+      "Unable to load registered admins.",
+    ),
   ])
-  return { requests: requestsData.requests || [], users: usersData.users || [] }
+
+  // MongoDB documents may arrive with only _id. The UI action handlers use id.
+  const users: AdminUser[] = (usersData.users || []).map((user) => ({
+    ...user,
+    id: user.id || user._id || "",
+  }))
+
+  return { requests: requestsData.requests || [], users }
 }
 
 export async function submitAdminRegistrationApi(

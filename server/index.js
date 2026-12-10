@@ -2293,19 +2293,6 @@ app.get("/api/admin/requests", requireSuperAdmin, async (_req, res) => {
   }
 });
 
-app.get("/api/admin/users", requireSuperAdmin, async (_req, res) => {
-  try {
-    const users = await AdminUser.find({ status: { $in: ["approved", "disabled"] } })
-      .select("name email status role createdAt updatedAt")
-      .sort({ createdAt: -1 })
-      .lean();
-
-    return res.json({ success: true, users });
-  } catch (error) {
-    console.error("Admin user list error:", error);
-    return res.status(500).json({ message: "Unable to load registered admins." });
-  }
-});
 
 app.post("/api/admin/requests/:id/approve", requireSuperAdmin, async (req, res) => {
   try {
@@ -2346,6 +2333,29 @@ app.post("/api/admin/requests/:id/reject", requireSuperAdmin, async (req, res) =
   } catch (error) {
     console.error("Admin rejection error:", error);
     return res.status(500).json({ message: "Unable to reject admin request." });
+  }
+});
+
+app.get("/api/admin/users", requireSuperAdmin, async (_req, res) => {
+  try {
+    const users = await AdminUser.find({
+      status: { $in: ["approved", "disabled"] },
+    })
+      .select("name email status role createdAt updatedAt")
+      .sort({ createdAt: -1 })
+      .lean();
+
+    const formattedUsers = users.map((user) => ({
+      ...user,
+      id: user._id.toString(),
+    }));
+
+    return res.json({ success: true, users: formattedUsers });
+  } catch (error) {
+    console.error("Admin user list error:", error);
+    return res.status(500).json({
+      message: "Unable to load registered admins.",
+    });
   }
 });
 
