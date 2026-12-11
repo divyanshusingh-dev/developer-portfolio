@@ -10,23 +10,832 @@ import type {
   FormEvent,
 } from "react"
 import AdminLogin from "./components/AdminLogin"
-import { API_BASE, PDF_OPTIONS, SCHOOL_MARKSHEET_SLOTS, SEMESTER_SLOTS } from "./config/config"
-import { formatDate, formatFileSize } from "./utils/utils"
-import type { Announcement, PdfSetting, SecurityResponse } from "./types/types"
-import { getAnnouncementViewData } from "./utils/announcementFilters"
-import { getFilteredAdmins } from "./utils/adminFilters"
-import { buildAdminReportCsv } from "./utils/adminReport"
-import { createActivityLogEntry, loadActivityLog, loadSeenPendingCount, saveActivityLog, saveSeenPendingCount } from "./services/activityLog"
-import { downloadAdminPdf, previewAdminPdf } from "./services/pdfActions"
-import { deleteAdminPdf, changeAdminPdfPassword, changeAllAdminPdfPasswords } from "./services/pdfManagementApi"
-import { uploadAdminPdf } from "./services/pdfUpload"
-import { buildAnnouncementFormData } from "./services/announcementUpload"
-import { fetchAnnouncements, publishAnnouncement, removeAnnouncement } from "./services/announcementApi"
-import { requestAdminPasswordOtp, verifyAdminPasswordOtp, completeAdminPasswordReset } from "./services/passwordResetApi"
-import { getAdminHeaders as buildAdminHeaders, fetchAdminManagement, submitAdminRegistrationApi, updateAdminRequestApi, updateRegisteredAdminApi } from "./services/adminManagementApi"
 import AdminManagement from "./components/AdminManagement"
 import AnnouncementsPanel from "./components/AnnouncementsPanel"
 import type { AdminRequest, AdminUser, ActivityLogEntry, AdminConfirmation } from "./components/AdminManagement"
+
+
+// Admin section support: shared types, configuration, utilities and API services are
+// colocated here to keep the dashboard section self-contained.
+// ---- Inlined from types/types.ts ----
+type PdfSetting = {
+  slot: string
+  fileName: string
+  displayName: string
+  isSemester: boolean
+  protected: boolean
+  enabled: boolean
+  effectiveProtected: boolean
+  sgpa: number | null
+  percentage: number | null
+  sizeBytes: number
+  uploadedAt: string | null
+  builtIn: boolean
+  hasFile: boolean
+  available: boolean
+}
+
+ type SecurityResponse = {
+  masterProtected: boolean
+  files: PdfSetting[]
+  overallCgpa: number | null
+}
+
+ type Announcement = {
+  id: string
+  title: string
+  message: string
+  priority: "normal" | "important" | "urgent"
+  createdAt: string
+  expiresAt: string | null
+  createdById?: string
+  createdByName: string
+  createdByEmail: string
+  createdByRole: string
+  attachment?: { fileName: string; mimeType: string; sizeBytes: number; url: string } | null
+}
+
+// ---- Inlined from config/config.ts ----
+const API_BASE =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://localhost:5000"
+    : "https://developer-portfolio-8.onrender.com"
+
+// Read API responses safely. If the server/proxy returns an HTML error page,
+// show a useful message instead of the confusing "Unexpected token '<'" error.
+ const PDF_OPTIONS = [
+  {
+    slot: "classX",
+    label: "10th Marksheet",
+    fileName: "10th-marksheet.pdf",
+  },
+  {
+    slot: "classXII",
+    label: "12th Marksheet",
+    fileName: "12th-marksheet.pdf",
+  },
+  {
+    slot: "classXMigration",
+    label: "10th Migration Certificate",
+    fileName: "10th-Migration Certificate.pdf",
+  },
+  {
+    slot: "classXIIMigration",
+    label: "12th Migration Certificate",
+    fileName: "12th-Migration Certificate.pdf",
+  },
+  {
+    slot: "firstSemester",
+    label: "1st Semester",
+    fileName: "1st-semester-dmc.pdf",
+  },
+  {
+    slot: "secondSemester",
+    label: "2nd Semester",
+    fileName: "2nd-semester-dmc.pdf",
+  },
+  {
+    slot: "thirdSemester",
+    label: "3rd Semester",
+    fileName: "3rd-semester-dmc.pdf",
+  },
+  {
+    slot: "fourthSemester",
+    label: "4th Semester",
+    fileName: "4th-semester-dmc.pdf",
+  },
+  {
+    slot: "fifthSemester",
+    label: "5th Semester",
+    fileName: "5th-semester-dmc.pdf",
+  },
+  {
+    slot: "sixthSemester",
+    label: "6th Semester",
+    fileName: "6th-semester-dmc.pdf",
+  },
+  {
+    slot: "degreeCertificate",
+    label: "Degree Certificate",
+    fileName: "degree-certificate.pdf",
+  },
+  {
+    slot: "resume",
+    label: "Resume",
+    fileName: "resume.pdf",
+  },
+]
+
+ const SEMESTER_SLOTS = new Set([
+  "firstSemester",
+  "secondSemester",
+  "thirdSemester",
+  "fourthSemester",
+  "fifthSemester",
+  "sixthSemester",
+])
+
+ const SCHOOL_MARKSHEET_SLOTS = new Set([
+  "classX",
+  "classXII",
+])
+
+// ---- Inlined from utils/utils.ts ----
+async function readApiResponse(response: Response): Promise<unknown> {
+  const responseText = await response.text()
+
+  if (!responseText.trim()) return {}
+
+  try {
+    return JSON.parse(responseText)
+  } catch {
+    const endpointHint = response.url || "the API endpoint"
+
+    if (responseText.trimStart().startsWith("<")) {
+      throw new Error(
+        `The server returned an HTML page instead of JSON (${response.status}). Check that the latest backend is deployed and the API route exists: ${endpointHint}`,
+      )
+    }
+
+    throw new Error(`The server returned an invalid response (${response.status}).`)
+  }
+}
+
+type ApiRecord = Record<string, unknown>
+
+function asRecord(value: unknown): ApiRecord {
+  return value !== null && typeof value === "object" && !Array.isArray(value)
+    ? value as ApiRecord
+    : {}
+}
+
+ function normalizeAnnouncement(value: unknown): Announcement {
+  const raw = asRecord(value)
+  const rawAttachment = asRecord(raw.attachment)
+
+  const attachmentUrl = typeof rawAttachment.url === "string"
+    ? (rawAttachment.url.startsWith("http")
+        ? rawAttachment.url
+        : `${API_BASE}${rawAttachment.url}`)
+    : ""
+
+  return {
+    ...raw,
+    id: String(raw.id ?? raw._id ?? ""),
+    title: String(raw.title ?? ""),
+    message: String(raw.message ?? ""),
+    priority:
+      raw.priority === "urgent" || raw.priority === "important"
+        ? raw.priority
+        : "normal",
+    createdAt: String(raw.createdAt ?? new Date().toISOString()),
+    expiresAt: raw.expiresAt ? String(raw.expiresAt) : null,
+
+    createdById: String(
+      raw.createdById ??
+      asRecord(raw.createdBy)._id ??
+      asRecord(raw.createdBy).id ??
+      asRecord(raw.postedBy)._id ??
+      "",
+    ),
+
+    createdByName: String(
+      raw.createdByName ||
+      raw.postedByName ||
+      asRecord(raw.createdBy).name ||
+      asRecord(raw.postedBy).name ||
+      raw.adminName ||
+      (typeof raw.createdBy === "string" && !raw.createdBy.includes("@")
+        ? raw.createdBy
+        : "") ||
+      "Unknown admin",
+    ),
+
+    createdByEmail: String(
+      raw.createdByEmail ??
+      raw.postedByEmail ??
+      asRecord(raw.createdBy).email ??
+      asRecord(raw.postedBy).email ??
+      raw.adminEmail ??
+      "",
+    ).toLowerCase(),
+
+    createdByRole: String(
+      raw.createdByRole ??
+      raw.postedByRole ??
+      asRecord(raw.createdBy).role ??
+      asRecord(raw.postedBy).role ??
+      "admin",
+    ),
+
+    attachment: attachmentUrl
+      ? {
+          fileName: String(
+            rawAttachment.name || rawAttachment.originalName || "attachment",
+          ),
+          mimeType: String(
+            rawAttachment.mimeType || "application/octet-stream",
+          ),
+          sizeBytes: Number(rawAttachment.sizeBytes || 0),
+          url: attachmentUrl,
+        }
+      : null,
+  }
+}
+
+ function formatFileSize(bytes: number): string {
+  if (!bytes) return "Not available"
+
+  if (bytes < 1024) return `${bytes} B`
+
+  if (bytes < 1024 * 1024) {
+    return `${(bytes / 1024).toFixed(1)} KB`
+  }
+
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`
+}
+
+ function formatDate(value: string | null): string {
+  if (!value) return "Not updated"
+
+  return new Date(value).toLocaleString("en-IN", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  })
+}
+
+// ---- Inlined from utils/announcementFilters.ts ----
+type AnnouncementFilters = {
+  search: string
+  priority: string
+  date: string
+  dateFrom: string
+  dateTo: string
+  admin: string
+  status: string
+}
+
+/** Builds the active list, filtered archive, and admin filter options. */
+ function getAnnouncementViewData(
+  announcements: Announcement[],
+  filters: AnnouncementFilters,
+) {
+  const visibleAnnouncements = announcements.filter(
+    (item) => !item.expiresAt || new Date(item.expiresAt).getTime() >= Date.now(),
+  )
+
+  const filteredAnnouncements = announcements.filter((item) => {
+    const now = new Date()
+    const created = new Date(item.createdAt)
+    const expiry = item.expiresAt ? new Date(item.expiresAt) : null
+    const expired = Boolean(expiry && expiry.getTime() < now.getTime())
+    const query = filters.search.trim().toLowerCase()
+    const matchesSearch =
+      !query ||
+      item.title.toLowerCase().includes(query) ||
+      item.message.toLowerCase().includes(query)
+    const matchesPriority = filters.priority === "all" || item.priority === filters.priority
+    const matchesStatus =
+      filters.status === "all" ||
+      (filters.status === "active" ? !expired : expired)
+
+    let matchesDate = true
+    if (filters.date === "today") {
+      matchesDate = created.toDateString() === now.toDateString()
+    } else if (filters.date === "7" || filters.date === "30") {
+      const days = Number(filters.date)
+      const start = new Date(now)
+      start.setDate(start.getDate() - days)
+      start.setHours(0, 0, 0, 0)
+      matchesDate = created >= start && created <= now
+    } else if (filters.date === "custom") {
+      const from = filters.dateFrom ? new Date(`${filters.dateFrom}T00:00:00`) : null
+      const to = filters.dateTo ? new Date(`${filters.dateTo}T23:59:59.999`) : null
+      matchesDate = (!from || created >= from) && (!to || created <= to)
+    }
+
+    const adminKey = item.createdByEmail || item.createdById || item.createdByName
+    const matchesAdmin = filters.admin === "all" || adminKey === filters.admin
+    return matchesSearch && matchesPriority && matchesDate && matchesAdmin && matchesStatus
+  })
+
+  const announcementAdminOptions = Array.from(
+    new Map(
+      announcements.map((item) => [
+        item.createdByEmail || item.createdById || item.createdByName,
+        item,
+      ]),
+    ).entries(),
+  )
+
+  return { visibleAnnouncements, filteredAnnouncements, announcementAdminOptions }
+}
+
+// ---- Inlined from utils/adminFilters.ts ----
+/** Filters administrator records by name, email, and status. */
+ function getFilteredAdmins(
+  registeredAdmins: AdminUser[],
+  search: string,
+  statusFilter: string,
+): AdminUser[] {
+  const query = search.trim().toLowerCase()
+  return registeredAdmins.filter((user) => {
+    const matchesQuery =
+      !query ||
+      user.name.toLowerCase().includes(query) ||
+      user.email.toLowerCase().includes(query)
+    const matchesStatus = statusFilter === "all" || user.status === statusFilter
+    return matchesQuery && matchesStatus
+  })
+}
+
+// ---- Inlined from utils/adminReport.ts ----
+/** Build the administrator CSV using the same columns and escaping as the admin panel. */
+ function buildAdminReportCsv(users: AdminUser[]): string {
+  const rows = [
+    ["Name", "Email", "Role", "Status", "Created At", "Updated At"],
+    ...users.map((user) => [user.name, user.email, user.role, user.status, user.createdAt, user.updatedAt]),
+  ]
+  return rows
+    .map((row) => row.map((value) => `"${String(value ?? "").replace(/"/g, '""')}"`).join(","))
+    .join("\r\n")
+}
+
+// ---- Inlined from services/activityLog.ts ----
+const ACTIVITY_LOG_STORAGE_KEY = "admin_panel_activity_log"
+const SEEN_PENDING_STORAGE_KEY = "admin_panel_seen_pending"
+
+/** Read the locally saved activity history, tolerating unavailable or malformed storage. */
+ function loadActivityLog(): ActivityLogEntry[] {
+  try {
+    const stored = localStorage.getItem(ACTIVITY_LOG_STORAGE_KEY)
+    if (!stored) return []
+    const parsed: unknown = JSON.parse(stored)
+    return Array.isArray(parsed) ? (parsed.slice(0, 30) as ActivityLogEntry[]) : []
+  } catch {
+    return []
+  }
+}
+
+/** Read the number of pending requests already acknowledged by the current browser. */
+ function loadSeenPendingCount(): number {
+  try {
+    return Number(localStorage.getItem(SEEN_PENDING_STORAGE_KEY) || "0")
+  } catch {
+    return 0
+  }
+}
+
+ function createActivityLogEntry(action: string, detail: string): ActivityLogEntry {
+  return {
+    id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    action,
+    detail,
+    at: new Date().toISOString(),
+  }
+}
+
+ function saveActivityLog(entries: ActivityLogEntry[]): void {
+  try {
+    localStorage.setItem(ACTIVITY_LOG_STORAGE_KEY, JSON.stringify(entries))
+  } catch {
+    // Storage may be unavailable; the in-memory activity log still works.
+  }
+}
+
+ function saveSeenPendingCount(count: number): void {
+  try {
+    localStorage.setItem(SEEN_PENDING_STORAGE_KEY, String(count))
+  } catch {
+    // Storage may be unavailable; the in-memory notification state still works.
+  }
+}
+
+// ---- Inlined from services/pdfActions.ts ----
+async function fetchAdminPdf(
+  apiBase: string,
+  file: PdfSetting,
+  password: string,
+  email: string,
+  preview: boolean,
+): Promise<Blob> {
+  if (!file.hasFile) {
+    throw new Error(`${file.displayName} has not been uploaded yet.`)
+  }
+
+  const endpoint = preview
+    ? `/api/admin/pdf/preview/${encodeURIComponent(file.fileName)}`
+    : `/api/admin/pdf/${encodeURIComponent(file.fileName)}`
+  const response = await fetch(`${apiBase}${endpoint}`, {
+    headers: {
+      "X-Admin-Password": password,
+      "X-Admin-Email": email,
+    },
+  })
+
+  if (!response.ok) {
+    let message = preview ? "Unable to preview PDF." : "Unable to download PDF."
+    try {
+      const data = await response.json()
+      if (data && typeof data.message === "string") message = data.message
+    } catch {
+      // Keep the fallback message when the server response is not JSON.
+    }
+    throw new Error(message)
+  }
+
+  return response.blob()
+}
+
+ async function downloadAdminPdf(
+  apiBase: string,
+  file: PdfSetting,
+  password: string,
+  email: string,
+): Promise<void> {
+  const blob = await fetchAdminPdf(apiBase, file, password, email, false)
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement("a")
+  link.href = url
+  link.download = file.fileName
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  URL.revokeObjectURL(url)
+}
+
+ async function previewAdminPdf(
+  apiBase: string,
+  file: PdfSetting,
+  password: string,
+  email: string,
+): Promise<void> {
+  const blob = await fetchAdminPdf(apiBase, file, password, email, true)
+  const url = URL.createObjectURL(blob)
+  window.open(url, "_blank", "noopener,noreferrer")
+  setTimeout(() => URL.revokeObjectURL(url), 60_000)
+}
+
+// ---- Inlined from services/pdfManagementApi.ts ----
+type AdminCredentials = { password: string; email: string }
+type ApiResponse = { message?: string; [key: string]: unknown }
+
+async function sendPdfManagementRequest(
+  path: string,
+  method: "DELETE" | "PATCH",
+  credentials: AdminCredentials,
+  body?: Record<string, string>
+): Promise<ApiResponse> {
+  const response = await fetch(`${API_BASE}${path}`, {
+    method,
+    headers: {
+      ...(body ? { "Content-Type": "application/json" } : {}),
+      "X-Admin-Password": credentials.password,
+      "X-Admin-Email": credentials.email,
+    },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  })
+
+  const data = (await response.json()) as ApiResponse
+  if (!response.ok) {
+    throw new Error(data.message || "Unable to update PDF settings.")
+  }
+  return data
+}
+
+ function deleteAdminPdf(
+  fileName: string,
+  credentials: AdminCredentials
+): Promise<ApiResponse> {
+  return sendPdfManagementRequest(
+    `/api/admin/pdf/${encodeURIComponent(fileName)}`,
+    "DELETE",
+    credentials
+  )
+}
+
+ function changeAdminPdfPassword(
+  fileName: string,
+  nextPassword: string,
+  credentials: AdminCredentials
+): Promise<ApiResponse> {
+  return sendPdfManagementRequest(
+    `/api/admin/security/password/${encodeURIComponent(fileName)}`,
+    "PATCH",
+    credentials,
+    { password: nextPassword }
+  )
+}
+
+ function changeAllAdminPdfPasswords(
+  nextPassword: string,
+  credentials: AdminCredentials
+): Promise<ApiResponse> {
+  return sendPdfManagementRequest(
+    "/api/admin/security/password/all",
+    "PATCH",
+    credentials,
+    { password: nextPassword }
+  )
+}
+
+// ---- Inlined from services/pdfUpload.ts ----
+type UploadAdminPdfOptions = {
+  apiBase: string
+  file: File
+  slot: string
+  password: string
+  protected: boolean
+  sgpa?: string
+  percentage?: string
+  adminPassword: string
+  adminEmail: string
+}
+
+type UploadAdminPdfResponse = {
+  message?: string
+}
+
+ async function uploadAdminPdf(
+  options: UploadAdminPdfOptions,
+): Promise<UploadAdminPdfResponse> {
+  const formData = new FormData()
+  formData.append("pdf", options.file)
+  formData.append("slot", options.slot)
+  formData.append("password", options.password)
+  formData.append("protected", options.protected ? "true" : "false")
+
+  if (options.sgpa !== undefined) {
+    formData.append("sgpa", options.sgpa)
+  }
+
+  if (options.percentage !== undefined) {
+    formData.append("percentage", options.percentage)
+  }
+
+  const response = await fetch(`${options.apiBase}/api/admin/pdf/upload`, {
+    method: "POST",
+    headers: {
+      "X-Admin-Password": options.adminPassword,
+      "X-Admin-Email": options.adminEmail,
+    },
+    body: formData,
+  })
+
+  const data = (await response.json()) as UploadAdminPdfResponse
+
+  if (!response.ok) {
+    throw new Error(data.message || "Unable to upload PDF.")
+  }
+
+  return data
+}
+
+// ---- Inlined from services/announcementUpload.ts ----
+type AnnouncementUploadOptions = {
+  title: string
+  message: string
+  priority: string
+  expiry: string
+  file: File | null
+}
+
+ function buildAnnouncementFormData(options: AnnouncementUploadOptions): FormData {
+  if (options.file) {
+    const allowedTypes = ["application/pdf", "image/png", "image/jpeg", "image/webp"]
+    if (!allowedTypes.includes(options.file.type)) {
+      throw new Error("Choose a PDF, PNG, JPG, or WebP file.")
+    }
+    if (options.file.size > 2 * 1024 * 1024) {
+      throw new Error("Attachment must be 2 MB or smaller.")
+    }
+  }
+
+  // Backend expects multipart/form-data with the uploaded file in req.file.
+  const formData = new FormData()
+  formData.append("title", options.title)
+  formData.append("message", options.message)
+  formData.append("priority", options.priority)
+  formData.append(
+    "expiresAt",
+    options.expiry ? new Date(`${options.expiry}T23:59:59`).toISOString() : "",
+  )
+  if (options.file) formData.append("attachment", options.file)
+  return formData
+}
+
+// ---- Inlined from services/announcementApi.ts ----
+type ApiHeaders = Record<string, string>
+type ApiResult = { message?: string; [key: string]: unknown }
+
+function asApiRecord(value: unknown): Record<string, unknown> {
+  if (typeof value === "object" && value !== null && !Array.isArray(value)) {
+    return value as Record<string, unknown>
+  }
+  return {}
+}
+
+ async function fetchAnnouncements(apiBase: string): Promise<Announcement[]> {
+  const response = await fetch(`${apiBase}/api/announcements`, {
+    headers: { Accept: "application/json" },
+  })
+
+  const data = asApiRecord(await readApiResponse(response))
+
+  if (!response.ok) {
+    throw new Error(
+      typeof data.message === "string"
+        ? data.message
+        : `Unable to load announcements (HTTP ${response.status}).`,
+    )
+  }
+
+  const parsed: Announcement[] = Array.isArray(data.announcements)
+    ? data.announcements.map(normalizeAnnouncement).filter((item) => Boolean(item.id))
+    : []
+
+  return parsed.slice(0, 50)
+}
+
+ async function publishAnnouncement(
+  apiBase: string,
+  body: FormData,
+  headers: ApiHeaders,
+): Promise<ApiResult> {
+  const response = await fetch(`${apiBase}/api/admin/announcements`, {
+    method: "POST",
+    headers,
+    body,
+  })
+
+  const data = asApiRecord(await readApiResponse(response))
+
+  if (!response.ok) {
+    throw new Error(
+      typeof data.message === "string"
+        ? data.message
+        : `Unable to publish announcement (HTTP ${response.status}).`,
+    )
+  }
+
+  return data
+}
+
+ async function removeAnnouncement(
+  apiBase: string,
+  id: string,
+  headers: ApiHeaders,
+): Promise<ApiResult> {
+  const response = await fetch(
+    `${apiBase}/api/admin/announcements/${encodeURIComponent(id)}`,
+    {
+      method: "DELETE",
+      headers,
+    },
+  )
+
+  const data = asApiRecord(await readApiResponse(response))
+
+  if (!response.ok) {
+    throw new Error(
+      typeof data.message === "string"
+        ? data.message
+        : `Unable to delete announcement (HTTP ${response.status}).`,
+    )
+  }
+
+  return data
+}
+
+// ---- Inlined from services/passwordResetApi.ts ----
+type ApiMessage = { message?: string }
+type VerifyOtpResponse = ApiMessage & { resetToken: string }
+type CompleteResetInput = {
+  email: string
+  resetToken: string
+  newPassword: string
+  confirmPassword: string
+}
+
+async function postPasswordReset<T extends ApiMessage>(
+  endpoint: string,
+  body: Record<string, string>,
+  fallbackMessage: string,
+  tolerateInvalidJson = false,
+): Promise<T> {
+  const response = await fetch(`${API_BASE}/api/admin/password-reset/${endpoint}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  })
+
+  const data = tolerateInvalidJson
+    ? await response.json().catch(() => ({} as T)) as T
+    : await response.json() as T
+
+  if (!response.ok) {
+    throw new Error(data.message || fallbackMessage)
+  }
+
+  return data
+}
+
+ function requestAdminPasswordOtp(email: string): Promise<ApiMessage> {
+  return postPasswordReset("request", { email }, "Unable to send OTP.")
+}
+
+ function verifyAdminPasswordOtp(
+  email: string,
+  otp: string,
+): Promise<VerifyOtpResponse> {
+  return postPasswordReset("verify", { email, otp }, "Invalid OTP.")
+}
+
+ function completeAdminPasswordReset(
+  input: CompleteResetInput,
+): Promise<ApiMessage> {
+  return postPasswordReset("complete", input, "Unable to change admin password.", true)
+}
+
+// ---- Inlined from services/adminManagementApi.ts ----
+type AdminManagementApiMessage = { message?: string }
+
+async function readJson<T extends AdminManagementApiMessage>(response: Response, fallback: string): Promise<T> {
+  const data = (await response.json()) as T
+  if (!response.ok) throw new Error(data.message || fallback)
+  return data
+}
+
+ function buildAdminHeaders(
+  passwordValue = "",
+  emailValue = "",
+  includeJson = false,
+): Record<string, string> {
+  return {
+    ...(includeJson ? { "Content-Type": "application/json" } : {}),
+    "X-Admin-Password": passwordValue,
+    ...(emailValue ? { "X-Admin-Email": emailValue } : {}),
+  }
+}
+
+ async function fetchAdminManagement(
+  apiBase: string,
+  headers: Record<string, string>,
+): Promise<{ requests: AdminRequest[]; users: AdminUser[] }> {
+  const [requestsResponse, usersResponse] = await Promise.all([
+    fetch(`${apiBase}/api/admin/requests`, { headers }),
+    fetch(`${apiBase}/api/admin/users`, { headers }),
+  ])
+  const [requestsData, usersData] = await Promise.all([
+    readJson<{ requests?: AdminRequest[] } & AdminManagementApiMessage>(requestsResponse, "Unable to load admin requests."),
+    readJson<{ users?: Array<AdminUser & { _id?: string }> } & AdminManagementApiMessage>(
+      usersResponse,
+      "Unable to load registered admins.",
+    ),
+  ])
+
+  // MongoDB documents may arrive with only _id. The UI action handlers use id.
+  const users: AdminUser[] = (usersData.users || []).map((user) => ({
+    ...user,
+    id: user.id || user._id || "",
+  }))
+
+  return { requests: requestsData.requests || [], users }
+}
+
+ async function submitAdminRegistrationApi(
+  apiBase: string,
+  payload: { name: string; email: string; password: string; confirmPassword: string },
+): Promise<AdminManagementApiMessage> {
+  const response = await fetch(`${apiBase}/api/admin/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  })
+  return readJson<AdminManagementApiMessage>(response, "Unable to submit registration.")
+}
+
+ async function updateAdminRequestApi(
+  apiBase: string,
+  id: string,
+  action: "approve" | "reject",
+  headers: Record<string, string>,
+): Promise<AdminManagementApiMessage> {
+  const response = await fetch(`${apiBase}/api/admin/requests/${id}/${action}`, { method: "POST", headers })
+  return readJson<AdminManagementApiMessage>(response, `Unable to ${action} admin request.`)
+}
+
+ async function updateRegisteredAdminApi(
+  apiBase: string,
+  id: string,
+  action: "disable" | "enable" | "delete",
+  headers: Record<string, string>,
+): Promise<AdminManagementApiMessage> {
+  const method = action === "delete" ? "DELETE" : "POST"
+  const response = await fetch(`${apiBase}/api/admin/users/${id}${action === "delete" ? "" : `/${action}`}`, { method, headers })
+  return readJson<AdminManagementApiMessage>(response, `Unable to ${action} admin.`)
+}
 
 function AdminPdfSecurity() {
   const [password, setPassword] = useState(() => sessionStorage.getItem("admin_panel_password") || "")
@@ -396,16 +1205,15 @@ const [seenPendingCount, setSeenPendingCount] = useState(() => loadSeenPendingCo
     setResetError("")
     setResetSuccess("")
 
-    const form = event.currentTarget
-    const newPasswordInput = form.elements.namedItem("newAdminPassword") as HTMLInputElement | null
-    const confirmPasswordInput = form.elements.namedItem("confirmAdminPassword") as HTMLInputElement | null
+    
 
     // Read the actual DOM input values at submit time. This avoids browser
     // autofill/FormData inconsistencies with controlled password inputs.
-    const formNewAdminPassword = newPasswordInput?.value ?? ""
-    const formConfirmAdminPassword = confirmPasswordInput?.value ?? ""
+    const formNewAdminPassword = newAdminPassword
+const formConfirmAdminPassword = confirmAdminPassword
 
     if (!formNewAdminPassword) {
+
       setResetError("Please enter a new admin password.")
       return
     }

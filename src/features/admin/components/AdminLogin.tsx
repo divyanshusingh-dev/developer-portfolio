@@ -312,11 +312,7 @@ export default function AdminLogin(props: AdminLoginProps) {
     }
   }, [loginSuccess])
 
-  useEffect(() => {
-    if (registrationSuccess || resetSuccess) {
-      setPopupDismissed(false)
-    }
-  }, [registrationSuccess, resetSuccess])
+ 
 
   const handleLoginWithSuccess = async (
     event: FormEvent<HTMLFormElement>
