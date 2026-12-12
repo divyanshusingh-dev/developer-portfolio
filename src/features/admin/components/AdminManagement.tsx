@@ -1,5 +1,4 @@
-﻿
-import { useState } from "react"
+﻿import { useState } from "react"
 import type { Dispatch, SetStateAction } from "react"
 
 export type AdminUser = {
@@ -59,7 +58,7 @@ type Props = {
 }
 
 const inputClass =
-  "h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10"
+  "h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
 
 function Icon({
   name,
@@ -213,8 +212,8 @@ function FilterDropdown({
         onClick={() => setOpen((current) => !current)}
         className={`flex h-12 w-full items-center justify-between gap-3 rounded-xl border bg-white px-4 text-left transition-all duration-200 ${
           open
-            ? "border-violet-400 shadow-[0_0_0_3px_rgba(139,92,246,0.10)]"
-            : "border-slate-200 shadow-sm hover:border-slate-300 hover:shadow-md"
+            ? "border-green-400 shadow-[0_0_0_3px_rgba(34,197,94,0.10)]"
+            : "border-slate-200 shadow-sm hover:border-green-300 hover:shadow-md"
         }`}
       >
         <span className="truncate text-sm font-medium text-slate-700">
@@ -224,7 +223,7 @@ function FilterDropdown({
         <Icon
           name="chevron"
           className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
-            open ? "rotate-180 text-violet-600" : ""
+            open ? "rotate-180 text-green-600" : ""
           }`}
         />
       </button>
@@ -258,8 +257,8 @@ function FilterDropdown({
                   }}
                   className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition ${
                     active
-                      ? "bg-violet-50 font-semibold text-violet-800"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-green-50 font-semibold text-green-800"
+                      : "text-slate-600 hover:bg-green-50 hover:text-green-800"
                   }`}
                 >
                   {option.label}
@@ -267,7 +266,7 @@ function FilterDropdown({
                   {active && (
                     <Icon
                       name="check"
-                      className="h-4 w-4 text-violet-600"
+                      className="h-4 w-4 text-green-600"
                     />
                   )}
                 </button>
@@ -330,13 +329,13 @@ function StatCard({
 }) {
   const styles = {
     green: "bg-green-50 text-green-700 ring-green-100",
-    violet: "bg-violet-50 text-violet-700 ring-violet-100",
+    violet: "bg-green-50 text-green-700 ring-green-100",
     amber: "bg-amber-50 text-amber-700 ring-amber-100",
     emerald: "bg-emerald-50 text-emerald-700 ring-emerald-100",
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-200/50">
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-lg hover:shadow-green-100/50">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -373,7 +372,7 @@ function AdminOverviewGraph({
       value: registeredAdmins.filter(
         (admin) => admin.status.toLowerCase() === "approved",
       ).length,
-      color: "#10b981",
+      color: "#16a34a",
     },
     {
       label: "Disabled",
@@ -415,10 +414,10 @@ function AdminOverviewGraph({
   const ticks = 4
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-green-100">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-5 sm:px-6">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-violet-700">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-green-700">
             Data visualization
           </p>
 
@@ -431,7 +430,7 @@ function AdminOverviewGraph({
           </p>
         </div>
 
-        <span className="rounded-full border border-violet-100 bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700">
+        <span className="rounded-full border border-green-100 bg-green-50 px-3 py-1.5 text-xs font-semibold text-green-700">
           Live overview
         </span>
       </div>
@@ -505,7 +504,7 @@ function AdminOverviewGraph({
                         width={barWidth}
                         height={plotHeight}
                         rx="7"
-                        fill="#f8fafc"
+                        fill="#f0fdf4"
                       />
 
                       {item.value > 0 && (
@@ -554,12 +553,12 @@ function AdminOverviewGraph({
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-xl bg-violet-50 p-4">
-            <p className="text-xs font-medium text-violet-700">
+          <div className="rounded-xl bg-green-50 p-4">
+            <p className="text-xs font-medium text-green-700">
               Total administrators
             </p>
 
-            <p className="mt-1 text-3xl font-bold text-violet-900">
+            <p className="mt-1 text-3xl font-bold text-green-900">
               {total}
             </p>
           </div>
@@ -656,25 +655,24 @@ export default function AdminManagement({
     (admin) => admin.status.toLowerCase() === "disabled",
   ).length
 
-
-    const confirm = (
-  title: string,
-  message: string,
-  confirmLabel: string,
-  onConfirm: () => void,
-  danger = false,
-) => {
-  setConfirmationModal({
-    title,
-    message,
-    confirmLabel,
-    onConfirm: () => {
-      setConfirmationModal(null)
-      onConfirm()
-    },
-    danger,
-  })
-}
+  const confirm = (
+    title: string,
+    message: string,
+    confirmLabel: string,
+    onConfirm: () => void,
+    danger = false,
+  ) => {
+    setConfirmationModal({
+      title,
+      message,
+      confirmLabel,
+      onConfirm: () => {
+        setConfirmationModal(null)
+        onConfirm()
+      },
+      danger,
+    })
+  }
 
   return (
     <section className="mx-auto w-full max-w-[1500px] space-y-6 text-slate-900">
@@ -700,12 +698,12 @@ export default function AdminManagement({
               Administrator Management
             </h2>
 
-            <p className="mt-3 max-w-xl text-sm leading-6 text-slate-400">
+            <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300">
               Manage administrator access, review account requests and
               monitor important administrative activities.
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+            <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-slate-300">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-green-400/20 bg-green-400/10 px-3 py-1.5 text-green-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
                 Access control active
@@ -739,7 +737,7 @@ export default function AdminManagement({
             <button
               type="button"
               onClick={onExportAdminReport}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-green-600 px-4 text-xs font-bold text-white shadow-lg shadow-green-900/20 transition hover:bg-green-500"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-green-600 px-4 text-xs font-bold text-white shadow-lg shadow-green-900/20 transition hover:-translate-y-0.5 hover:bg-green-500"
             >
               <Icon name="download" className="h-4 w-4" />
               Export CSV
@@ -827,7 +825,7 @@ export default function AdminManagement({
             {pendingAdminRequests.map((request) => (
               <article
                 key={request.id}
-                className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-amber-200 hover:shadow-md"
+                className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-green-200 hover:shadow-md hover:shadow-green-100/40"
               >
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                   <div className="flex min-w-0 items-center gap-3">
@@ -862,7 +860,7 @@ export default function AdminManagement({
                           () => onUpdateAdminRequest(request.id, "approve"),
                         )
                       }
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-700 disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-green-600 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-green-700 disabled:opacity-50"
                     >
                       <Icon name="check" className="h-3.5 w-3.5" />
                       Approve
@@ -898,7 +896,7 @@ export default function AdminManagement({
       <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="flex flex-col justify-between gap-3 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-center sm:px-6">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-violet-700">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-green-700">
               Account directory
             </p>
 
@@ -973,11 +971,11 @@ export default function AdminManagement({
               {filteredAdmins.map((admin) => (
                 <tr
                   key={admin.id}
-                  className="transition hover:bg-slate-50/80"
+                  className="transition hover:bg-green-50/40"
                 >
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-xs font-bold uppercase text-violet-700">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-xs font-bold uppercase text-green-700">
                         {admin.name?.slice(0, 1) || "A"}
                       </div>
 
@@ -1070,7 +1068,7 @@ export default function AdminManagement({
 
           {filteredAdmins.length === 0 && (
             <div className="px-5 py-14 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-slate-400">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-green-50 text-green-600">
                 <Icon name="users" className="h-6 w-6" />
               </div>
 
@@ -1105,7 +1103,7 @@ export default function AdminManagement({
       <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-700 ring-1 ring-violet-100">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-green-50 text-green-700 ring-1 ring-green-100">
               <Icon name="activity" />
             </div>
 
@@ -1124,7 +1122,7 @@ export default function AdminManagement({
             <button
               type="button"
               onClick={() => setShowActivityLog(!showActivityLog)}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-violet-200 hover:bg-violet-50 hover:text-violet-700"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-green-200 hover:bg-green-50 hover:text-green-700"
             >
               {showActivityLog ? "Hide log" : "View log"} ({activityLog.length})
             </button>
@@ -1155,11 +1153,11 @@ export default function AdminManagement({
                 {activityLog.map((entry) => (
                   <article
                     key={entry.id}
-                    className="relative rounded-xl border border-slate-200 bg-white p-4 transition hover:border-violet-200 hover:shadow-sm"
+                    className="relative rounded-xl border border-slate-200 bg-white p-4 transition hover:border-green-200 hover:shadow-sm"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="flex min-w-0 items-start gap-3">
-                        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-700">
+                        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-green-50 text-green-700">
                           <Icon name="activity" className="h-4 w-4" />
                         </div>
 
@@ -1183,7 +1181,7 @@ export default function AdminManagement({
               </div>
             ) : (
               <div className="py-10 text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-white text-slate-400 ring-1 ring-slate-200">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-white text-green-600 ring-1 ring-green-100">
                   <Icon name="activity" className="h-6 w-6" />
                 </div>
 

@@ -1,4 +1,5 @@
-﻿type UploadAdminPdfOptions = {
+﻿
+type UploadAdminPdfOptions = {
   apiBase: string
   file: File
   slot: string
@@ -18,10 +19,14 @@ export async function uploadAdminPdf(
   options: UploadAdminPdfOptions,
 ): Promise<UploadAdminPdfResponse> {
   const formData = new FormData()
+
   formData.append("pdf", options.file)
   formData.append("slot", options.slot)
   formData.append("password", options.password)
-  formData.append("protected", options.protected ? "true" : "false")
+  formData.append(
+    "protected",
+    options.protected ? "true" : "false",
+  )
 
   if (options.sgpa !== undefined) {
     formData.append("sgpa", options.sgpa)
@@ -31,21 +36,25 @@ export async function uploadAdminPdf(
     formData.append("percentage", options.percentage)
   }
 
-  const response = await fetch(`${options.apiBase}/api/admin/pdf/upload`, {
-    method: "POST",
-    headers: {
-      "X-Admin-Password": options.adminPassword,
-      "X-Admin-Email": options.adminEmail,
+  const response = await fetch(
+    `${options.apiBase}/api/admin/pdf/upload`,
+    {
+      method: "POST",
+      headers: {
+        "X-Admin-Password": options.adminPassword,
+        "X-Admin-Email": options.adminEmail,
+      },
+      body: formData,
     },
-    body: formData,
-  })
+  )
 
   const data = (await response.json()) as UploadAdminPdfResponse
 
   if (!response.ok) {
-    throw new Error(data.message || "Unable to upload PDF.")
+    throw new Error(
+      data.message || "Unable to upload PDF.",
+    )
   }
 
   return data
 }
-

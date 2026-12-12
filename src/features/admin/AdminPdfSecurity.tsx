@@ -1,4 +1,4 @@
-﻿import {
+import {
   useCallback,
   useEffect,
   useMemo,
@@ -838,15 +838,11 @@ async function readJson<T extends AdminManagementApiMessage>(response: Response,
 }
 
 function AdminPdfSecurity() {
-  const [password, setPassword] = useState(() => sessionStorage.getItem("admin_panel_password") || "")
-const [adminEmail, setAdminEmail] = useState(() => sessionStorage.getItem("admin_panel_email") || "")
-const [adminRole, setAdminRole] = useState<"superadmin" | "admin" | "">(() => {
-  const savedPassword = sessionStorage.getItem("admin_panel_password")
-  if (!savedPassword) return ""
-  return (sessionStorage.getItem("admin_panel_role") ||
-    (sessionStorage.getItem("admin_panel_email") ? "admin" : "superadmin")) as "superadmin" | "admin"
-})
-const [isLoggedIn, setIsLoggedIn] = useState(() => Boolean(sessionStorage.getItem("admin_panel_password")))
+  // Admin credentials stay in React memory only; refresh requires a fresh login.
+  const [password, setPassword] = useState("")
+  const [adminEmail, setAdminEmail] = useState("")
+  const [adminRole, setAdminRole] = useState<"superadmin" | "admin" | "">("")
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
   
   
   const [showLoginPassword, setShowLoginPassword] = useState(false)
@@ -1261,7 +1257,6 @@ const formConfirmAdminPassword = confirmAdminPassword
   message: data.message || "Your admin password has been changed successfully.",
 })
       setPassword("")
-      sessionStorage.removeItem("admin_panel_password")
       setTimeout(() => {
         setShowAdminPasswordReset(false)
         setResetStep("email")
@@ -1450,9 +1445,6 @@ setShowAdminRegistration(false)
       )
       setOverallCgpa(data.overallCgpa ?? null)
     } catch (err) {
-      sessionStorage.removeItem("admin_panel_password")
-      sessionStorage.removeItem("admin_panel_email")
-      sessionStorage.removeItem("admin_panel_role")
       setIsLoggedIn(false)
       setPassword("")
       setFiles([])
@@ -1468,24 +1460,7 @@ setShowAdminRegistration(false)
   },
   [adminEmail, selectedSlot]
 )
-  useEffect(() => {
-    const savedPassword = sessionStorage.getItem("admin_panel_password")
-    const savedEmail = sessionStorage.getItem("admin_panel_email") || ""
-    const savedRole = (sessionStorage.getItem("admin_panel_role") ||
-      (savedEmail ? "admin" : "superadmin")) as "admin" | "superadmin"
-
-    if (!savedPassword) return
-
-    const timer = window.setTimeout(() => {
-      void loadSecuritySettings(savedPassword, savedEmail)
-
-      if (savedRole === "superadmin") {
-        void loadAdminManagement(savedPassword, savedEmail)
-      }
-    }, 0)
-
-    return () => window.clearTimeout(timer)
-  }, [loadSecuritySettings, loadAdminManagement])
+  // Credentials are intentionally not restored from browser storage.
   const handleLogin = async (event: FormEvent<HTMLFormElement>): Promise<boolean> => {
     event.preventDefault()
     setError("")
@@ -1518,9 +1493,6 @@ setShowAdminRegistration(false)
       }
 
       const role = data.role === "superadmin" ? "superadmin" : "admin"
-      sessionStorage.setItem("admin_panel_password", password)
-      sessionStorage.setItem("admin_panel_email", email)
-      sessionStorage.setItem("admin_panel_role", role)
       setAdminEmail(email)
       setAdminRole(role)
       setSuccessPopup({
@@ -1542,9 +1514,6 @@ setShowAdminRegistration(false)
   }
 
   const handleLogout = () => {
-    sessionStorage.removeItem("admin_panel_password")
-    sessionStorage.removeItem("admin_panel_email")
-    sessionStorage.removeItem("admin_panel_role")
     setIsLoggedIn(false)
     setPassword("")
     setAdminEmail("")
@@ -2290,12 +2259,13 @@ if (!isLoggedIn) {
 
 
   return (
-    <main className="admin-shell relative min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:px-6 lg:px-8 lg:py-12">
+    <main className="admin-shell relative min-h-screen bg-[#f6fbf7] px-4 py-8 text-slate-900 sm:px-6 lg:px-8 lg:py-12">
 {renderSuccessPopup()}
         <style>{`
           .admin-shell {
             isolation: isolate;
-            background-image: none;
+            background-color: #f6fbf7;
+            background-image: radial-gradient(circle at 10% 0%, rgba(22,163,74,.055), transparent 30%), radial-gradient(circle at 90% 10%, rgba(22,163,74,.04), transparent 26%);
           }
           .admin-shell::before {
             content: "";
@@ -2316,21 +2286,21 @@ if (!isLoggedIn) {
           }
           .admin-shell [class*="rounded-2xl"][class*="border"]:hover,
           .admin-shell [class*="rounded-3xl"][class*="border"]:hover {
-            border-color: rgba(37, 99, 235, .22);
+            border-color: rgba(22, 163, 74, .22);
           }
           .admin-shell button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
           .admin-shell button:focus-visible,
           .admin-shell input:focus-visible,
           .admin-shell select:focus-visible,
           .admin-shell textarea:focus-visible {
-            outline: 2px solid rgba(103, 232, 249, .9);
+            outline: 2px solid rgba(34, 197, 94, .9);
             outline-offset: 3px;
           }
           .admin-shell input, .admin-shell select, .admin-shell textarea { min-width: 0; }
           .admin-shell ::-webkit-scrollbar { width: 8px; height: 8px; }
-          .admin-shell ::-webkit-scrollbar-track { background: rgba(15, 23, 42, .7); }
-          .admin-shell ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, .6); border-radius: 999px; }
-          .admin-shell ::-webkit-scrollbar-thumb:hover { background: rgba(103, 232, 249, .55); }
+          .admin-shell ::-webkit-scrollbar-track { background: rgba(226, 232, 240, .85); }
+          .admin-shell ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, .45); border-radius: 999px; }
+          .admin-shell ::-webkit-scrollbar-thumb:hover { background: rgba(34, 197, 94, .55); }
           @media (hover: hover) and (pointer: fine) {
             .admin-shell button:not(:disabled):hover { transform: translateY(-1px); }
           }
@@ -2351,12 +2321,12 @@ if (!isLoggedIn) {
         `}</style>
 
       <div className="mx-auto mb-7 w-full max-w-7xl">
-        <nav aria-label="Admin dashboard navigation" className="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-slate-100 p-2">
-          <button type="button" onClick={() => setActiveTab("dashboard")} aria-current={activeTab === "dashboard" ? "page" : undefined} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${activeTab === "dashboard" ? "bg-blue-600 text-white shadow-lg shadow-cyan-950/20" : "text-slate-500 hover:bg-slate-200 hover:text-blue-700"}`}>
+        <nav aria-label="Admin dashboard navigation" className="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-2">
+          <button type="button" onClick={() => setActiveTab("dashboard")} aria-current={activeTab === "dashboard" ? "page" : undefined} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${activeTab === "dashboard" ? "bg-green-600 text-white shadow-lg shadow-emerald-950/20" : "text-slate-500 hover:bg-slate-200 hover:text-green-700"}`}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
             Dashboard
           </button>
-          <button type="button" onClick={() => setActiveTab("announcements")} aria-current={activeTab === "announcements" ? "page" : undefined} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${activeTab === "announcements" ? "bg-blue-600 text-white shadow-lg shadow-cyan-950/20" : "text-slate-500 hover:bg-slate-200 hover:text-blue-700"}`}>
+          <button type="button" onClick={() => setActiveTab("announcements")} aria-current={activeTab === "announcements" ? "page" : undefined} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${activeTab === "announcements" ? "bg-green-600 text-white shadow-lg shadow-emerald-950/20" : "text-slate-500 hover:bg-slate-200 hover:text-green-700"}`}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4" aria-hidden="true"><path d="m3 11 18-5-5 17-4-7-9-5Z" strokeLinejoin="round"/><path d="m12 16 5-7" strokeLinecap="round"/></svg>
             Announcements <span className={`rounded-full px-2 py-0.5 text-[10px] ${activeTab === "announcements" ? "bg-white" : "bg-slate-200 text-slate-600"}`}>{visibleAnnouncements.length}</span>
           </button>
@@ -2366,7 +2336,7 @@ if (!isLoggedIn) {
       <div hidden={activeTab !== "dashboard"} className="mx-auto w-full max-w-7xl">
         <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-blue-600">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-green-600">
               Administration
             </p>
             <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
@@ -2375,56 +2345,56 @@ if (!isLoggedIn) {
             <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-500">
               Upload or replace a PDF, control portfolio visibility, manage passwords and maintain semester SGPA data without editing source code.
             </p>
-            <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-slate-600">Signed in as {adminRole === "superadmin" ? "Super Admin" : "Administrator"} Ã‚Â· {adminEmail}</p>
+            <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-slate-600">Signed in as {adminRole === "superadmin" ? "Super Admin" : "Administrator"} · {adminEmail}</p>
           </div>
 
           <button
             type="button"
             onClick={handleLogout}
-            className="w-fit rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-blue-300 hover:text-blue-700"
+            className="w-fit rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-green-300 hover:text-green-700"
           >
             Logout
           </button>
         </div>
 
         <section aria-label="PDF portfolio summary" className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-          <div className="rounded-2xl border border-blue-200 bg-slate-100 p-4 shadow-lg shadow-cyan-950/10 sm:p-5">
+          <div className="rounded-2xl border border-green-200 bg-white p-4 shadow-lg shadow-emerald-950/10 sm:p-5">
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 sm:text-xs">PDF slots</p>
             <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{files.length || PDF_OPTIONS.length}</p>
             <p className="mt-1 text-[11px] text-slate-500">Configured documents</p>
           </div>
-          <div className="rounded-2xl border border-emerald-400/15 bg-slate-100 p-4 shadow-lg shadow-emerald-950/10 sm:p-5">
+          <div className="rounded-2xl border border-emerald-400/15 bg-white p-4 shadow-lg shadow-emerald-950/10 sm:p-5">
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 sm:text-xs">Uploaded</p>
-            <p className="mt-2 text-2xl font-bold tracking-tight text-emerald-300 sm:text-3xl">{files.filter((file) => file.hasFile).length}</p>
+            <p className="mt-2 text-2xl font-bold tracking-tight text-emerald-700 sm:text-3xl">{files.filter((file) => file.hasFile).length}</p>
             <p className="mt-1 text-[11px] text-slate-500">PDFs available in admin</p>
           </div>
-          <div className="rounded-2xl border border-violet-400/15 bg-slate-100 p-4 shadow-lg shadow-violet-950/10 sm:p-5">
+          <div className="rounded-2xl border border-green-400/15 bg-white p-4 shadow-lg shadow-green-950/10 sm:p-5">
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 sm:text-xs">Protected</p>
-            <p className="mt-2 text-2xl font-bold tracking-tight text-violet-300 sm:text-3xl">{files.filter((file) => file.hasFile && file.effectiveProtected).length}</p>
+            <p className="mt-2 text-2xl font-bold tracking-tight text-green-700 sm:text-3xl">{files.filter((file) => file.hasFile && file.effectiveProtected).length}</p>
             <p className="mt-1 text-[11px] text-slate-500">Uploaded PDFs protected</p>
           </div>
-          <div className="rounded-2xl border border-amber-400/15 bg-slate-100 p-4 shadow-lg shadow-amber-950/10 sm:p-5">
+          <div className="rounded-2xl border border-amber-400/15 bg-white p-4 shadow-lg shadow-amber-950/10 sm:p-5">
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 sm:text-xs">Portfolio enabled</p>
-            <p className="mt-2 text-2xl font-bold tracking-tight text-amber-200 sm:text-3xl">{files.filter((file) => file.enabled).length}</p>
+            <p className="mt-2 text-2xl font-bold tracking-tight text-amber-700 sm:text-3xl">{files.filter((file) => file.enabled).length}</p>
             <p className="mt-1 text-[11px] text-slate-500">Enabled document slots</p>
           </div>
         </section>
 
-        <section aria-labelledby="announcement-preview-heading" className="mb-8 overflow-hidden rounded-3xl border border-violet-400/20 bg-gradient-to-br from-violet-500/10 via-white to-blue-100/5 p-5 shadow-xl shadow-violet-950/10 sm:p-7">
+        <section aria-labelledby="announcement-preview-heading" className="mb-8 overflow-hidden rounded-3xl border border-green-400/20 bg-gradient-to-br from-green-500/10 via-white to-green-100/5 p-5 shadow-xl shadow-green-950/10 sm:p-7">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-violet-300/20 bg-violet-400/10 text-violet-200"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5" aria-hidden="true"><path d="m3 11 18-5-5 17-4-7-9-5Z" strokeLinejoin="round"/><path d="m12 16 5-7" strokeLinecap="round"/></svg></div>
-              <div><p className="text-[11px] font-bold uppercase tracking-[0.2em] text-violet-300">Admin communications</p><h2 id="announcement-preview-heading" className="mt-1 text-xl font-bold text-slate-900">Announcements</h2><p className="mt-1 text-sm text-slate-500">A quick preview of notices saved in this browser.</p></div>
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-green-300/20 bg-green-400/10 text-green-700"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5" aria-hidden="true"><path d="m3 11 18-5-5 17-4-7-9-5Z" strokeLinejoin="round"/><path d="m12 16 5-7" strokeLinecap="round"/></svg></div>
+              <div><p className="text-[11px] font-bold uppercase tracking-[0.2em] text-green-700">Admin communications</p><h2 id="announcement-preview-heading" className="mt-1 text-xl font-bold text-slate-900">Announcements</h2><p className="mt-1 text-sm text-slate-500">A quick preview of notices saved in this browser.</p></div>
             </div>
-            <button type="button" onClick={() => setActiveTab("announcements")} className="inline-flex w-fit items-center gap-2 rounded-xl border border-violet-300/25 bg-violet-400/10 px-4 py-2.5 text-sm font-bold text-violet-100 transition hover:bg-violet-400/15">Open Announcements <span aria-hidden="true">Ã¢â€ â€™</span></button>
+            <button type="button" onClick={() => setActiveTab("announcements")} className="inline-flex w-fit items-center gap-2 rounded-xl border border-green-300/25 bg-green-400/10 px-4 py-2.5 text-sm font-bold text-green-700 transition hover:bg-green-400/15">Open Announcements <span aria-hidden="true">→</span></button>
           </div>
           <div className="mt-5 grid gap-3 lg:grid-cols-3">
             {visibleAnnouncements.slice(0, 3).length === 0 ? (
               <div className="rounded-2xl border border-dashed border-slate-200 bg-white px-4 py-6 text-sm text-slate-500 lg:col-span-3">No announcements yet. Open Announcements to publish a notice to the portfolio.</div>
             ) : visibleAnnouncements.slice(0, 3).map((item) => (
               <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-4">
-                <div className="flex flex-wrap items-center gap-2"><span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${item.priority === "urgent" ? "border-red-400/30 bg-red-400/10 text-red-300" : item.priority === "important" ? "border-amber-400/30 bg-amber-400/10 text-amber-200" : "border-blue-200 bg-blue-50 text-blue-700"}`}>{item.priority}</span><time className="text-[10px] text-slate-500">{formatDate(item.createdAt)}</time></div>
-                <h3 className="mt-3 break-words font-bold text-slate-900">{item.title}</h3><p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-slate-500">{item.message.length > 150 ? `${item.message.slice(0, 150)}Ã¢â‚¬Â¦` : item.message}</p>
+                <div className="flex flex-wrap items-center gap-2"><span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${item.priority === "urgent" ? "border-red-400/30 bg-red-400/10 text-red-700" : item.priority === "important" ? "border-amber-400/30 bg-amber-400/10 text-amber-700" : "border-green-200 bg-green-50 text-green-700"}`}>{item.priority}</span><time className="text-[10px] text-slate-500">{formatDate(item.createdAt)}</time></div>
+                <h3 className="mt-3 break-words font-bold text-slate-900">{item.title}</h3><p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-slate-500">{item.message.length > 150 ? `${item.message.slice(0, 150)}…` : item.message}</p>
               </article>
             ))}
           </div>
@@ -2462,21 +2432,21 @@ if (!isLoggedIn) {
 
 
         {error && (
-          <div className="mb-5 rounded-2xl border border-red-400/20 bg-red-400/5 px-5 py-4 text-sm text-red-300">
+          <div className="mb-5 rounded-2xl border border-red-400/20 bg-red-400/5 px-5 py-4 text-sm text-red-700">
             {error}
           </div>
         )}
 
         {success && (
-          <div className="mb-5 rounded-2xl border border-emerald-400/20 bg-emerald-400/5 px-5 py-4 text-sm text-emerald-300">
+          <div className="mb-5 rounded-2xl border border-emerald-400/20 bg-emerald-400/5 px-5 py-4 text-sm text-emerald-700">
             {success}
           </div>
         )}
 
-        <section className="rounded-3xl border border-blue-200 bg-slate-100 p-5 shadow-xl sm:p-7">
+        <section className="rounded-3xl border border-green-200 bg-white p-5 shadow-xl sm:p-7">
           <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-green-600">
                 PDF Manager
               </p>
               <h2 className="mt-2 text-xl font-bold text-slate-900 sm:text-2xl">
@@ -2491,7 +2461,7 @@ if (!isLoggedIn) {
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="text-xs text-slate-500">Current calculated CGPA</p>
-                  <p className="mt-1 text-3xl font-bold text-blue-600">
+                  <p className="mt-1 text-3xl font-bold text-green-600">
                     {overallCgpa !== null ? overallCgpa.toFixed(2) : "Not set"}
                   </p>
                 </div>
@@ -2522,7 +2492,7 @@ if (!isLoggedIn) {
                 aria-expanded={isPdfDropdownOpen}
                 className={`group flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left transition-all duration-300 ${
                   isPdfDropdownOpen
-                    ? "border-blue-500 bg-white shadow-lg shadow-cyan-500/10"
+                    ? "border-green-500 bg-white shadow-lg shadow-emerald-500/10"
                     : "border-slate-200 bg-white hover:border-slate-200"
                 }`}
               >
@@ -2547,7 +2517,7 @@ if (!isLoggedIn) {
                   strokeWidth="2"
                   className={`ml-3 h-4 w-4 shrink-0 text-slate-500 transition-transform duration-300 ${
                     isPdfDropdownOpen
-                      ? "rotate-180 text-blue-600"
+                      ? "rotate-180 text-green-600"
                       : "group-hover:text-slate-600"
                   }`}
                 >
@@ -2613,16 +2583,16 @@ if (!isLoggedIn) {
                               }
                               className={`group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all duration-200 ${
                                 isSelected
-                                  ? "bg-blue-50"
+                                  ? "bg-green-50"
                                   : "hover:bg-slate-50"
                               }`}
                             >
                               <div
                                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold transition ${
                                   isSelected
-                                    ? "bg-blue-50 text-blue-700"
+                                    ? "bg-green-50 text-green-700"
                                     : existing?.hasFile
-                                      ? "bg-emerald-400/10 text-emerald-300"
+                                      ? "bg-emerald-400/10 text-emerald-700"
                                       : "bg-slate-200 text-slate-500"
                                 }`}
                               >
@@ -2637,8 +2607,8 @@ if (!isLoggedIn) {
                                 <p
                                   className={`truncate text-sm font-medium ${
                                     isSelected
-                                      ? "text-blue-700"
-                                      : "text-slate-700 group-hover:text-blue-700"
+                                      ? "text-green-700"
+                                      : "text-slate-700 group-hover:text-green-700"
                                   }`}
                                 >
                                   {option.label}
@@ -2652,7 +2622,7 @@ if (!isLoggedIn) {
                               </div>
 
                               {isSelected && (
-                                <span className="text-xs font-semibold text-blue-600">
+                                <span className="text-xs font-semibold text-green-600">
                                   Selected
                                 </span>
                               )}
@@ -2683,8 +2653,8 @@ if (!isLoggedIn) {
                   <span
                     className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${
                       selectedExistingFile?.hasFile
-                        ? "border-blue-200 bg-blue-50 text-blue-700"
-                        : "border-slate-200 bg-slate-100 text-slate-500"
+                        ? "border-green-200 bg-green-50 text-green-700"
+                        : "border-slate-200 bg-white text-slate-500"
                     }`}
                   >
                     {selectedExistingFile?.hasFile
@@ -2709,7 +2679,7 @@ if (!isLoggedIn) {
                   accept="application/pdf,.pdf"
                   onChange={handleFileChange}
                   disabled={isUploading}
-                  className="block w-full cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 file:mr-4 file:rounded-lg file:border-0 file:bg-blue-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-blue-600"
+                  className="block w-full cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 file:mr-4 file:rounded-lg file:border-0 file:bg-green-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-green-600"
                 />
                 <p className="mt-2 text-xs text-slate-500">
                   Maximum file size: 10 MB.
@@ -2736,7 +2706,7 @@ if (!isLoggedIn) {
                     }
                     disabled={isUploading}
                     placeholder="Example: 8.78"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-600 focus:border-blue-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-600 focus:border-green-500"
                   />
                   <p className="mt-2 text-xs text-slate-500">
                     Used automatically for the calculated CGPA.
@@ -2762,7 +2732,7 @@ if (!isLoggedIn) {
                     }
                     disabled={isUploading}
                     placeholder="Example: 70.4"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-600 focus:border-blue-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-600 focus:border-green-500"
                   />
                   <p className="mt-2 text-xs text-slate-500">
                     Percentage for the selected Class X or Class XII marksheet.
@@ -2800,7 +2770,7 @@ if (!isLoggedIn) {
                     ? "Enter password"
                     : "Protection is OFF"
                 }
-                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-600 focus:border-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-600 focus:border-green-500 disabled:cursor-not-allowed disabled:opacity-50"
               />
             </div>
 
@@ -2821,7 +2791,7 @@ if (!isLoggedIn) {
                 }
                 disabled={isUploading}
                 className={`relative h-8 w-14 shrink-0 rounded-full transition ${
-                  uploadProtected ? "bg-blue-600" : "bg-slate-200"
+                  uploadProtected ? "bg-green-600" : "bg-slate-200"
                 }`}
                 aria-label="Toggle upload protection"
               >
@@ -2837,7 +2807,7 @@ if (!isLoggedIn) {
               <button
                 type="submit"
                 disabled={isUploading}
-                className="flex-1 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex-1 rounded-xl bg-green-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-green-600 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isUploading
                   ? "Uploading..."
@@ -2849,7 +2819,7 @@ if (!isLoggedIn) {
                 type="button"
                 onClick={resetUploadForm}
                 disabled={isUploading}
-                className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:border-blue-300 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:border-green-300 hover:text-green-700 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Clear
               </button>
@@ -2857,10 +2827,10 @@ if (!isLoggedIn) {
           </form>
         </section>
 
-        <section className="mt-6 rounded-3xl border border-blue-200 bg-slate-100 p-5 shadow-xl sm:p-7">
+        <section className="mt-6 rounded-3xl border border-green-200 bg-white p-5 shadow-xl sm:p-7">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-green-600">
                 Global Security
               </p>
               <h2 className="mt-2 text-xl font-bold sm:text-2xl">
@@ -2876,7 +2846,7 @@ if (!isLoggedIn) {
               onClick={() => updateMasterProtection(!masterProtected)}
               disabled={isSaving || isLoading}
               className={`relative h-8 w-14 shrink-0 rounded-full transition ${
-                masterProtected ? "bg-blue-600" : "bg-slate-200"
+                masterProtected ? "bg-green-600" : "bg-slate-200"
               }`}
               aria-label="Toggle master protection"
             >
@@ -2889,7 +2859,7 @@ if (!isLoggedIn) {
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+            <span className="rounded-full border border-green-200 bg-green-50 px-3 py-1.5 text-xs font-semibold text-green-700">
               Master: {masterProtected ? "ON" : "OFF"}
             </span>
             <span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-500">
@@ -2899,16 +2869,16 @@ if (!isLoggedIn) {
               type="button"
               onClick={() => setShowAllPasswordModal(true)}
               disabled={files.every((file) => !file.hasFile) || isSaving}
-              className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-blue-200 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-green-200 hover:text-green-600 disabled:cursor-not-allowed disabled:opacity-40"
             >
               Change Password for All PDFs
             </button>
           </div>
         </section>
 
-        <section className="mt-6 rounded-3xl border border-slate-200 bg-slate-100 p-5 sm:p-7">
+        <section className="mt-6 rounded-3xl border border-slate-200 bg-white p-5 sm:p-7">
           <div className="mb-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-green-600">
               Manage Documents
             </p>
             <h2 className="mt-2 text-xl font-bold sm:text-2xl">
@@ -2942,8 +2912,8 @@ if (!isLoggedIn) {
                           <span
                             className={`rounded-full border px-2 py-1 text-[10px] font-semibold uppercase tracking-wider ${
                               file.hasFile
-                                ? "border-emerald-400/20 bg-emerald-400/5 text-emerald-300"
-                                : "border-slate-200 bg-slate-100 text-slate-500"
+                                ? "border-emerald-400/20 bg-emerald-400/5 text-emerald-700"
+                                : "border-slate-200 bg-white text-slate-500"
                             }`}
                           >
                             {file.hasFile ? "Uploaded" : "Not Uploaded"}
@@ -2981,8 +2951,8 @@ if (!isLoggedIn) {
                           <span
                             className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
                               effectiveProtected
-                                ? "border-blue-200 bg-blue-50 text-blue-700"
-                                : "border-slate-200 bg-slate-100 text-slate-500"
+                                ? "border-green-200 bg-green-50 text-green-700"
+                                : "border-slate-200 bg-white text-slate-500"
                             }`}
                           >
                             Protection: {effectiveProtected ? "ON" : "OFF"}
@@ -2990,8 +2960,8 @@ if (!isLoggedIn) {
                           <span
                             className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
                               file.enabled
-                                ? "border-emerald-400/20 bg-emerald-400/5 text-emerald-300"
-                                : "border-slate-200 bg-slate-100 text-slate-500"
+                                ? "border-emerald-400/20 bg-emerald-400/5 text-emerald-700"
+                                : "border-slate-200 bg-white text-slate-500"
                             }`}
                           >
                             Portfolio Slot: {file.enabled ? "ON" : "OFF"}
@@ -3009,7 +2979,7 @@ if (!isLoggedIn) {
                               behavior: "smooth",
                             })
                           }}
-                          className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-blue-200 hover:text-blue-600"
+                          className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-green-200 hover:text-green-600"
                         >
                           {file.hasFile ? "Replace PDF" : "Select"}
                         </button>
@@ -3018,7 +2988,7 @@ if (!isLoggedIn) {
                           type="button"
                           onClick={() => handlePreview(file)}
                           disabled={!file.hasFile || isSaving || isUploading}
-                          className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-blue-200 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
+                          className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-green-200 hover:text-green-600 disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           Preview
                         </button>
@@ -3027,7 +2997,7 @@ if (!isLoggedIn) {
                           type="button"
                           onClick={() => handleAdminDownload(file)}
                           disabled={!file.hasFile || isSaving || isUploading}
-                          className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-blue-200 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
+                          className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-green-200 hover:text-green-600 disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           Download
                         </button>
@@ -3040,7 +3010,7 @@ if (!isLoggedIn) {
                             setError("")
                           }}
                           disabled={!file.hasFile || isSaving || isUploading}
-                          className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-blue-200 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
+                          className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-green-200 hover:text-green-600 disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           Change Password
                         </button>
@@ -3055,7 +3025,7 @@ if (!isLoggedIn) {
                           }
                           disabled={!file.hasFile || isSaving || isUploading}
                           className={`relative h-9 w-16 shrink-0 rounded-full transition ${
-                            file.protected ? "bg-blue-600" : "bg-slate-200"
+                            file.protected ? "bg-green-600" : "bg-slate-200"
                           } disabled:cursor-not-allowed disabled:opacity-50`}
                           aria-label={`Toggle protection for ${file.displayName}`}
                         >
@@ -3088,7 +3058,7 @@ if (!isLoggedIn) {
                           type="button"
                           onClick={() => handleDelete(file)}
                           disabled={!file.hasFile || isSaving || isUploading}
-                          className="rounded-xl border border-red-400/20 bg-red-400/5 px-3.5 py-2 text-xs font-semibold text-red-300 transition hover:bg-red-400/10 disabled:cursor-not-allowed disabled:opacity-40"
+                          className="rounded-xl border border-red-400/20 bg-red-400/5 px-3.5 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-400/10 disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           Delete
                         </button>
@@ -3134,7 +3104,7 @@ if (!isLoggedIn) {
                               type="button"
                               onClick={() => { setAcademicEdit({ file, type: "sgpa" }); setAcademicEditValue(file.sgpa != null ? String(file.sgpa) : "") }}
                               disabled={isSaving || isUploading}
-                              className="rounded-lg border border-blue-200 px-2.5 py-1.5 text-[11px] font-semibold text-blue-700 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50"
+                              className="rounded-lg border border-green-200 px-2.5 py-1.5 text-[11px] font-semibold text-green-700 transition hover:bg-green-50 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                               Edit SGPA
                             </button>
@@ -3145,7 +3115,7 @@ if (!isLoggedIn) {
                               type="button"
                               onClick={() => { setAcademicEdit({ file, type: "percentage" }); setAcademicEditValue(file.percentage != null ? String(file.percentage) : "") }}
                               disabled={isSaving || isUploading}
-                              className="rounded-lg border border-blue-200 px-2.5 py-1.5 text-[11px] font-semibold text-blue-700 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50"
+                              className="rounded-lg border border-green-200 px-2.5 py-1.5 text-[11px] font-semibold text-green-700 transition hover:bg-green-50 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                               Edit Percentage
                             </button>
@@ -3174,13 +3144,13 @@ if (!isLoggedIn) {
           }}
         >
           <div
-            className="w-full max-w-md overflow-hidden rounded-3xl border border-blue-200 bg-slate-100 shadow-[0_25px_80px_rgba(0,0,0,0.55)]"
+            className="w-full max-w-md overflow-hidden rounded-3xl border border-green-200 bg-white shadow-[0_25px_80px_rgba(0,0,0,0.55)]"
             onMouseDown={(event) => event.stopPropagation()}
           >
-            <div className="border-b border-slate-200 bg-gradient-to-r from-blue-600/10 via-blue-500/5 to-transparent px-6 py-5">
+            <div className="border-b border-slate-200 bg-gradient-to-r from-green-600/10 via-green-500/5 to-transparent px-6 py-5">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-blue-600">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-green-600">
                     Academic Result
                   </p>
                   <h2 className="mt-2 text-xl font-bold text-slate-900">
@@ -3198,7 +3168,7 @@ if (!isLoggedIn) {
                     setAcademicEditValue("")
                   }}
                   disabled={isSaving}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-lg text-slate-500 transition hover:border-slate-200 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-lg text-slate-500 transition hover:border-slate-200 hover:text-green-700 disabled:cursor-not-allowed disabled:opacity-50"
                   aria-label="Close"
                 >
                   <span aria-hidden="true">&times;</span>
@@ -3218,7 +3188,7 @@ if (!isLoggedIn) {
                   {academicEdit.type === "sgpa" ? "SGPA" : "Percentage"}
                 </label>
 
-                <div className="flex items-center overflow-hidden rounded-2xl border border-slate-200 bg-white transition focus-within:border-blue-200 focus-within:ring-4 focus-within:ring-cyan-400/10">
+                <div className="flex items-center overflow-hidden rounded-2xl border border-slate-200 bg-white transition focus-within:border-green-200 focus-within:ring-4 focus-within:ring-emerald-400/10">
   <button
     type="button"
     onClick={() => {
@@ -3227,7 +3197,7 @@ if (!isLoggedIn) {
       setAcademicEditValue(next.toFixed(2))
     }}
     disabled={isSaving}
-    className="m-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-lg font-bold text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+    className="m-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-lg font-bold text-slate-500 transition hover:border-green-200 hover:bg-green-50 hover:text-green-700 disabled:cursor-not-allowed disabled:opacity-50"
     aria-label="Decrease value"
   >
     -
@@ -3249,7 +3219,7 @@ if (!isLoggedIn) {
     className="min-w-0 flex-1 bg-transparent px-3 py-4 text-center text-lg font-bold tracking-wide text-slate-900 outline-none placeholder:text-slate-600/60"
   />
 
-  <span className="pointer-events-none mr-1.5 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-bold tracking-wide text-blue-700">
+  <span className="pointer-events-none mr-1.5 rounded-lg border border-green-200 bg-green-50 px-2.5 py-1 text-xs font-bold tracking-wide text-green-700">
     {academicEdit.type === "sgpa" ? "/ 10" : "%"}
   </span>
 
@@ -3263,7 +3233,7 @@ if (!isLoggedIn) {
       setAcademicEditValue(next.toFixed(2))
     }}
     disabled={isSaving}
-    className="m-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-lg font-bold text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+    className="m-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-lg font-bold text-slate-500 transition hover:border-green-200 hover:bg-green-50 hover:text-green-700 disabled:cursor-not-allowed disabled:opacity-50"
     aria-label="Increase value"
   >
     +
@@ -3284,7 +3254,7 @@ if (!isLoggedIn) {
                     setAcademicEditValue("")
                   }}
                   disabled={isSaving}
-                  className="flex-1 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-600 transition hover:border-slate-200 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex-1 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-600 transition hover:border-slate-200 hover:text-green-700 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -3292,7 +3262,7 @@ if (!isLoggedIn) {
                 <button
                   type="submit"
                   disabled={isSaving || !academicEditValue.trim()}
-                  className="flex-1 rounded-2xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex-1 rounded-2xl bg-green-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-green-600 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isSaving ? "Saving..." : "Save Changes"}
                 </button>
@@ -3303,10 +3273,10 @@ if (!isLoggedIn) {
       )}
       {passwordModalFile && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-white px-4 py-6 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-slate-100 p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-green-600">
                   PDF Password
                 </p>
                 <h2 className="mt-2 text-xl font-bold text-slate-900">
@@ -3319,7 +3289,7 @@ if (!isLoggedIn) {
               <button
                 type="button"
                 onClick={() => setPasswordModalFile(null)}
-                className="text-xl text-slate-500 hover:text-blue-700"
+                className="text-xl text-slate-500 hover:text-green-700"
                 aria-label="Close"
               >
                   <span aria-hidden="true">&times;</span>
@@ -3333,20 +3303,20 @@ if (!isLoggedIn) {
                 onChange={(event) => setNewPdfPassword(event.target.value)}
                 placeholder="New password"
                 autoFocus
-                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none focus:border-green-500"
               />
               <div className="flex gap-3">
                 <button
                   type="button"
                   onClick={() => setPasswordModalFile(null)}
-                  className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 hover:border-blue-300 hover:text-blue-700"
+                  className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 hover:border-green-300 hover:text-green-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="flex-1 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white hover:bg-blue-600 disabled:opacity-50"
+                  className="flex-1 rounded-xl bg-green-600 px-4 py-3 text-sm font-bold text-white hover:bg-green-600 disabled:opacity-50"
                 >
                   {isSaving ? "Saving..." : "Change Password"}
                 </button>
@@ -3358,10 +3328,10 @@ if (!isLoggedIn) {
 
       {showAllPasswordModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-white px-4 py-6 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-slate-100 p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-green-600">
                   Global PDF Password
                 </p>
                 <h2 className="mt-2 text-xl font-bold text-slate-900">
@@ -3374,7 +3344,7 @@ if (!isLoggedIn) {
               <button
                 type="button"
                 onClick={() => setShowAllPasswordModal(false)}
-                className="text-xl text-slate-500 hover:text-blue-700"
+                className="text-xl text-slate-500 hover:text-green-700"
                 aria-label="Close"
               >
                 <span aria-hidden="true">&times;</span>
@@ -3388,7 +3358,7 @@ if (!isLoggedIn) {
                 onChange={(event) => setAllPdfPassword(event.target.value)}
                 placeholder="New password"
                 autoFocus
-                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none focus:border-green-500"
               />
               <input
                 type="password"
@@ -3397,21 +3367,21 @@ if (!isLoggedIn) {
                   setAllPdfPasswordConfirm(event.target.value)
                 }
                 placeholder="Confirm password"
-                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none focus:border-green-500"
               />
 
               <div className="flex gap-3">
                 <button
                   type="button"
                   onClick={() => setShowAllPasswordModal(false)}
-                  className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 hover:border-blue-300 hover:text-blue-700"
+                  className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 hover:border-green-300 hover:text-green-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="flex-1 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white hover:bg-blue-600 disabled:opacity-50"
+                  className="flex-1 rounded-xl bg-green-600 px-4 py-3 text-sm font-bold text-white hover:bg-green-600 disabled:opacity-50"
                 >
                   {isSaving ? "Changing..." : "Change All Passwords"}
                 </button>

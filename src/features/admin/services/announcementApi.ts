@@ -1,20 +1,33 @@
-﻿
-import { normalizeAnnouncement, readApiResponse } from "../utils/utils"
+﻿import { normalizeAnnouncement, readApiResponse } from "../utils/utils"
 import type { Announcement } from "../types/types"
 
 type ApiHeaders = Record<string, string>
-type ApiResult = { message?: string; [key: string]: unknown }
+
+type ApiResult = {
+  message?: string
+  [key: string]: unknown
+}
 
 function asApiRecord(value: unknown): Record<string, unknown> {
-  if (typeof value === "object" && value !== null && !Array.isArray(value)) {
+  if (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value)
+  ) {
     return value as Record<string, unknown>
   }
+
   return {}
 }
 
-export async function fetchAnnouncements(apiBase: string): Promise<Announcement[]> {
+// Fetch Announcements
+export async function fetchAnnouncements(
+  apiBase: string,
+): Promise<Announcement[]> {
   const response = await fetch(`${apiBase}/api/announcements`, {
-    headers: { Accept: "application/json" },
+    headers: {
+      Accept: "application/json",
+    },
   })
 
   const data = asApiRecord(await readApiResponse(response))
@@ -28,12 +41,15 @@ export async function fetchAnnouncements(apiBase: string): Promise<Announcement[
   }
 
   const parsed: Announcement[] = Array.isArray(data.announcements)
-    ? data.announcements.map(normalizeAnnouncement).filter((item) => Boolean(item.id))
+    ? data.announcements
+        .map(normalizeAnnouncement)
+        .filter((item) => Boolean(item.id))
     : []
 
   return parsed.slice(0, 50)
 }
 
+// Publish Announcement
 export async function publishAnnouncement(
   apiBase: string,
   body: FormData,
@@ -58,6 +74,7 @@ export async function publishAnnouncement(
   return data
 }
 
+// Remove Announcement
 export async function removeAnnouncement(
   apiBase: string,
   id: string,
@@ -83,4 +100,3 @@ export async function removeAnnouncement(
 
   return data
 }
-
