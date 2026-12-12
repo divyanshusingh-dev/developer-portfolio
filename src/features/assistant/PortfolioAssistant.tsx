@@ -1022,21 +1022,21 @@ export default function PortfolioAssistant() {
         }
       `}</style>
 
-      {/* FLOATING ASTRA BUTTON */}
+      {/* FLOATING ASTRA BUTTON — ALIGNED WITH WHATSAPP */}
       <button
         type="button"
         onClick={() => setIsOpen((previous) => !previous)}
         aria-label={isOpen ? "Close ASTRA AI" : "Open ASTRA AI"}
         aria-expanded={isOpen}
-        className="astra-floating-button fixed bottom-5 right-5 z-[9999] flex h-[82px] w-[82px] items-center justify-center rounded-full border border-green-600/30 bg-[#16a34a] shadow-[0_0_30px_rgba(22,163,74,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-green-600"
+        className="astra-floating-button fixed bottom-5 right-5 z-[9999] flex h-[56px] w-[56px] items-center justify-center rounded-full border border-green-600/30 bg-[#16a34a] shadow-[0_0_30px_rgba(22,163,74,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-green-600"
       >
         {isOpen ? (
-          <X size={30} className="text-green-100 transition-transform duration-300" />
+          <X size={24} className="text-green-100 transition-transform duration-300" />
         ) : (
           <>
-            <AstraLogo className="h-[66px] w-[66px]" />
-            <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full border border-green-600/30 bg-green-600 text-white shadow-[0_0_14px_rgba(22,163,74,0.25)]">
-              <Sparkles size={13} />
+            <AstraLogo className="h-[44px] w-[44px]" />
+            <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full border border-green-600/30 bg-green-600 text-white shadow-[0_0_14px_rgba(22,163,74,0.25)]">
+              <Sparkles size={11} />
             </span>
           </>
         )}
